@@ -13,6 +13,9 @@ mod predict;
 mod scan;
 mod tile;
 
+#[cfg(feature = "research")]
+pub mod research;
+
 /// Channel count in every raster.
 pub const CHANNELS: usize = 13;
 /// Each tile is an independent coding unit, up to 64 pixels on each axis.
