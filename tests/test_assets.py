@@ -94,3 +94,27 @@ def test_sha_and_no_clobber(target, monkeypatch):
     with pytest.raises(ValueError, match="digest"):
         assets.acquire(target, download=True)
     assert target.read_bytes() == DATA
+
+
+def test_transport_retry_is_bounded(target, monkeypatch):
+    sleeps = []
+    monkeypatch.setattr(assets.time, "sleep", sleeps.append)
+
+    def down(*args, **kwargs):
+        raise assets.urllib.error.URLError("connection lost")
+
+    monkeypatch.setattr(assets.urllib.request, "urlopen", down)
+    with pytest.raises(assets.urllib.error.URLError):
+        assets.resume(target, attempts=3)
+    assert sleeps == [2, 4]
+    assert not target.exists()
+
+
+def test_no_retry_on_certificate_failure(target, monkeypatch):
+    def cert(*args, **kwargs):
+        raise assets.urllib.error.URLError(assets.ssl.SSLCertVerificationError())
+
+    monkeypatch.setattr(assets.urllib.request, "urlopen", cert)
+    monkeypatch.setattr(assets.time, "sleep", lambda _: pytest.fail("unexpected retry"))
+    with pytest.raises(assets.urllib.error.URLError):
+        assets.acquire(target, download=True)

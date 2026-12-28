@@ -4,9 +4,12 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import http.client
 import os
 import shutil
+import ssl
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -83,6 +86,37 @@ def fetch(part: Path, timeout: float = 120.0) -> None:
                         mark = pos
 
 
+def resume(part: Path, attempts: int = 6) -> None:
+    """Bounded recovery after a transport interruption, never a range mismatch."""
+    if attempts < 1:
+        raise ValueError("need at least one attempt")
+    for index in range(attempts):
+        try:
+            fetch(part)
+            return
+        except (
+            urllib.error.URLError,
+            ConnectionError,
+            TimeoutError,
+            http.client.IncompleteRead,
+        ) as error:
+            if isinstance(error, urllib.error.HTTPError) and error.code not in (
+                408,
+                500,
+                502,
+                503,
+                504,
+            ):
+                raise
+            if isinstance(getattr(error, "reason", None), ssl.SSLCertVerificationError):
+                raise
+            if index + 1 >= attempts:
+                raise
+            delay = 2 ** min(index + 1, 5)
+            print(f"connection interrupted, retry in {delay}s", flush=True)
+            time.sleep(delay)
+
+
 def acquire(path: Path = ARCHIVE, *, download: bool = False) -> str:
     if path.exists() or not download:
         return verify(path)
@@ -91,7 +125,7 @@ def acquire(path: Path = ARCHIVE, *, download: bool = False) -> str:
     have = part.stat().st_size if part.exists() else 0
     if shutil.disk_usage(path.parent).free < SIZE - have:
         raise OSError("insufficient space for the archive")
-    fetch(part)
+    resume(part)
     digest = verify(part)
     # Windows rename refuses an existing destination. POSIX rename replaces it.
     if os.name == "nt":
