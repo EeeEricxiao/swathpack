@@ -348,7 +348,7 @@
     stopPending();
     mark();
     busy(false);
-    if (location.hash === "#evidence") location.hash = "#lab";
+    if (comparisonOpen()) location.hash = "#lab";
     if (files.length !== 1) return alertUser(12);
     const file = files[0];
     const interleaved = /\.(bin|raw)$/i.test(file.name);
@@ -769,6 +769,93 @@
     primary = "lift-jxl",
     standard = "jpegxl-vertical-9";
   const data = bundle.evidence;
+
+  const cross = bundle.transfer;
+  const transferOpen = () => location.hash === "#transfer";
+  const comparisonOpen = () => transferOpen() || location.hash === "#evidence";
+  const factor = (n) => fmt(n, 2) + "×";
+  function crossRows() {
+    const list = new Map();
+    const add = (key, name, row) =>
+      list.set(key, { name, bytes: row.bytes, count: row.patches * 36 });
+    add("all", t("All 50 locations", "全部 50 个地点"), cross.overall);
+    const zones = {
+      AF: ["Africa", "非洲"],
+      AS: ["Asia", "亚洲"],
+      NA: ["North America", "北美洲"],
+      OC: ["Oceania", "大洋洲"],
+      SA: ["South America", "南美洲"],
+    };
+    for (const [key, row] of Object.entries(cross.zone))
+      add("zone:" + key, t(...zones[key]), row);
+    for (const [key, row] of Object.entries(cross.clear_bin)) {
+      const low = Number(key) * 20,
+        high = low === 80 ? 100 : low + 19;
+      add("clear:" + key, t("Clear ", "晴空 ") + low + "–" + high + "%", row);
+    }
+    cross.patch_bytes.forEach((bytes, i) =>
+      add("patch:" + i, bundle.locations[i], { bytes, patches: 1 }),
+    );
+    return list;
+  }
+  function transferNotes() {
+    const ratio = cross.overall.bytes[lead] / cross.overall.bytes[standard];
+    const jxl = cross.comparisons[standard];
+    const larger = jxl.patches_smaller_equal_larger[2];
+    txt(
+      "evidenceIntro",
+      t(
+        "The same model loses to JPEG XL at all 50 locations here. This separate follow-up uses Sentinel-2 L1C data from five regions outside Europe. Six codecs recovered all 1,800 derived TIFFs exactly.",
+        "相同模型在这 50 个地点全部落后于 JPEG XL。这项独立的后续实验使用欧洲以外五个地区的 Sentinel-2 L1C 数据。六种方案都逐字节还原了 1,800 份切片 TIFF。",
+      ),
+    );
+    $("headline").replaceChildren();
+    summaryStat(
+      t("Size relative to JPEG XL", "相对 JPEG XL 的文件大小"),
+      factor(ratio),
+      t("Higher values cost more bytes", "数值越大，占用空间越多"),
+    );
+    summaryStat(
+      t("Locations with larger files", "文件更大的地点数"),
+      larger + " / " + cross.overall.patches,
+      t("36 chips per location", "每个地点汇总 36 块"),
+    );
+    summaryStat(
+      t("SwathPack file rate", "SwathPack 完整文件码率"),
+      fmt(cross.bits_per_sample[lead], 3),
+      t("Bits per band sample", "位 / 波段样本"),
+    );
+    $("benchmarkNotes").replaceChildren();
+    note(
+      t("What changed?", "输入有何不同"),
+      t(
+        "Across all 13 bands together, the codec can remove no complete repeated lines here. Looking at 20 m and 60 m bands separately reveals " +
+          pct(bundle.diagnostic["20m"].removable_site_fraction) +
+          " and " +
+          pct(bundle.diagnostic["60m"].removable_site_fraction) +
+          " redundant positions. All values also divide exactly by four. These observations describe the inputs. They do not isolate the cause of the size gap.",
+        "这里没有可在全部 13 个波段同时去重的行列。分别检查 20 米和 60 米波段时，可去重的位置却达到 " +
+          pct(bundle.diagnostic["20m"].removable_site_fraction) +
+          " 和 " +
+          pct(bundle.diagnostic["60m"].removable_site_fraction) +
+          "。所有读数也都能被 4 整除。这些差异能描述输入，还不能单独解释每个因素的影响。",
+      ),
+    );
+    note(
+      t("What was counted?", "计量范围"),
+      t(
+        "Take 36 non-overlapping chips from the middle of each of 50 patches, move B8A to the last channel and wrap each chip in a 196-byte TIFF header. Rates count the full compressed versions of those files. Source geotags, margins and containers are outside this comparison. Shared parameters are already available to the decoder.",
+        "从每张影像中心取 36 个互不重叠的小块，将 B8A 移到末尾，每块加上 196 字节 TIFF 文件头。统计这些文件压缩后的全部字节。源数据的地理标签、边缘和容器未参与评测。假设解码器已有共享参数。",
+      ),
+    );
+    note(
+      t("How to read the panel", "如何理解这组样本"),
+      t(
+        "Each zone contributes two sites to each of five bins of clear-sky percentage. The percentage comes from original patch metadata, not individual chips. Parameters stayed fixed after EuroSAT. The patches are a stratified case study, with no global prevalence weighting.",
+        "每个地区按整张影像的晴空比例分成五档，每档选两个地点。这里沿用 EuroSAT 的参数。晴空比例取自原始影像的元数据，分层样本没有按全球实际分布加权。",
+      ),
+    );
+  }
   function label(key) {
     return (
       {
@@ -811,8 +898,9 @@
 
   function rates() {
     const key = $("subset").value;
-    const row =
-      key === "all"
+    const row = transferOpen()
+      ? crossRows().get(key)
+      : key === "all"
         ? {
             count: data.files,
             bytes: Object.fromEntries(
@@ -827,25 +915,48 @@
     const max = Math.max(...Object.values(total));
     const diff = 1 - total[lead] / total[primary];
     $("rates").replaceChildren();
-    txt(
-      "tableIntro",
-      t(
-        fmt(row.count) +
-          " files. SwathPack saves " +
-          pct(diff) +
-          " against lifting + JPEG XL here. Shorter bars mean fewer bytes.",
-        "该范围有 " +
+    if (transferOpen()) {
+      const size = factor(total[lead] / total[standard]);
+      txt(
+        "tableIntro",
+        t(
           fmt(row.count) +
-          " 个文件。相对插值滤波 + JPEG XL，SwathPack 节省 " +
-          pct(diff) +
-          "。条形越短，文件越小。",
-      ),
-    );
+            " files. SwathPack takes " +
+            size +
+            " the space of JPEG XL. Shorter bars mean fewer bytes.",
+          "共 " +
+            fmt(row.count) +
+            " 个文件。SwathPack 占用空间为 JPEG XL 的 " +
+            size +
+            "。条形越短，文件越小。",
+        ),
+      );
+    } else
+      txt(
+        "tableIntro",
+        t(
+          fmt(row.count) +
+            (row.count === 1
+              ? " file. SwathPack saves "
+              : " files. SwathPack saves ") +
+            pct(diff) +
+            " against lifting + JPEG XL here. Shorter bars mean fewer bytes.",
+          "该范围有 " +
+            fmt(row.count) +
+            " 个文件。相对插值滤波 + JPEG XL，SwathPack 节省 " +
+            pct(diff) +
+            "。条形越短，文件越小。",
+        ),
+      );
     for (const [name, n] of Object.entries(total).sort((a, b) => a[1] - b[1])) {
       const li = el("li"),
         bar = el("i");
       li.className =
-        name === lead ? "chosen" : name === primary ? "reference" : "";
+        name === lead
+          ? "chosen"
+          : name === (transferOpen() ? standard : primary)
+            ? "reference"
+            : "";
       bar.style.width = (n * 100) / max + "%";
       bar.setAttribute("aria-hidden", "true");
       li.dataset.method = name;
@@ -866,6 +977,14 @@
   function options() {
     const pick = $("subset"),
       previous = pick.value;
+    if (transferOpen()) {
+      const rows = crossRows();
+      pick.replaceChildren(
+        ...Array.from(rows, ([key, row]) => new Option(row.name, key)),
+      );
+      pick.value = rows.has(previous) ? previous : "all";
+      return;
+    }
     pick.replaceChildren(new Option(t("All test files", "全部测试图"), "all"));
     const categories = {
       AnnualCrop: "一年生作物",
@@ -894,11 +1013,35 @@
       }
       pick.append(group);
     }
-    pick.value = previous || "all";
+    pick.value = Array.from(pick.options).some((opt) => opt.value === previous)
+      ? previous
+      : "all";
   }
   function evidence() {
+    const followup = transferOpen();
+    $("evidencePage").classList.toggle("transfer", followup);
+    $("evidenceLink").href = followup ? "#transfer" : "#evidence";
+    for (const [id, active] of [
+      ["euroTab", !followup],
+      ["cloudTab", followup],
+    ]) {
+      if (active) $(id).setAttribute("aria-current", "page");
+      else $(id).removeAttribute("aria-current");
+    }
+    txt(
+      "scopeLabel",
+      followup
+        ? t("External panel", "跨来源分层测试")
+        : t("Geographic holdout", "地理隔离测试集"),
+    );
+    const root = "https://github.com/EeeEricxiao/swathpack/blob/main/study/";
+    $("protocol").href =
+      root + (followup ? "transfer-plan.md" : "measurement.md");
+    $("recordsLink").href =
+      root + (followup ? "records/transfer.csv" : "records/test.csv");
     options();
     rates();
+    if (followup) return transferNotes();
     const matched = data.methods[primary];
     const count = fmt(data.files),
       regions = data.regions;
@@ -909,12 +1052,12 @@
           count +
           " test files come from " +
           regions +
-          " geographic cells excluded from training and validation. Each of the 19 encoders had to recover every byte of the TIFF, including its geotags.",
+          " geographic cells excluded from training and validation. Each of the 19 encoders had to recover every byte of the TIFF, including its geotags. On a second source, CloudSEN12, the same model loses to JPEG XL at all 50 locations.",
         "测试集包含 " +
           regions +
           " 个未参与训练和验证的地理网格，共 " +
           count +
-          " 张图。19 种方案都必须逐字节还原整份 TIFF，包括地理标签。",
+          " 张图。19 种方案都必须逐字节还原整份 TIFF，包括地理标签。换到 CloudSEN12 后，同一个模型在全部 50 个地点都落后于 JPEG XL。",
       ),
     );
     $("headline").replaceChildren();
@@ -991,7 +1134,7 @@
   }
 
   function navigate() {
-    const show = location.hash === "#evidence";
+    const show = comparisonOpen();
     $("labPage").hidden = show;
     $("evidencePage").hidden = !show;
     for (const [id, on] of [

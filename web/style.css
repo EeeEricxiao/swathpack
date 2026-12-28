@@ -797,6 +797,33 @@ dialog::backdrop {
   pointer-events: none;
 }
 
+.datasets {
+  margin-bottom: 14px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.datasets a {
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  border-radius: 7px;
+  font-size: 14px;
+  color: var(--soft);
+}
+.datasets a:hover {
+  color: var(--text);
+}
+.datasets a[aria-current] {
+  color: var(--accent);
+  background: var(--surface);
+  border-color: var(--accent);
+}
+#cloudTab[aria-current],
+#evidencePage.transfer .summaryStats strong {
+  color: var(--copper);
+  border-color: var(--copper);
+}
 #evidenceIntro,
 #tableIntro,
 #benchmarkNotes p {

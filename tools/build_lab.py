@@ -56,9 +56,18 @@ def render(binary):
         raise ValueError("expected a small WebAssembly module")
     if any(s in binary.lower() for s in (b"c:\\", b"d:\\", b"/users/", b"/home/", b"\\users\\")):
         raise ValueError("a local path is embedded in the Wasm module")
+    ids = re.findall(r'\bid="([^"]+)"', read(SOURCE / "index.html"))
+    if len(ids) != len(set(ids)):
+        raise ValueError("duplicate element id in HTML template")
     payload = {
         "module": encode(binary),
         "evidence": json.loads(read(RECORDS / "test-summary.json")),
+        "transfer": json.loads(read(RECORDS / "transfer-summary.json")),
+        "diagnostic": json.loads(read(RECORDS / "diagnostic.json"))["cloudsen12"],
+        "locations": [
+            r["id"].split("__")[0]
+            for r in csv.DictReader(read(RECORDS / "cloudsen12.csv").splitlines())
+        ],
         "timing": json.loads(read(RECORDS / "timing-summary.json")),
         "samples": samples(),
     }
