@@ -13,7 +13,8 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.1.0"
+VERSION = "0.2.0"
+PROGRAMS = ("swathgrid", "swathgrid.exe")
 
 
 def digest(raw):
@@ -38,17 +39,20 @@ def platform(data):
 
 def metadata(executable):
     target = platform(executable)
-    if (ROOT / "models/eurosat-v1.swn").read_bytes() not in executable:
-        raise ValueError("missing built-in model")
-    exe = "swathpack.exe" if target.startswith("windows-") else "swathpack"
-    files = {exe: executable, "river.swp": (ROOT / "web/samples/river.swp").read_bytes()}
+    for path in ("models/eurosat-v1.swn", "grid/models/cloudsen12-v2.swn"):
+        if (ROOT / path).read_bytes() not in executable:
+            raise ValueError(f"missing built-in model {path}")
+    exe = PROGRAMS[int(target.startswith("windows-"))]
+    files = {exe: executable}
+    for example in ("river.swp", "ridges.swp"):
+        files[example] = (ROOT / "web/samples" / example).read_bytes()
     for name in ("LICENSE", "USAGE.md", "web/Rust-LICENSE-MIT.txt", "web/EuroSAT-LICENSE.txt"):
         files[Path(name).name] = (ROOT / name).read_bytes()
     text = (ROOT / "NOTICE.md").read_text(encoding="utf-8")
-    text = text.replace(
-        "](web/samples/manifest.json)",
-        f"](https://github.com/EeeEricxiao/swathpack/blob/v{VERSION}/web/samples/manifest.json)",
-    )
+    for path in ("web/samples/manifest.json", "web/samples/grid.json", "grid/study/selection.md"):
+        text = text.replace(
+            f"]({path})", f"](https://github.com/EeeEricxiao/swathpack/blob/v{VERSION}/{path})"
+        )
     files["NOTICE.md"] = text.replace("](web/", "](").encode("utf-8")
     files["SHA256SUMS"] = "".join(f"{digest(files[k])}  {k}\n" for k in sorted(files)).encode(
         "ascii"
@@ -57,17 +61,17 @@ def metadata(executable):
 
 
 def attributes(name):
-    return (stat.S_IFREG | (0o755 if name in ("swathpack", "swathpack.exe") else 0o644)) << 16
+    return (stat.S_IFREG | (0o755 if name in PROGRAMS else 0o644)) << 16
 
 
 def verify(path):
     """Read an archive without executing downloaded code or extracting paths."""
     with zipfile.ZipFile(path) as archive:
         members = archive.infolist()
-        if len(members) != 8 or any(info.file_size > 8 << 20 for info in members):
+        if len(members) != 9 or any(info.file_size > 8 << 20 for info in members):
             raise ValueError("unexpected archive dimensions")
         names = archive.namelist()
-        programs = [name for name in names if name in ("swathpack", "swathpack.exe")]
+        programs = [name for name in names if name in PROGRAMS]
         if len(programs) != 1:
             raise ValueError("wrong executable count")
         binary = archive.read(programs[0])
@@ -94,7 +98,7 @@ def exercise(folder, command):
             raise RuntimeError(f"unexpected exit status for {args}: {result.stderr!r}")
         return result.stdout
 
-    if run("--version").strip() != f"swathpack {VERSION}".encode():
+    if run("--version").strip() != f"swathgrid {VERSION}".encode():
         raise ValueError("wrong program version")
     meta = json.loads(run("info", "river.swp"))
     if (meta["width"], meta["height"], meta["bands"], meta["model_crc32"]) != (
@@ -123,6 +127,45 @@ def exercise(folder, command):
     )
     if (folder / "crop.raw").read_bytes() != expected:
         raise ValueError("crop differs from the source")
+    info = json.loads(run("info", "ridges.swp"))
+    if (info["width"], info["height"], info["columns"], info["rows"], info["model_crc32"]) != (
+        256,
+        256,
+        4,
+        4,
+        "6d063305",
+    ):
+        raise ValueError("unexpected grid example")
+    run("check", "ridges.swp")
+    run("unpack", "ridges.swp", "ridges.tif")
+    scene = (folder / "ridges.tif").read_bytes()
+    rec = json.loads((ROOT / "web/samples/grid.json").read_bytes())["ridges"]
+    if digest(scene) != rec["original_sha256"]:
+        raise ValueError("grid example differs from the study")
+    run("pack", "ridges.tif", "auto.swp")
+    if digest((folder / "auto.swp").read_bytes()) != rec["packed_sha256"]:
+        raise ValueError("auto did not recover the grid bitstream")
+    run("--profile", "eurosat", "pack", "ridges.tif", "classic.swp")
+    run("unpack", "classic.swp", "classic.tif")
+    if (folder / "classic.tif").read_bytes() != scene:
+        raise ValueError("switching models changed the TIFF")
+    run("crop", "63", "63", "128", "128", "ridges.swp", "edges.raw")
+    expected = b"".join(
+        scene[196 + (256 * y + 63) * 26 : 196 + (256 * y + 191) * 26] for y in range(63, 191)
+    )
+    if (folder / "edges.raw").read_bytes() != expected:
+        raise ValueError("nine-tile crop differs")
+    run("crop", "255", "255", "2", "1", "ridges.swp", "outside.raw", ok=False)
+    if (folder / "outside.raw").exists():
+        raise ValueError("invalid window wrote output")
+    broken = bytearray((folder / "ridges.swp").read_bytes())
+    broken[-1] ^= 1
+    (folder / "broken.swp").write_bytes(broken)
+    run("check", "broken.swp", ok=False)
+    run("unpack", "broken.swp", "broken.tif", ok=False)
+    run("crop", "63", "63", "128", "128", "broken.swp", "partial.raw")
+    if (folder / "broken.tif").exists() or (folder / "partial.raw").read_bytes() != expected:
+        raise ValueError("integrity checks differ from the read area")
 
 
 def build(path, out):
