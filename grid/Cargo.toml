@@ -1,0 +1,29 @@
+[package]
+name = "swathgrid"
+version = "0.2.0"
+edition = "2021"
+default-run = "swathgrid"
+rust-version = "1.85"
+authors = ["EeeEricxiao"]
+description = "Resolution-aware integer neural coding profile for SwathPack"
+repository = "https://github.com/EeeEricxiao/swathpack"
+license = "MIT"
+publish = false
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+overflow-checks = true
+
+[features]
+research = []
+
+[dependencies]
+swathpack = { path = ".." }
+
+
+[[bin]]
+name = "swathgrid-tools"
+path = "src/bin/swathgrid-tools.rs"
+required-features = ["research"]

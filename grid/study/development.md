@@ -1,0 +1,16 @@
+# Development record
+
+The [split](selection.md) was committed before retrieving pixels for any of the 495 sites. The index, the sampled sites and the image pointers for train and validation have separate digests. We read each downloaded development TIFF with tifffile / imagecodecs and again with a file-specific tag reader, the GDAL band descriptions, Zstandard and unsigned cumulative sums. The two paths agreed for all 345 images and all 12,420 derived files. No training and validation file shared a SHA-256 digest. Every 2019 training or validation file has a 196-byte TIFF prefix.
+
+## What motivated the design
+
+Exploratory summaries on the 45 validation sites showed that every tile could be divided by four without loss. Using every second chip, all 810 fine grids were 64 × 64. Eighteen intermediate grids remained 64 × 64 too. A rule that always drops alternating rows would be destructive. We therefore need an explicit representation for every retained grid, including atypical sampling. Center-aligned differences between neighboring pixels in different bands were often correlated.
+
+Before developing the codec we also considered simple linear prediction on the first training chip of each of the 300 sites. Subtract a linear function of already available bands, after averaging them over the destination cells. Then try a median-edge predictor on the result. The error statistic excludes the top row and left column. For an initial comparison we fitted signed slopes to either plane levels with the mean removed or first differences. With B03 as an anchor the mean absolute B02 error in shifted units fell from 9.27 to 6.51 with level fitting and to 6.10 with differences. For B08, predicted from the visible bands, it fell from 17.41 to 14.31 and 12.38. These are exploratory prediction errors, without coding costs. They guided the use of first differences for the new design.
+
+## Comparison commitments
+
+* Fit the spectral coefficients at the encoder, quantize them and charge for transmitting them. Never use unreconstructed reference bands. Downsampling is conditional on exact repeat masks. The decoder uses integer operations throughout.
+* Fit neural parameters and entropy frequencies on the training partition. Compare to a codec with the same conditional grids and learned histograms but the network disabled. Include a matched JPEG XL control with the masks, shift and spectral predictor, plus untransformed JPEG XL. Determine control settings on validation. Retain every chip of every site including outliers.
+* Preserve the first model as a separate option with the original file-format behavior and its original claims. Do not count this second panel as an unadapted cross-dataset test. Training and test come from the same distribution channel, with deliberately different dates and some held-out regions.
+* Check a second implementation against the deployed integer code. Report total bytes including headers and image-specific side information. Show the consequence of paying for model parameters once. Condition inference on the fixed study design, resampling sites within the zone and clear-cover groups. Freeze the actual models, evaluation procedure, summaries to report and comparator choices before fetching test images.
