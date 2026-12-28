@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 482" width="1080" height="482" role="img" aria-labelledby="t d">
+<title id="t">Where do earlier bands help?</title><desc id="d">Validation surrogate in bits per retained event. Best quantized checkpoint per expert, seed 53.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif} .num{font-family:Consolas,Menlo,monospace}</style>
+<rect x="0.00" y="0.00" width="1080.00" height="482.00" fill="#101617" rx="18"/>
+<text x="35.00" y="49.00" font-size="30" font-weight="700" text-anchor="start" fill="#edf5ec">Where do earlier bands help?</text>
+<text x="36.00" y="81.00" font-size="18" font-weight="400" text-anchor="start" fill="#a9bdbd">Validation surrogate in bits per retained event. Best quantized checkpoint per expert, seed 53.</text>
+<text x="300.00" y="133.00" font-size="15" font-weight="400" text-anchor="middle" fill="#a9bdbd" class="num">4.0</text>
+<line x1="300.00" y1="143.00" x2="300.00" y2="366.00" stroke="#364748" stroke-width="1" stroke-dasharray="none"/>
+<text x="434.00" y="133.00" font-size="15" font-weight="400" text-anchor="middle" fill="#a9bdbd" class="num">4.5</text>
+<line x1="434.00" y1="143.00" x2="434.00" y2="366.00" stroke="#364748" stroke-width="1" stroke-dasharray="none"/>
+<text x="568.00" y="133.00" font-size="15" font-weight="400" text-anchor="middle" fill="#a9bdbd" class="num">5.0</text>
+<line x1="568.00" y1="143.00" x2="568.00" y2="366.00" stroke="#364748" stroke-width="1" stroke-dasharray="none"/>
+<text x="702.00" y="133.00" font-size="15" font-weight="400" text-anchor="middle" fill="#a9bdbd" class="num">5.5</text>
+<line x1="702.00" y1="143.00" x2="702.00" y2="366.00" stroke="#364748" stroke-width="1" stroke-dasharray="none"/>
+<text x="836.00" y="133.00" font-size="15" font-weight="400" text-anchor="middle" fill="#a9bdbd" class="num">6.0</text>
+<line x1="836.00" y1="143.00" x2="836.00" y2="366.00" stroke="#364748" stroke-width="1" stroke-dasharray="none"/>
+<text x="36.00" y="133.00" font-size="14" font-weight="700" text-anchor="start" fill="#a9bdbd">PREDICTION GROUP</text>
+<text x="1044.00" y="133.00" font-size="14" font-weight="700" text-anchor="end" fill="#a9bdbd">DIFFERENCE</text>
+<text x="36.00" y="177.00" font-size="19" font-weight="400" text-anchor="start" fill="#edf5ec">Green</text>
+<text x="1044.00" y="177.00" font-size="18" font-weight="400" text-anchor="end" fill="#a9bdbd" class="num">0.000</text>
+<line x1="573.39" y1="171.00" x2="573.39" y2="171.00" stroke="#a9bdbd" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="573.39" cy="171.00" r="9.00" fill="#8ab9ff" stroke="none" stroke-width="2"/>
+<circle cx="573.39" cy="171.00" r="5.80" fill="#cefa80" stroke="#101617" stroke-width="2"/>
+<text x="557.39" y="177.00" font-size="17" font-weight="400" text-anchor="end" fill="#cefa80" class="num">5.020</text>
+<text x="589.39" y="177.00" font-size="17" font-weight="400" text-anchor="start" fill="#8ab9ff" class="num">5.020</text>
+<text x="36.00" y="232.00" font-size="19" font-weight="400" text-anchor="start" fill="#edf5ec">Blue and red</text>
+<text x="1044.00" y="232.00" font-size="18" font-weight="400" text-anchor="end" fill="#a9bdbd" class="num">0.487</text>
+<line x1="446.45" y1="226.00" x2="577.05" y2="226.00" stroke="#a9bdbd" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="577.05" cy="226.00" r="9.00" fill="#8ab9ff" stroke="none" stroke-width="2"/>
+<circle cx="446.45" cy="226.00" r="5.80" fill="#cefa80" stroke="#101617" stroke-width="2"/>
+<text x="430.45" y="232.00" font-size="17" font-weight="400" text-anchor="end" fill="#cefa80" class="num">4.546</text>
+<text x="593.05" y="232.00" font-size="17" font-weight="400" text-anchor="start" fill="#8ab9ff" class="num">5.034</text>
+<text x="36.00" y="287.00" font-size="19" font-weight="400" text-anchor="start" fill="#edf5ec">NIR and red edge</text>
+<text x="1044.00" y="287.00" font-size="18" font-weight="400" text-anchor="end" fill="#a9bdbd" class="num">0.731</text>
+<line x1="635.89" y1="281.00" x2="831.78" y2="281.00" stroke="#a9bdbd" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="831.78" cy="281.00" r="9.00" fill="#8ab9ff" stroke="none" stroke-width="2"/>
+<circle cx="635.89" cy="281.00" r="5.80" fill="#cefa80" stroke="#101617" stroke-width="2"/>
+<text x="619.89" y="287.00" font-size="17" font-weight="400" text-anchor="end" fill="#cefa80" class="num">5.253</text>
+<text x="847.78" y="287.00" font-size="17" font-weight="400" text-anchor="start" fill="#8ab9ff" class="num">5.984</text>
+<text x="36.00" y="342.00" font-size="19" font-weight="400" text-anchor="start" fill="#edf5ec">Other bands</text>
+<text x="1044.00" y="342.00" font-size="18" font-weight="400" text-anchor="end" fill="#a9bdbd" class="num">0.702</text>
+<line x1="375.44" y1="336.00" x2="563.70" y2="336.00" stroke="#a9bdbd" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="563.70" cy="336.00" r="9.00" fill="#8ab9ff" stroke="none" stroke-width="2"/>
+<circle cx="375.44" cy="336.00" r="5.80" fill="#cefa80" stroke="#101617" stroke-width="2"/>
+<text x="359.44" y="342.00" font-size="17" font-weight="400" text-anchor="end" fill="#cefa80" class="num">4.282</text>
+<text x="579.70" y="342.00" font-size="17" font-weight="400" text-anchor="start" fill="#8ab9ff" class="num">4.984</text>
+<line x1="36.00" y1="382.00" x2="1044.00" y2="382.00" stroke="#364748" stroke-width="1" stroke-dasharray="none"/>
+<circle cx="44.00" cy="410.00" r="6.00" fill="#cefa80" stroke="none" stroke-width="2"/>
+<text x="60.00" y="416.00" font-size="17" font-weight="400" text-anchor="start" fill="#edf5ec">Spectral + spatial</text>
+<circle cx="282.00" cy="410.00" r="7.00" fill="#8ab9ff" stroke="none" stroke-width="2"/>
+<text x="301.00" y="416.00" font-size="17" font-weight="400" text-anchor="start" fill="#edf5ec">Spatial only</text>
+<text x="1045.00" y="416.00" font-size="17" font-weight="400" text-anchor="end" fill="#a9bdbd">Green is decoded first. Both fits see the same inputs.</text>
+<text x="36.00" y="455.00" font-size="17" font-weight="400" text-anchor="start" fill="#a9bdbd">Each network was fitted separately. File rates also account for copied samples and all side information.</text>
+</svg>

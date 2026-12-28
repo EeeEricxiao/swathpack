@@ -6,5 +6,7 @@
 *.swn binary
 *.tif binary
 study/records/** linguist-generated=true
+grid/study/records/** linguist-generated=true
+grid/study/figures/*.svg linguist-generated=true
 study/figures/*.svg linguist-generated=true
 docs/index.html linguist-generated=true

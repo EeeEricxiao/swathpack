@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 584" width="1080" height="584" role="img" aria-labelledby="t d">
+<title id="t">Which predictor fits the source?</title><desc id="d">Bits per band sample including file overhead. Both neural profiles assume a shared model.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif} .num{font-family:Consolas,Menlo,monospace}</style>
+<rect x="0.00" y="0.00" width="1080.00" height="584.00" fill="#101617" rx="18"/>
+<text x="35.00" y="49.00" font-size="30" font-weight="700" text-anchor="start" fill="#edf5ec">Which predictor fits the source?</text>
+<text x="36.00" y="81.00" font-size="18" font-weight="400" text-anchor="start" fill="#a9bdbd">Bits per band sample including file overhead. Both neural profiles assume a shared model.</text>
+<text x="485.00" y="127.00" font-size="15" font-weight="400" text-anchor="middle" fill="#a9bdbd" class="num">0</text>
+<line x1="485.00" y1="139.00" x2="485.00" y2="498.00" stroke="#364748" stroke-width="1" stroke-dasharray="none"/>
+<text x="611.00" y="127.00" font-size="15" font-weight="400" text-anchor="middle" fill="#a9bdbd" class="num">2</text>
+<line x1="611.00" y1="139.00" x2="611.00" y2="498.00" stroke="#364748" stroke-width="1" stroke-dasharray="none"/>
+<text x="737.00" y="127.00" font-size="15" font-weight="400" text-anchor="middle" fill="#a9bdbd" class="num">4</text>
+<line x1="737.00" y1="139.00" x2="737.00" y2="498.00" stroke="#364748" stroke-width="1" stroke-dasharray="none"/>
+<text x="863.00" y="127.00" font-size="15" font-weight="400" text-anchor="middle" fill="#a9bdbd" class="num">6</text>
+<line x1="863.00" y1="139.00" x2="863.00" y2="498.00" stroke="#364748" stroke-width="1" stroke-dasharray="none"/>
+<text x="989.00" y="127.00" font-size="15" font-weight="400" text-anchor="middle" fill="#a9bdbd" class="num">8</text>
+<line x1="989.00" y1="139.00" x2="989.00" y2="498.00" stroke="#364748" stroke-width="1" stroke-dasharray="none"/>
+<text x="36.00" y="126.00" font-size="14" font-weight="700" text-anchor="start" fill="#a9bdbd">DATASET</text>
+<text x="253.00" y="126.00" font-size="14" font-weight="700" text-anchor="start" fill="#a9bdbd">FILE CODER</text>
+<text x="36.00" y="167.00" font-size="18" font-weight="700" text-anchor="start" fill="#edf5ec">EuroSAT MS</text>
+<text x="36.00" y="197.00" font-size="16" font-weight="400" text-anchor="start" fill="#a9bdbd">5,139 files</text>
+<text x="36.00" y="226.00" font-size="16" font-weight="400" text-anchor="start" fill="#ffb077">Grid post hoc</text>
+<text x="253.00" y="166.00" font-size="17" font-weight="400" text-anchor="start" fill="#8ab9ff">EuroSAT profile</text>
+<rect x="485.00" y="153.00" width="215.39" height="14.00" fill="#8ab9ff" rx="3"/>
+<text x="710.39" y="166.00" font-size="16" font-weight="400" text-anchor="start" fill="#8ab9ff" class="num">3.419</text>
+<text x="253.00" y="196.00" font-size="17" font-weight="400" text-anchor="start" fill="#cefa80">Grid profile</text>
+<rect x="485.00" y="183.00" width="324.62" height="14.00" fill="#cefa80" rx="3"/>
+<text x="819.62" y="196.00" font-size="16" font-weight="400" text-anchor="start" fill="#cefa80" class="num">5.153</text>
+<text x="253.00" y="226.00" font-size="17" font-weight="400" text-anchor="start" fill="#79d9cf">Lifting + JPEG XL</text>
+<rect x="485.00" y="213.00" width="250.99" height="14.00" fill="#79d9cf" rx="3"/>
+<text x="745.99" y="226.00" font-size="16" font-weight="400" text-anchor="start" fill="#79d9cf" class="num">3.984</text>
+<line x1="36.00" y1="254.00" x2="1044.00" y2="254.00" stroke="#364748" stroke-width="1" stroke-dasharray="none"/>
+<text x="36.00" y="293.00" font-size="18" font-weight="700" text-anchor="start" fill="#edf5ec">CloudSEN12 · first 50</text>
+<text x="36.00" y="323.00" font-size="16" font-weight="400" text-anchor="start" fill="#a9bdbd">1,800 files</text>
+<text x="36.00" y="352.00" font-size="16" font-weight="400" text-anchor="start" fill="#ffb077">Grid post hoc</text>
+<text x="253.00" y="292.00" font-size="17" font-weight="400" text-anchor="start" fill="#8ab9ff">EuroSAT profile</text>
+<rect x="485.00" y="279.00" width="463.41" height="14.00" fill="#8ab9ff" rx="3"/>
+<text x="958.41" y="292.00" font-size="16" font-weight="400" text-anchor="start" fill="#8ab9ff" class="num">7.356</text>
+<text x="253.00" y="322.00" font-size="17" font-weight="400" text-anchor="start" fill="#cefa80">Grid profile</text>
+<rect x="485.00" y="309.00" width="142.54" height="14.00" fill="#cefa80" rx="3"/>
+<text x="637.54" y="322.00" font-size="16" font-weight="400" text-anchor="start" fill="#cefa80" class="num">2.263</text>
+<text x="253.00" y="352.00" font-size="17" font-weight="400" text-anchor="start" fill="#79d9cf">16-bit JPEG XL</text>
+<rect x="485.00" y="339.00" width="166.44" height="14.00" fill="#79d9cf" rx="3"/>
+<text x="661.44" y="352.00" font-size="16" font-weight="400" text-anchor="start" fill="#79d9cf" class="num">2.642</text>
+<line x1="36.00" y1="380.00" x2="1044.00" y2="380.00" stroke="#364748" stroke-width="1" stroke-dasharray="none"/>
+<text x="36.00" y="419.00" font-size="18" font-weight="700" text-anchor="start" fill="#edf5ec">CloudSEN12 · new 150</text>
+<text x="36.00" y="449.00" font-size="16" font-weight="400" text-anchor="start" fill="#a9bdbd">5,400 files</text>
+<text x="36.00" y="478.00" font-size="16" font-weight="400" text-anchor="start" fill="#cefa80">Grid held out</text>
+<text x="253.00" y="418.00" font-size="17" font-weight="400" text-anchor="start" fill="#8ab9ff">EuroSAT profile</text>
+<rect x="485.00" y="405.00" width="455.80" height="14.00" fill="#8ab9ff" rx="3"/>
+<text x="950.80" y="418.00" font-size="16" font-weight="400" text-anchor="start" fill="#8ab9ff" class="num">7.235</text>
+<text x="253.00" y="448.00" font-size="17" font-weight="400" text-anchor="start" fill="#cefa80">Grid profile</text>
+<rect x="485.00" y="435.00" width="137.98" height="14.00" fill="#cefa80" rx="3"/>
+<text x="632.98" y="448.00" font-size="16" font-weight="400" text-anchor="start" fill="#cefa80" class="num">2.190</text>
+<text x="253.00" y="478.00" font-size="17" font-weight="400" text-anchor="start" fill="#79d9cf">JPEG XL · best of four</text>
+<rect x="485.00" y="465.00" width="148.71" height="14.00" fill="#79d9cf" rx="3"/>
+<text x="643.71" y="478.00" font-size="16" font-weight="400" text-anchor="start" fill="#79d9cf" class="num">2.361</text>
+<line x1="36.00" y1="508.00" x2="1044.00" y2="508.00" stroke="#364748" stroke-width="1" stroke-dasharray="none"/>
+<text x="36.00" y="537.00" font-size="17" font-weight="400" text-anchor="start" fill="#edf5ec">The first two rows reuse known files. The final row uses a locked 2020 panel after fitting on 2019 data.</text>
+<text x="36.00" y="563.00" font-size="16" font-weight="400" text-anchor="start" fill="#a9bdbd">Compare within rows. Input preparation and JPEG XL controls differ across the three studies.</text>
+</svg>
