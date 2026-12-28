@@ -106,3 +106,38 @@ def test_transfer_report():
     for variant in (raw.replace(b"\n0,0,", b"\n1,0,", 1), raw[:-512], raw + raw):
         with pytest.raises(ValueError):
             report.read(variant)
+
+
+def test_groupwise_repeats_vs_joint_masks(tmp_path):
+    from transfer import diagnose
+
+    path = tmp_path / "pixels.raw"
+    npgrid = np.arange(4096, dtype="<u2").reshape(64, 64) * 4
+    src = np.stack([npgrid] * 13, axis=2)
+    src[:, :, diagnose.GROUPS["20m"]] = (
+        npgrid[::2, ::2].repeat(2, axis=0).repeat(2, axis=1)[..., None]
+    )
+    src[:, :, diagnose.GROUPS["60m"]] = 4
+    src[0, 0, 2] = 3
+    src.tofile(path)
+    stats = diagnose.describe(path, 1)
+    assert stats["joint"]["compacted_shapes"] == {"64x64": 1}
+    assert stats["joint"]["all_values_divisible_by_four"] == 0
+    assert stats["20m"]["compacted_shapes"] == {"32x32": 1}
+    assert stats["20m"]["all_values_divisible_by_four"] == 1
+    assert stats["20m"]["removable_site_fraction"] == 0.75
+    assert stats["60m"]["compacted_shapes"] == {"1x1": 1}
+
+
+def test_diagnostic_record_totals():
+    records = json.loads((source.PANEL.parent / "diagnostic.json").read_bytes())
+    for sample in records.values():
+        for data in sample.values():
+            counts = data["compacted_shapes"]
+            n = sum(counts.values())
+            assert n == data["files"]
+            total = sum(
+                int(w) * int(h) * c for key, c in counts.items() for w, h in [key.split("x")]
+            )
+            assert data["removable_site_fraction"] == round(1 - total / (n * 4096), 9)
+    assert records["cloudsen12"]["joint"]["compacted_shapes"] == {"64x64": 1800}

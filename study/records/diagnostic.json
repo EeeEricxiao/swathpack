@@ -1,0 +1,140 @@
+{
+  "eurosat_validation": {
+    "10m": {
+      "files": 4581,
+      "all_values_divisible_by_four": 0,
+      "removable_site_fraction": 0.032187018,
+      "compacted_shapes": {
+        "62x62": 13,
+        "62x63": 161,
+        "63x62": 165,
+        "63x63": 4242
+      }
+    },
+    "20m": {
+      "files": 4581,
+      "all_values_divisible_by_four": 0,
+      "removable_site_fraction": 0.032187018,
+      "compacted_shapes": {
+        "62x62": 13,
+        "62x63": 161,
+        "63x62": 165,
+        "63x63": 4242
+      }
+    },
+    "60m": {
+      "files": 4581,
+      "all_values_divisible_by_four": 0,
+      "removable_site_fraction": 0.032187018,
+      "compacted_shapes": {
+        "62x62": 13,
+        "62x63": 161,
+        "63x62": 165,
+        "63x63": 4242
+      }
+    },
+    "joint": {
+      "files": 4581,
+      "all_values_divisible_by_four": 0,
+      "removable_site_fraction": 0.032187018,
+      "compacted_shapes": {
+        "62x62": 13,
+        "62x63": 161,
+        "63x62": 165,
+        "63x63": 4242
+      }
+    }
+  },
+  "cloudsen12": {
+    "10m": {
+      "files": 1800,
+      "all_values_divisible_by_four": 1800,
+      "removable_site_fraction": 0.0,
+      "compacted_shapes": {
+        "64x64": 1800
+      }
+    },
+    "20m": {
+      "files": 1800,
+      "all_values_divisible_by_four": 1800,
+      "removable_site_fraction": 0.697436523,
+      "compacted_shapes": {
+        "32x32": 432,
+        "32x33": 360,
+        "33x32": 432,
+        "33x33": 468,
+        "64x64": 108
+      }
+    },
+    "60m": {
+      "files": 1800,
+      "all_values_divisible_by_four": 1800,
+      "removable_site_fraction": 0.925410699,
+      "compacted_shapes": {
+        "11x11": 420,
+        "11x12": 408,
+        "12x11": 432,
+        "12x12": 432,
+        "36x37": 1,
+        "37x46": 1,
+        "39x37": 1,
+        "40x41": 1,
+        "40x44": 1,
+        "40x45": 1,
+        "42x43": 1,
+        "42x48": 1,
+        "43x45": 2,
+        "43x48": 1,
+        "44x38": 1,
+        "44x43": 1,
+        "45x36": 1,
+        "45x43": 1,
+        "45x47": 1,
+        "45x49": 2,
+        "46x38": 1,
+        "46x43": 1,
+        "46x45": 1,
+        "46x46": 1,
+        "46x48": 1,
+        "46x49": 2,
+        "47x38": 1,
+        "47x41": 1,
+        "47x45": 1,
+        "47x46": 2,
+        "48x43": 1,
+        "48x45": 1,
+        "48x47": 3,
+        "49x49": 1,
+        "51x54": 1,
+        "52x52": 1,
+        "52x53": 1,
+        "52x55": 1,
+        "53x53": 1,
+        "53x55": 2,
+        "54x54": 3,
+        "54x55": 1,
+        "55x53": 2,
+        "55x54": 2,
+        "55x55": 4,
+        "55x56": 2,
+        "56x50": 2,
+        "56x53": 1,
+        "56x54": 1,
+        "56x55": 3,
+        "56x56": 2,
+        "57x54": 2,
+        "57x55": 3,
+        "57x56": 1,
+        "64x64": 36
+      }
+    },
+    "joint": {
+      "files": 1800,
+      "all_values_divisible_by_four": 1800,
+      "removable_site_fraction": 0.0,
+      "compacted_shapes": {
+        "64x64": 1800
+      }
+    }
+  }
+}
