@@ -16,6 +16,7 @@ SOURCE = ROOT / "web"
 OUTPUT = ROOT / "docs" / "index.html"
 STUDY = ROOT / "study"
 RECORDS = STUDY / "records"
+GRID = ROOT / "grid/study"
 DATA = re.compile(r'<script id="records" type="application/json">([^<]+)</script>')
 
 
@@ -48,7 +49,72 @@ def samples():
         ):
             raise ValueError(f"example mismatch for {name}")
         info["content"] = encode(wire)
-    return meta
+    large = json.loads(read(SOURCE / "samples/grid.json"))
+    sites = [
+        r
+        for r in csv.DictReader(read(GRID / "sites.csv").splitlines())
+        if r["role"] == "validation"
+    ]
+    if set(large) != {"ridges", "stripes"}:
+        raise ValueError("unexpected large examples")
+    for name, info in large.items():
+        row = sites[info["position"]]
+        wire = (SOURCE / "samples" / f"{name}.swp").read_bytes()
+        if (
+            row["id"] != info["source"]
+            or info["name"] != f"{name}.tif"
+            or info["window_xywh"] != [128, 128, 256, 256]
+            or info["bytes"] != len(wire)
+            or hashlib.sha256(wire).hexdigest() != info["packed_sha256"]
+            or wire[8:12] != bytes.fromhex("0533066d")
+        ):
+            raise ValueError(f"invalid grid sample {name}")
+        info["content"] = encode(wire)
+    return {**large, **meta}
+
+
+def grid_records():
+    """Embed the arrays used by the file and location explorers, without Python dependencies."""
+    logs = GRID / "records"
+    results = json.loads(read(logs / "test-summary.json"))
+    if (
+        hashlib.sha256((logs / "test.csv").read_bytes()).hexdigest()
+        != results["measurements_sha256"]
+    ):
+        raise ValueError("test and summary disagree")
+    chips = []
+    candidates = ("plain", "shift", "grid", "spectral")
+    with (
+        (logs / "test.csv").open(encoding="ascii", newline="") as fd,
+        (logs / "test-joint-conformance.csv").open(encoding="ascii", newline="") as check,
+    ):
+        for i, (row, metadata) in enumerate(
+            zip(csv.DictReader(fd), csv.DictReader(check), strict=True)
+        ):
+            site, chip = divmod(i, 36)
+            if (site, chip) != (int(row["site"]), int(row["chip"])) or any(
+                row[k] != metadata[k] for k in ("site", "chip", "sha256")
+            ):
+                raise ValueError("incorrect file pairing")
+            coded = int(row["full-53_bytes"])
+            ref = int(row["select_bytes"])
+            options = [int(row[k + "_bytes"]) for k in candidates]
+            selected = options.index(min(options))
+            if (
+                ref != 1 + options[selected]
+                or candidates[selected] != row["selected"]
+                or coded != int(metadata["bytes"])
+            ):
+                raise ValueError("incorrect control or neural byte count")
+            chips.append([coded, ref, selected, int(metadata["medium"]), int(metadata["coarse"])])
+    if len(chips) != 5400 or len(results["sites"]) != 150:
+        raise ValueError("incomplete grid panel")
+    for i, site in enumerate(results["sites"]):
+        for j, key in enumerate(("full-53", "select")):
+            if site["bytes"][key] != sum(a[j] for a in chips[i * 36 : i * 36 + 36]):
+                raise ValueError("incorrect site total")
+    results["chips"] = chips
+    return results
 
 
 def render(binary):
@@ -63,6 +129,7 @@ def render(binary):
         "module": encode(binary),
         "evidence": json.loads(read(RECORDS / "test-summary.json")),
         "transfer": json.loads(read(RECORDS / "transfer-summary.json")),
+        "grid": grid_records(),
         "diagnostic": json.loads(read(RECORDS / "diagnostic.json"))["cloudsen12"],
         "locations": [
             r["id"].split("__")[0]
@@ -84,7 +151,7 @@ def render(binary):
             + read(SOURCE / "Rust-LICENSE-MIT.txt")
         ),
         "WORKER": read(SOURCE / "codec.cjs") + "\n" + read(SOURCE / "worker.js"),
-        "APP": read(SOURCE / "app.js"),
+        "APP": read(SOURCE / "grid.js") + "\n" + read(SOURCE / "app.js"),
     }
     page = read(SOURCE / "index.html")
     for token, value in replacements.items():

@@ -7,6 +7,7 @@ import hashlib
 import json
 import re
 import struct
+import zlib
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
@@ -14,6 +15,7 @@ from playwright.sync_api import expect, sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 SAMPLES = ROOT / "web" / "samples"
 MANIFEST = json.loads((SAMPLES / "manifest.json").read_bytes())
+GRID = json.loads((SAMPLES / "grid.json").read_bytes())
 PAGES = "https://eeeericxiao.github.io/swathpack/"
 
 
@@ -51,13 +53,165 @@ def layout(page, width):
     )
     size = page.evaluate("""()=>{
       const ids=['body','.heading','.console','.imager','.measures','.spectrum','.values',
-                 '.actions','.modes','.picks','.compareHeader','#rates','.legend'];
+                 '.actions','.modes','.picks','.compareHeader','#rates','.legend','#area','#profiles','#siteMap','#chipMap','#chipReadout','.exploreLayout'];
       return ids.filter(k=>{const el=document.querySelector(k);return el&&el.clientWidth>0&&el.scrollWidth>el.clientWidth+1});
     }""")
     assert not size, (width, size)
 
 
-def pixels_and_downloads(page, snapshot):
+def check_window(page, plain, packed, x, y, w, h, expected_tiles):
+    """Compute the crop and touched payload sizes from direct file offsets."""
+    source_w, source_h, head, tail = struct.unpack_from("<4I", packed, 12)
+    assert 0 <= x < x + w <= source_w and 0 <= y < y + h <= source_h
+    expected = bytearray()
+    for j in range(y, y + h):
+        off = head + (j * source_w + x) * 26
+        expected.extend(plain[off : off + w * 26])
+    nx = (source_w + 63) // 64
+    count = nx * ((source_h + 63) // 64)
+    last = total = touched = 0
+    for i in range(count):
+        top = (i // nx) * 64
+        left = (i % nx) * 64
+        end = struct.unpack_from("<I", packed, 28 + 12 * i)[0]
+        if left < x + w and top < y + h and x < left + 64 and y < top + 64:
+            touched += 1
+            total += end - last
+        last = end
+    assert last + 32 + 12 * count + head + tail == len(packed)
+    assert touched == expected_tiles
+    expect(page.locator("#tileSummary")).to_have_text(f"{expected_tiles} / {count} tiles")
+    expect(page.locator("#cropCost")).to_contain_text(f"{total:,} / {last:,} B")
+    expect(page.locator("#cropInfo")).to_have_text(f"({x}, {y}) · {w} × {h}")
+    assert download(page, "#saveCrop", f"-x{x}-y{y}-{w}x{h}.raw") == expected
+    expect(page.locator("#cropStatus")).to_contain_text(f"Verified {w * h * 26:,}")
+
+
+def profile(page, value):
+    b = page.locator(f"[data-profile='{value}']")
+    b.click()
+    expect(b).to_have_attribute("aria-pressed", "true", timeout=25000)
+    expect(page.locator("#savePacked")).to_be_enabled()
+    expect(page.locator("#alert")).to_be_hidden()
+
+
+def grid_profiles(page, snapshot):
+    loc = page.locator
+    await_file(page, "ridges.tif")
+    entry = GRID["ridges"]
+    expect(loc("#ratio")).to_have_text("7.31×")
+    expect(loc("#bits")).to_have_text("2.19")
+    expect(loc("#value")).to_have_text("1,484")
+    expect(loc("#prediction")).to_have_text("1,689.5")
+    expect(loc("#surprise")).to_have_text("8.11")
+    expect(loc("#profiles [aria-pressed=true]")).to_contain_text("Auto")
+    expect(loc("#gridSize")).to_have_text("233,057 B")
+    expect(loc("#euroSize")).to_have_text("852,381 B")
+    if snapshot:
+        page.screenshot(path=str(snapshot), animations="disabled", full_page=False)
+    packed = download(page, "#savePacked", ".swp")
+    plain = download(page, "#savePlain", ".tif")
+    assert packed == (SAMPLES / "ridges.swp").read_bytes()
+    assert hashlib.sha256(plain).hexdigest() == entry["original_sha256"]
+    loc("#accounting summary").click()
+    expect(loc("#layoutInfo")).to_contain_text("6D063305")
+    expect(loc("#layoutInfo")).to_contain_text("Corrected edge")
+    loc("#accounting summary").click()
+    loc("#area summary").click()
+    expect(loc("#gridOverlay")).to_be_visible()
+    check_window(page, plain, packed, 112, 112, 32, 32, 4)
+    loc("#language").click()
+    expect(loc("#cropStatus")).to_contain_text("已核对")
+    loc("#language").click()
+    loc("#windowSide").select_option("128")
+    expect(loc("#cropStatus")).to_be_empty()
+    check_window(page, plain, packed, 64, 64, 128, 128, 4)
+    loc("#imageFrame").focus()
+    page.keyboard.press("ArrowLeft")
+    page.keyboard.press("ArrowUp")
+    check_window(page, plain, packed, 63, 63, 128, 128, 9)
+    profile(page, 1)
+    expect(loc("#coord")).to_have_text("X 127 / Y 127")
+    classic = download(page, "#savePacked", ".swp")
+    assert len(classic) == 852381
+    assert struct.unpack_from("<I", classic, 8)[0] == 0x78770928
+    assert download(page, "#savePlain", ".tif") == plain
+    check_window(page, plain, classic, 63, 63, 128, 128, 9)
+    profile(page, 2)
+    assert download(page, "#savePacked", ".swp") == packed
+    select_file(page, "forced.swp", classic)
+    await_file(page, "forced.swp")
+    expect(loc("[data-profile='1']")).to_have_attribute("aria-pressed", "true")
+    assert download(page, "#savePacked", ".swp") == classic
+    profile(page, 0)
+    assert download(page, "#savePacked", ".swp") == packed
+    loc("#windowSide").select_option("16")
+    loc("#imageFrame").click(position={"x": 1, "y": 1})
+    check_window(page, plain, packed, 0, 0, 16, 16, 1)
+    for width in (320, 420, 760, 970, 1360):
+        layout(page, width)
+    loc("#area summary").click()
+    loc("button[data-key=stripes]").click()
+    await_file(page, "stripes.tif")
+    assert download(page, "#savePacked", ".swp") == (SAMPLES / "stripes.swp").read_bytes()
+    restored = download(page, "#savePlain", ".tif")
+    assert hashlib.sha256(restored).hexdigest() == GRID["stripes"]["original_sha256"]
+    loc("button[data-view=cost]").click()
+    expect(loc("#loading")).to_be_hidden(timeout=20000)
+    loc("button[data-view=rgb]").click()
+    loc("button[data-key=river]").click()
+
+
+def grid_explorer(page):
+    loc = page.locator
+    expect(loc("#explorer")).to_be_visible()
+    expect(loc("#headline")).to_contain_text("7.22%")
+    expect(loc("#headline")).to_contain_text("5,390 / 5,400")
+    expect(loc("#siteMap button")).to_have_count(150)
+    expect(loc("#chipMap button")).to_have_count(36)
+    expect(loc("#chipMap .loss")).to_have_count(9)
+    expect(loc("#chipReadout")).to_contain_text("3.68%")
+    expect(loc("#rates li")).to_have_count(18)
+    expect(loc("#subset option")).to_have_count(163)
+    expect(loc("#rates [data-method='full-53'] b")).to_have_text("2.190")
+    expect(loc("#siteSelect")).to_have_value("125")
+    loc("#unit").select_option("bytes")
+    expect(loc("#rates [data-method='select'] b")).to_have_text("84,842,379")
+    loc("#subset").select_option("unseen_zones")
+    expect(loc("#tableIntro")).to_contain_text("2,160")
+    expect(loc("#tableIntro")).to_contain_text("7.16%")
+    loc("#subset").select_option("site:30")
+    expect(loc("#siteSelect")).to_have_value("30")
+    expect(loc("#chipMap .loss")).to_have_count(1)
+    loc("#bestFile").click()
+    expect(loc("#chipReadout")).to_contain_text("14.21%")
+    expect(loc("#subset")).to_have_value("site:69")
+    found = set()
+    for _ in range(10):
+        loc("#nextLoss").click()
+        expect(loc("#chipReadout .negative")).to_be_visible()
+        found.add((loc("#siteSelect").input_value(), loc("#chipReadout b").inner_text()))
+    assert len(found) == 10
+    loc("#nextLoss").click()
+    expect(loc("#chipReadout")).to_contain_text("26,364")
+    loc("#chipMap [aria-pressed=true]").press("ArrowRight")
+    expect(loc("#chipReadout b")).to_contain_text("10")
+    loc("#siteMap [aria-pressed=true]").press("Home")
+    expect(loc("#siteSelect")).to_have_value("0")
+    loc("#siteSelect").select_option("125")
+    expect(loc("#chipReadout")).to_contain_text("25,428")
+    expect(loc("#tableIntro")).to_contain_text("36 ")
+    for _ in range(2):
+        for width in (320, 390, 550, 690, 920, 960, 1100, 1350):
+            layout(page, width)
+        loc("#language").click()
+        expect(loc("#siteSelect")).to_have_value("125")
+    loc("#unit").select_option("bits")
+    loc("#euroTab").click()
+    expect(loc("#explorer")).to_be_hidden()
+
+
+def pixels_and_downloads(page):
     await_file(page, MANIFEST["river"]["name"])
     loc = page.locator
     expect(loc("#ratio")).to_have_text("4.44×")
@@ -65,8 +219,6 @@ def pixels_and_downloads(page, snapshot):
     expect(loc("#prediction")).to_have_text("558.25")
     expect(loc("#surprise")).to_have_text("5.68")
     expect(loc("#spectrum button")).to_have_count(13)
-    if snapshot:
-        page.screenshot(path=str(snapshot), animations="disabled", full_page=False)
     # Clicks, keyboards and actual pixel buffers must agree.
     loc("#imageFrame").focus()
     page.keyboard.press("ArrowLeft")
@@ -118,6 +270,16 @@ def upload_and_recover(page, encoded, restored):
     expect(loc("#alert")).to_contain_text("verification")
     expect(loc("#sourceName")).to_have_text("archive.swp")
     assert download(page, "#savePlain", ".tif") == restored
+    # A sound directory can still refer to a model the app does not include.
+    unknown = bytearray(encoded)
+    struct.pack_into("<I", unknown, 8, 0x11223344)
+    width, height, prefix, suffix = struct.unpack_from("<4I", unknown, 12)
+    check = 28 + 12 * ((width + 63) // 64) * ((height + 63) // 64) + prefix + suffix
+    struct.pack_into("<I", unknown, check, zlib.crc32(unknown[:check]))
+    select_file(page, "unknown.swp", bytes(unknown))
+    expect(loc("#alert")).to_contain_text("different model")
+    expect(loc("#sourceName")).to_have_text("archive.swp")
+    assert download(page, "#savePacked", ".swp") == encoded
     select_file(page, "wrong.tif", bytes(33))
     expect(loc("#alert")).to_contain_text("Unsupported TIFF")
     select_file(page, "oversize.raw", bytes(8 * 1024 * 1024 + 26))
@@ -134,6 +296,10 @@ def upload_and_recover(page, encoded, restored):
     loc("#rawOpen").click()
     await_file(page, "raster.raw")
     assert download(page, "#savePlain", ".raw") == raw
+    loc("#area summary").click()
+    loc("#windowSide").select_option("128")
+    check_window(page, raw, download(page, "#savePacked", ".swp"), 0, 0, 64, 64, 1)
+    loc("#area summary").click()
     assert struct.unpack_from("<4I", download(page, "#savePacked", ".swp"), 12) == (64, 64, 0, 0)
     # Exercise non-square partial tiles, repeated lines and a literal.
     for name in ["corners", "literal"]:
@@ -173,6 +339,7 @@ def localization_and_evidence(page):
     expect(loc("#openFile")).to_have_text("打开文件")
     loc("#evidenceLink").click()
     expect(loc("#evidencePage")).to_be_visible()
+    grid_explorer(page)
     expect(loc("#headline")).to_contain_text("14.18%")
     expect(loc("#rates li")).to_have_count(19)
     expect(loc("#subset option")).to_have_count(37)
@@ -235,7 +402,7 @@ def check(engine, url, snapshot):
             browser = getattr(pw, engine).launch(**kwargs)
         try:
             page = browser.new_page(
-                locale="en-US", viewport={"width": 1360, "height": 904}, accept_downloads=True
+                locale="en-US", viewport={"width": 1360, "height": 964}, accept_downloads=True
             )
             page.set_default_timeout(9000)
             errors = []
@@ -255,9 +422,13 @@ def check(engine, url, snapshot):
 
             page.route(re.compile("^https?://"), keep_local)
             page.goto(url + "?lang=en")
-            packed, plain = pixels_and_downloads(page, snapshot)
+            grid_profiles(page, snapshot)
+            packed, plain = pixels_and_downloads(page)
             upload_and_recover(page, packed, plain)
             localization_and_evidence(page)
+            page.goto(url + "?lang=zh#grid")
+            expect(page.locator("#chipReadout")).to_contain_text("3.68%")
+            expect(page.locator("#labPage")).to_be_hidden()
             page.goto(url + "?lang=zh#evidence")
             expect(page.locator("#evidencePage")).to_be_visible()
             assert page.evaluate("()=>window.scrollY") < 2
@@ -266,7 +437,7 @@ def check(engine, url, snapshot):
             print(
                 engine,
                 browser.version,
-                "file equality, keyboard, timing-independent controls, invalid files, responsive views and network checks passed",
+                "both profiles, exact crops, 10 losses, keyboard, invalid files, responsive views and network checks passed",
                 flush=True,
             )
         finally:

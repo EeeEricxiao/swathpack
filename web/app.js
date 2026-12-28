@@ -70,10 +70,20 @@
       ],
     );
   const networks = () =>
-    t(
-      ["Coarse grid", "Smooth band", "Fine band", "Interpolation"],
-      ["粗网格", "平滑波段", "精细波段", "插值细节"],
-    );
+    current?.profile === 2
+      ? t(
+          [
+            "Green",
+            "Blue / red",
+            "NIR / red edge",
+            "Coastal / atmosphere / SWIR",
+          ],
+          ["绿光", "蓝光 / 红光", "近红外 / 红边", "海岸 / 大气 / 短波红外"],
+        )
+      : t(
+          ["Coarse grid", "Smooth band", "Fine band", "Interpolation"],
+          ["粗网格", "平滑波段", "精细波段", "插值细节"],
+        );
   const toError = (code) => Object.assign(new Error("codec"), { code });
   const failureText = (code) =>
     [
@@ -115,8 +125,9 @@
         "The local worker did not start or stopped. Use a browser with WebAssembly SIMD support.",
         "本地处理未能启动或已停止。请使用支持 WebAssembly SIMD 的浏览器。",
       ),
-      t("This file could not be read locally.", "无法在本地读取该文件。"),
+      t("The window is outside the image.", "选区超出了图像范围。"),
       t("Open one file at a time.", "请每次打开一个文件。"),
+      t("This file could not be read locally.", "无法在本地读取该文件。"),
     ][code];
   let failure = 0;
   function alertUser(code = 0) {
@@ -173,7 +184,157 @@
     view = "rgb";
   const pickers = [...document.querySelectorAll("[data-key]")];
   const modes = [...document.querySelectorAll("[data-view]")];
+
+  const profileButtons = [...document.querySelectorAll("[data-profile]")];
+  const activeModel = (run) => (run.profile === 2 ? "Grid" : "EuroSAT");
+  function profileState() {
+    const run = current;
+    const ready = run && run.kind !== 3;
+    $("profiles").hidden = !ready;
+    $("profiles").setAttribute(
+      "aria-label",
+      t("Re-encode with a profile", "选择模型并重新编码"),
+    );
+    for (const b of profileButtons) {
+      const id = Number(b.dataset.profile);
+      b.disabled = !ready || !!job;
+      b.setAttribute("aria-pressed", String(ready && id === run.requested));
+    }
+    if (!ready) return;
+    txt(
+      "selectedProfile",
+      run.requested === 0 ? "→ " + activeModel(run) : t("Compare", "比大小"),
+    );
+    const size = (n) => (n ? fmt(n) + " B" : t("Try", "试算"));
+    txt("gridSize", size(run.gridBytes));
+    txt("euroSize", size(run.eurosatBytes));
+  }
+  function changeProfile(profile) {
+    const run = current;
+    if (!run || run.kind === 3 || job || run.requested === profile) return;
+    const opts = { profile };
+    if (run.kind === 2) Object.assign(opts, { w: run.width, h: run.height });
+    return openData(run.name, run.key, () => run.plain.slice(), opts, true);
+  }
+  function selectedArea(run) {
+    const side = Number($("windowSide").value);
+    const w = Math.min(side, run.width),
+      h = Math.min(side, run.height);
+    const left = Math.max(0, Math.min(x - Math.floor(w / 2), run.width - w));
+    const top = Math.max(0, Math.min(y - Math.floor(h / 2), run.height - h));
+    const firstX = 64 * Math.floor(left / 64),
+      firstY = 64 * Math.floor(top / 64);
+    const right = Math.min(run.width, 64 * Math.ceil((left + w) / 64));
+    const bottom = Math.min(run.height, 64 * Math.ceil((top + h) / 64));
+    const tiles = run.tiles.filter(
+      (v) =>
+        v.col * 64 >= firstX &&
+        v.col * 64 < right &&
+        v.row * 64 >= firstY &&
+        v.row * 64 < bottom,
+    );
+    return {
+      rect: { x: left, y: top, w, h },
+      touched: { x: firstX, y: firstY, w: right - firstX, h: bottom - firstY },
+      tiles,
+    };
+  }
+  function windowDisplay() {
+    const run = current,
+      active = !!run && $("area").open;
+    $("gridOverlay").hidden = !active;
+    $("saveCrop").disabled = !active || !!job || !!run?.cropping;
+    if (!run) return;
+    const { rect, touched, tiles } = selectedArea(run);
+    const key = [rect.x, rect.y, rect.w, rect.h].join("-");
+    if (run.windowKey !== key) {
+      run.windowKey = key;
+      run.saved = null;
+      run.cropError = 0;
+    }
+    const result = run.saved;
+    const status = run.cropping
+      ? t("Decoding…", "正在解码…")
+      : run.cropError
+        ? failureText(run.cropError) || failureText(10)
+        : result
+          ? t("Verified ", "已核对 ") +
+            fmt(result.length) +
+            t(" bytes at ", " 字节，选区起点 ") +
+            "(" +
+            result.x +
+            ", " +
+            result.y +
+            ")"
+          : "";
+    if ($("cropStatus").textContent !== status) txt("cropStatus", status);
+    txt(
+      "tileSummary",
+      fmt(tiles.length) + " / " + fmt(run.tiles.length) + t(" tiles", " 块"),
+    );
+    if (!active) return;
+    const showRect = (id, r) =>
+      Object.assign($(id).style, {
+        left: (r.x / run.width) * 100 + "%",
+        top: (r.y / run.height) * 100 + "%",
+        width: (r.w / run.width) * 100 + "%",
+        height: (r.h / run.height) * 100 + "%",
+      });
+    showRect("cropFrame", rect);
+    showRect("touched", touched);
+    $("gridOverlay").style.backgroundSize =
+      (64 / run.width) * 100 + "% " + (64 / run.height) * 100 + "%";
+    const sum = (a) => a.reduce((n, tile) => n + tile.size, 0);
+    const payload = sum(tiles),
+      all = sum(run.tiles);
+    txt(
+      "cropInfo",
+      "(" + rect.x + ", " + rect.y + ") · " + rect.w + " × " + rect.h,
+    );
+    txt(
+      "cropCost",
+      t("Tile payload ", "相交块载荷 ") +
+        fmt(payload) +
+        " / " +
+        fmt(all) +
+        " B · " +
+        pct(payload / all) +
+        t(
+          " of coded tiles, excluding directory and envelope.",
+          "，不含目录和原文件头尾。",
+        ),
+    );
+  }
+  async function saveArea() {
+    const run = current;
+    if (!run || job || run.cropping) return;
+    const { rect } = selectedArea(run);
+    const stamp = generation;
+    const key = run.windowKey;
+    run.saved = null;
+    run.cropError = 0;
+    run.cropping = true;
+    windowDisplay();
+    try {
+      const { bytes } = await run.channel.call("crop", rect);
+      if (current !== run || generation !== stamp) return;
+      const { x: left, y: top, w, h } = rect;
+      const length = w * h * 26;
+      if (bytes.byteLength !== length) throw toError(5);
+      download(bytes, "-x" + left + "-y" + top + "-" + w + "x" + h + ".raw");
+      if (run.windowKey === key) run.saved = { length, x: left, y: top };
+    } catch (e) {
+      if (current === run && generation === stamp && run.windowKey === key)
+        run.cropError = e.code || 10;
+    } finally {
+      run.cropping = false;
+      if (current === run) windowDisplay();
+    }
+  }
+
   function busy(value) {
+    profileState();
+    windowDisplay();
     $("console").setAttribute("aria-busy", String(value));
     $("loading").hidden = !value;
     for (const id of ["savePlain", "savePacked"])
@@ -216,6 +377,7 @@
         col,
         row,
         tag,
+        stride: run.profile === 2 ? 18 : 12,
         size: end - start,
       });
       start = end;
@@ -234,7 +396,7 @@
     };
   }
 
-  async function openData(name, key, get, options = {}) {
+  async function openData(name, key, get, options = {}, reencode = false) {
     stopPending();
     const id = generation;
     job = { key };
@@ -253,13 +415,29 @@
         data.buffer,
       ]);
       if (id !== generation) return;
-      const next = { ...parse(run), channel, name, key };
+      const next = {
+        ...parse(run),
+        channel,
+        name,
+        key,
+        requested: run.compared ? (options.profile ?? 0) : run.profile,
+      };
       const previous = current;
+      if (reencode && previous?.compared) {
+        next.eurosatBytes ||= previous.eurosatBytes;
+        next.gridBytes ||= previous.gridBytes;
+      }
+      if (!run.compared) {
+        if (run.profile === 2) next.gridBytes = run.packed.length;
+        else next.eurosatBytes = run.packed.length;
+      }
       current = next;
       job = null;
       if (previous) previous.channel.close();
-      x = Math.floor(run.width / 2);
-      y = Math.floor(run.height / 2);
+      if (!reencode) {
+        x = Math.floor(run.width / 2);
+        y = Math.floor(run.height / 2);
+      }
       mark();
       busy(false);
       render();
@@ -337,7 +515,7 @@
         try {
           return new Uint8Array(await file.arrayBuffer());
         } catch {
-          throw toError(11);
+          throw toError(13);
         }
       },
       options,
@@ -371,7 +549,7 @@
       Math.floor(yy / 64) * Math.ceil(current.width / 64) + Math.floor(xx / 64)
     ];
   const offset = (tile, xx, yy, b) =>
-    12 * (((yy % 64) * tile.width + (xx % 64)) * 13 + b);
+    tile.stride * (((yy % 64) * tile.width + (xx % 64)) * 13 + b);
   function information(tile, p) {
     const mass = tile.map.getUint16(p + 6, true);
     return mass === 0 ? null : 15 - Math.log2(mass) + tile.map.getUint8(p + 8);
@@ -382,7 +560,7 @@
       tile.promise = run.channel
         .call("trace", { col: tile.col, row: tile.row })
         .then(({ codes }) => {
-          if (codes.byteLength !== tile.width * tile.height * 13 * 12)
+          if (codes.byteLength !== tile.width * tile.height * 13 * tile.stride)
             throw toError(6);
           tile.map = new DataView(
             codes.buffer,
@@ -622,6 +800,12 @@
       fmt(r.prefix) + " / " + fmt(r.suffix),
     );
     field(t("Original CRC-32", "还原文件 CRC-32"), hex(r.crc));
+    field(t("Active profile", "当前模型"), activeModel(r));
+    if (r.key && bundle.samples[r.key]?.source)
+      field(
+        t("Validation source", "验证集来源"),
+        bundle.samples[r.key].source.split("__")[0],
+      );
     field(t("Model CRC-32", "模型 CRC-32"), hex(r.model));
     field(t("Tile column / row", "图块列 / 行"), tile.col + " / " + tile.row);
     field(t("Tile payload", "图块载荷"), fmt(tile.size) + " B");
@@ -634,6 +818,15 @@
       field(t("Event number in tile", "块内事件序号"), fmt(1 + code.rank));
       field(t("Symbol frequency", "符号频数"), code.mass + " / 32768");
       field(t("Literal bits", "附加位数"), code.k);
+      if (code.candidates) {
+        field(t("Shared right shift", "共同右移位数"), code.shift);
+        field(
+          t("Corrected edge", "光谱校正边缘"),
+          fmt(code.candidates[0]) + " DN",
+        );
+        field(t("Original edge", "原始边缘"), fmt(code.candidates[1]) + " DN");
+        field(t("Local plane", "局部平面"), fmt(code.candidates[2]) + " DN");
+      }
     }
     txt(
       "theory",
@@ -648,6 +841,7 @@
     const run = current;
     $("reticle").style.setProperty("--x", (100 * (x + 0.5)) / run.width + "%");
     $("reticle").style.setProperty("--y", (100 * (y + 0.5)) / run.height + "%");
+    windowDisplay();
     txt("coord", "X " + x + "  /  Y " + y);
     const values = codes.map((_, b) => at(y * run.width + x, b));
     const max = Math.max(1, ...values);
@@ -709,7 +903,13 @@
       return;
     }
     const map = tile.map;
-    const mean = map.getUint32(off, true) / 8;
+    const shift = map.getUint8(off + 9);
+    const step = 2 ** shift;
+    const mean = (map.getUint32(off, true) / 8) * step;
+    const candidates =
+      run.profile === 2
+        ? [12, 14, 16].map((n) => map.getUint16(off + n, true) * step)
+        : null;
     const group = map.getUint8(off + 5);
     const rank = map.getUint16(off + 10, true);
     const k = map.getUint8(off + 8);
@@ -737,11 +937,18 @@
             "残差 " + error + " DN · 块内解码顺序第 " + fmt(rank + 1) + " 位",
           ),
     );
-    layout(tile, { rank, k, mass: map.getUint16(off + 6, true) });
+    layout(tile, {
+      rank,
+      k,
+      mass: map.getUint16(off + 6, true),
+      shift,
+      candidates,
+    });
   }
 
   function render() {
     mark();
+    profileState();
     if (!current) return;
     const run = current;
     const source = run.plain.length,
@@ -772,7 +979,21 @@
 
   const cross = bundle.transfer;
   const transferOpen = () => location.hash === "#transfer";
-  const comparisonOpen = () => transferOpen() || location.hash === "#evidence";
+  const gridOpen = () => location.hash === "#grid";
+  const comparisonOpen = () =>
+    transferOpen() || gridOpen() || location.hash === "#evidence";
+  const gridReport = makeGridReport({
+    $,
+    el,
+    txt,
+    fmt,
+    t,
+    pct,
+    summaryStat,
+    note,
+    source: bundle.grid,
+    rates,
+  });
   const factor = (n) => fmt(n, 2) + "×";
   function crossRows() {
     const list = new Map();
@@ -805,8 +1026,8 @@
     txt(
       "evidenceIntro",
       t(
-        "The same model loses to JPEG XL at all 50 locations here. This separate follow-up uses Sentinel-2 L1C data from five regions outside Europe. Six codecs recovered all 1,800 derived TIFFs exactly.",
-        "相同模型在这 50 个地点全部落后于 JPEG XL。这项独立的后续实验使用欧洲以外五个地区的 Sentinel-2 L1C 数据。六种方案都逐字节还原了 1,800 份切片 TIFF。",
+        "The original EuroSAT model loses to JPEG XL at all 50 locations here. This separate follow-up uses Sentinel-2 L1C data from five regions outside Europe. Six codecs recovered all 1,800 derived TIFFs exactly.",
+        "原版 EuroSAT 模型在这 50 个地点全部落后于 JPEG XL。这项独立的后续实验使用欧洲以外五个地区的 Sentinel-2 L1C 数据。六种方案都逐字节还原了 1,800 份切片 TIFF。",
       ),
     );
     $("headline").replaceChildren();
@@ -857,6 +1078,7 @@
     );
   }
   function label(key) {
+    if (gridOpen()) return gridReport.label(key);
     return (
       {
         "full-37": "SwathPack",
@@ -898,24 +1120,32 @@
 
   function rates() {
     const key = $("subset").value;
-    const row = transferOpen()
-      ? crossRows().get(key)
-      : key === "all"
-        ? {
-            count: data.files,
-            bytes: Object.fromEntries(
-              Object.entries(data.methods).map(([name, m]) => [name, m.bytes]),
-            ),
-          }
-        : key.startsWith("cat:")
-          ? data.categories[key.slice(4)]
-          : data.cells[key.slice(4)];
+    const grid = gridOpen();
+    if (grid) gridReport.sync();
+    const row = grid
+      ? gridReport.row(key)
+      : transferOpen()
+        ? crossRows().get(key)
+        : key === "all"
+          ? {
+              count: data.files,
+              bytes: Object.fromEntries(
+                Object.entries(data.methods).map(([name, m]) => [
+                  name,
+                  m.bytes,
+                ]),
+              ),
+            }
+          : key.startsWith("cat:")
+            ? data.categories[key.slice(4)]
+            : data.cells[key.slice(4)];
     const total = row.bytes;
     const unit = $("unit").value;
     const max = Math.max(...Object.values(total));
-    const diff = 1 - total[lead] / total[primary];
+    const diff = grid ? 0 : 1 - total[lead] / total[primary];
     $("rates").replaceChildren();
-    if (transferOpen()) {
+    if (grid) gridReport.table(row);
+    else if (transferOpen()) {
       const size = factor(total[lead] / total[standard]);
       txt(
         "tableIntro",
@@ -952,9 +1182,10 @@
       const li = el("li"),
         bar = el("i");
       li.className =
-        name === lead
+        name === (grid ? gridReport.lead : lead)
           ? "chosen"
-          : name === (transferOpen() ? standard : primary)
+          : name ===
+              (grid ? gridReport.primary : transferOpen() ? standard : primary)
             ? "reference"
             : "";
       bar.style.width = (n * 100) / max + "%";
@@ -977,6 +1208,7 @@
   function options() {
     const pick = $("subset"),
       previous = pick.value;
+    if (gridOpen()) return gridReport.options(previous);
     if (transferOpen()) {
       const rows = crossRows();
       pick.replaceChildren(
@@ -1019,10 +1251,18 @@
   }
   function evidence() {
     const followup = transferOpen();
+    const grid = gridOpen();
+    $("explorer").hidden = !grid;
     $("evidencePage").classList.toggle("transfer", followup);
-    $("evidenceLink").href = followup ? "#transfer" : "#evidence";
+    $("evidenceLink").href =
+      grid || !comparisonOpen()
+        ? "#grid"
+        : followup
+          ? "#transfer"
+          : "#evidence";
     for (const [id, active] of [
-      ["euroTab", !followup],
+      ["euroTab", !grid && !followup],
+      ["gridTab", grid],
       ["cloudTab", followup],
     ]) {
       if (active) $(id).setAttribute("aria-current", "page");
@@ -1034,13 +1274,18 @@
         ? t("External panel", "跨来源分层测试")
         : t("Geographic holdout", "地理隔离测试集"),
     );
-    const root = "https://github.com/EeeEricxiao/swathpack/blob/main/study/";
+    const root =
+      "https://github.com/EeeEricxiao/swathpack/blob/main/" +
+      (grid ? "grid/" : "") +
+      "study/";
     $("protocol").href =
       root + (followup ? "transfer-plan.md" : "measurement.md");
     $("recordsLink").href =
       root + (followup ? "records/transfer.csv" : "records/test.csv");
     options();
+    if (grid) gridReport.render();
     rates();
+    if (grid) return;
     if (followup) return transferNotes();
     const matched = data.methods[primary];
     const count = fmt(data.files),
@@ -1146,7 +1391,8 @@
     }
     if (show) evidence();
     else {
-      if (!current && !job && !failure) loadSample("river");
+      $("evidenceLink").href = "#grid";
+      if (!current && !job && !failure) loadSample("ridges");
       else render();
     }
     window.scrollTo(0, 0);
@@ -1195,6 +1441,15 @@
     chooseFile($("picker").files);
     $("picker").value = "";
   };
+  profileButtons.forEach(
+    (b) => (b.onclick = () => changeProfile(Number(b.dataset.profile))),
+  );
+  $("windowSide").onchange = windowDisplay;
+  $("area").ontoggle = () => {
+    windowDisplay();
+    resize();
+  };
+  $("saveCrop").onclick = saveArea;
   $("savePacked").onclick = () => save(true);
   $("savePlain").onclick = () => save(false);
   $("rawWidth").oninput = validateRaw;

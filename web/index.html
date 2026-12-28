@@ -26,7 +26,7 @@
 <a href="#lab" class="logo" aria-label="SwathPack">
 <svg viewBox="0 0 36 34" aria-hidden="true"><path d="m1 10 20-9 14 6-20 9z"/><path d="m1 14 14 6 20-9v5l-20 9L1 19z"/><path d="m1 23 14 6 20-9v5l-20 9L1 28z"/></svg>
 SwathPack</a>
-<nav><a id="labLink" href="#lab" data-zh="编码实验室">Codec lab</a><a id="evidenceLink" href="#evidence" data-zh="评测结果">Benchmark</a></nav>
+<nav><a id="labLink" href="#lab" data-zh="编码实验室">Codec lab</a><a id="evidenceLink" href="#grid" data-zh="评测结果">Benchmark</a></nav>
 <div class="tools"><button type="button" id="language" lang="zh-Hans">中文</button><a class="source" href="https://github.com/EeeEricxiao/swathpack" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon"><use href="#external"/></svg></a></div>
 </div>
 </header>
@@ -42,6 +42,8 @@ SwathPack</a>
 </div>
 <div class="bar">
 <div class="picks" id="choices">
+<button data-key="ridges"><span data-zh="山脊">Ridges</span></button>
+<button data-key="stripes"><span data-zh="条带">Stripes</span></button>
 <button data-key="river"><span data-zh="河流">River</span></button>
 <button data-key="fields"><span data-zh="农田">Fields</span></button>
 <button data-key="junction"><span data-zh="立交桥">Junction</span></button>
@@ -62,6 +64,7 @@ SwathPack</a>
 <div class="stage" id="plane">
 <div id="imageFrame" tabindex="0" role="group" aria-label="Sample grid" aria-describedby="usage" aria-keyshortcuts="ArrowUp ArrowRight ArrowDown ArrowLeft">
 <canvas id="image" aria-hidden="true"></canvas>
+<div id="gridOverlay" hidden aria-hidden="true"><div id="touched"></div><div id="cropFrame"></div></div>
 <div id="reticle"><span></span></div>
 </div>
 <div class="axis horizontal" id="xAxis" aria-hidden="true"></div>
@@ -70,11 +73,28 @@ SwathPack</a>
 </div>
 <div class="legend"><span id="colors"></span><span id="stretch"></span></div>
 <div class="imagerFooter"><span id="sourceName"></span><span id="dimensions"></span></div>
+<details id="area" class="area"><summary><span data-zh="按区域解码">Decode a window</span><span id="tileSummary"></span></summary>
+<div class="windowControls">
+<label><span class="sr" data-zh="选区边长上限">Maximum side</span><select id="windowSide">
+<option value="16">16 × 16</option><option value="32" selected>32 × 32</option><option value="64">64 × 64</option><option value="128">128 × 128</option><option value="256">256 × 256</option>
+</select></label>
+<span id="cropInfo"></span>
+<button id="saveCrop" disabled><svg class="icon"><use href="#download"/></svg><span data-zh="保存 RAW">Save RAW</span></button>
+</div>
+<p id="cropCost"></p>
+<p data-zh="移动探针选择白框区域。青色标出需要解码的图块。首次打开读取了完整文件。导出选区时只解码相交块，逐行比对原始字节，输出 13 波段交错的无头 RAW。靠近边缘时平移选区，图像较小时按边长截短。">Move the probe to place the white window. Teal marks the tiles needed. Opening reads the full file. Export decodes only intersecting tiles, checks each row against the original and saves 13 interleaved bands as headerless RAW. The window slides in at edges and shrinks to fit small images.</p>
+<span role="status" id="cropStatus"></span>
+</details>
 </div>
 
 <div class="analysis">
 <section class="output">
 <div class="labelRow"><h2 data-zh="压缩结果">File size</h2><span id="ok"><svg class="icon"><use href="#check"/></svg><span id="recovery"></span></span></div>
+<div class="profileRow" id="profiles" role="group">
+<button data-profile="0"><span data-zh="自动">Auto</span><b id="selectedProfile"></b></button>
+<button data-profile="2"><span>Grid</span><b id="gridSize"></b></button>
+<button data-profile="1"><span>EuroSAT</span><b id="euroSize"></b></button>
+</div>
 <div class="measures">
 <div><p id="ratio" class="readout">—</p><span data-zh="原始大小 / 压缩大小">Original / packed</span></div>
 <div><p id="bits" class="readout">—</p><span data-zh="每个波段样本的位数">Bits per band sample</span></div>
@@ -112,6 +132,8 @@ SwathPack</a>
 <summary data-zh="文件结构与预测细节">File layout and prediction details</summary>
 <dl id="layoutInfo"></dl>
 <p id="theory"></p>
+<p data-zh="自动模式会用两套模型分别压缩整份文件，选择字节更少的结果。同样大时使用 EuroSAT。切换按钮会重新编码，保存的 SWP 始终对应上方显示的结果。打开已有 SWP 时先保留文件原貌。">Auto encodes the entire file twice and keeps the smaller result. Ties go to EuroSAT. Switching profiles re-encodes the original. Saving always exports the current result. When you open a SWP archive, the lab initially preserves it unchanged.</p>
+<p data-zh="Grid 在每个图块中去掉所有样本共有的低位零，按波段组跳过完全重复的行列。神经网络组合光谱校正后的边缘预测、局部平面和原始边缘预测。上表和探针使用原始计数尺度。">Grid removes shared trailing zero bits and skips exact repeat lines by band family. Two learned gates blend a spectrally corrected edge prediction, a local plane and an uncorrected edge prediction. The inspector uses original count units.</p>
 </details>
 <details class="details" id="supported">
 <summary data-zh="支持的格式和本地处理范围">Supported files and local processing</summary>
@@ -125,10 +147,29 @@ SwathPack</a>
 <div class="overline"><span>SwathPack</span><span id="scopeLabel"></span></div>
 <div class="heading"><h1 data-zh="完整文件压缩评测">Whole-file benchmark</h1>
 <a href="#lab" class="subLink"><svg class="icon"><use href="#back"/></svg><span data-zh="回到编码实验室">Codec lab</span></a></div>
-<div class="datasets"><a id="euroTab" href="#evidence" data-zh="EuroSAT · 主测试">EuroSAT · Holdout</a>
+<div class="datasets"><a id="gridTab" href="#grid" data-zh="CloudSEN12 · 新模型">CloudSEN12 · Grid</a>
+<a id="euroTab" href="#evidence" data-zh="EuroSAT · 原模型">EuroSAT · Original</a>
 <a id="cloudTab" href="#transfer" data-zh="CloudSEN12 · 跨来源">CloudSEN12 · Transfer</a></div>
 <p id="evidenceIntro"></p>
 <div class="summaryStats" id="headline"></div>
+<section id="explorer" hidden>
+<div class="exploreHeading"><h2 data-zh="逐图查看">Explore individual files</h2>
+<div><button id="bestFile" data-zh="最大节省">Best gain</button>
+<button id="nextLoss"><span id="lossIndex"></span><span aria-hidden="true">→</span></button></div></div>
+<div class="exploreLayout">
+<div class="sitesPanel">
+<div class="exploreToolbar"><label for="siteSelect" data-zh="地点">Location</label><select id="siteSelect"></select></div>
+<div id="siteMap"></div>
+<div class="gainLegend"><span data-zh="地点合计节省">Site savings</span><i></i><span id="gainRange"></span></div>
+</div>
+<div class="chipPanel"><div class="exploreToolbar"><b id="siteName"></b><span id="siteDiff"></span></div>
+<div class="chipLayout">
+<div id="chipMap"></div><div id="chipReadout" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<p id="caseHint"></p>
+</section>
 <div class="compareHeader">
 <h2 data-zh="实际压缩大小">Measured sizes</h2>
 <label><span data-zh="范围">Scope</span><select id="subset"></select></label>
@@ -144,13 +185,14 @@ SwathPack</a>
 </section>
 
 <footer>
-<div><span data-zh="示例来自 EuroSAT 验证集">Examples from EuroSAT validation</span> · © 2023 Patrick Helber · MIT</div>
-<div>Contains modified Copernicus Sentinel data 2015–2018<span data-zh="（可能的采集范围，单图年份未知）"> (possible acquisition window, individual years unavailable)</span></div>
+<div>EuroSAT · © 2023 Patrick Helber · MIT &nbsp; / &nbsp; CloudSEN12+ · Aybar et al. · CC0-1.0</div>
+<div>Ridges &amp; Stripes · Contains modified Copernicus Sentinel data 2019 · European Union</div>
+<div>EuroSAT · Contains modified Copernicus Sentinel data 2015–2018<span data-zh="（可能的采集范围，单图年份未知）"> (possible acquisition window, individual years unavailable)</span></div>
 <details><summary data-zh="出处与许可">Sources and licenses</summary>
-<p>SwathPack 0.1.0 · EeeEricxiao</p>
+<p>SwathPack 0.2.0 · EeeEricxiao</p>
 <p><a href="https://zenodo.org/records/7711810" target="_blank" rel="noopener noreferrer">EuroSAT MS</a> · Patrick Helber, Benjamin Bischke, Andreas Dengel, Damian Borth</p>
 <p><a href="https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice" target="_blank" rel="noopener noreferrer">Copernicus Sentinel data · European Union</a></p>
-<p><a href="https://doi.org/10.57760/sciencedb.17702" target="_blank" rel="noopener noreferrer">CloudSEN12+</a> · Aybar et al. · <span data-zh="仅统计数据">Measurements only</span></p>
+<p><a href="https://doi.org/10.57760/sciencedb.17702" target="_blank" rel="noopener noreferrer">CloudSEN12+</a> · Aybar et al. · <span data-zh="验证集中心 256 × 256 区域">256 × 256 validation crops</span> · ROI_00295 (2019-12-04), ROI_07822 (2019-08-05)</p>
 <pre>@@LICENSES@@</pre>
 </details>
 </footer>

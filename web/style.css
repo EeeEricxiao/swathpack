@@ -1301,3 +1301,463 @@ dialog::backdrop {
     transition: none !important;
   }
 }
+
+/* The archive size always belongs to the highlighted encoding. */
+.picks {
+  flex-wrap: wrap;
+}
+.profileRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 15px 0;
+}
+.profileRow button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 8px;
+  flex-wrap: wrap;
+  min-height: 36px;
+  padding: 6px 3px;
+  font-size: 13px;
+  color: var(--soft);
+  background: var(--well);
+}
+.profileRow b {
+  font: 11px var(--mono);
+  color: var(--muted);
+}
+.profileRow button[aria-pressed="true"] {
+  background: #223330;
+  color: var(--aqua);
+  border-color: #4d837f;
+}
+.profileRow button[aria-pressed="true"] b {
+  color: var(--text);
+}
+.output .measures {
+  margin: 14px 0;
+}
+.area {
+  padding: 0 18px 0;
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+}
+.area summary {
+  padding: 13px 0;
+  font-size: 14px;
+  color: var(--text);
+}
+.area summary::marker {
+  color: var(--aqua);
+}
+.area summary span + span {
+  float: right;
+  font: 12px/20px var(--mono);
+  color: var(--aqua);
+}
+.area p {
+  font-size: 13px;
+  margin: 10px 0 12px;
+  line-height: 1.6;
+}
+.area .windowControls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.windowControls button,
+.windowControls select {
+  padding: 0 10px;
+  min-height: 36px;
+  font-size: 13px;
+  background: var(--well);
+}
+.windowControls button {
+  color: var(--aqua);
+  border-color: #4d837f;
+}
+#cropInfo,
+#cropCost,
+#cropStatus {
+  font-size: 12px;
+}
+#cropInfo {
+  font-family: var(--mono);
+}
+#cropStatus:not(:empty) {
+  display: block;
+  margin-bottom: 14px;
+  color: var(--accent);
+}
+#gridOverlay,
+#touched,
+#cropFrame {
+  position: absolute;
+  pointer-events: none;
+}
+#gridOverlay {
+  inset: 0;
+  background-image:
+    linear-gradient(to right, #d1fffbc9 1px, transparent 1px),
+    linear-gradient(to bottom, #d1fffbc9 1px, transparent 1px);
+  overflow: hidden;
+}
+#touched {
+  background: #1ed6cb26;
+  box-shadow:
+    inset 0 0 0 2px var(--aqua),
+    0 0 0 1px #0e3434,
+    0 0 0 100vmax #03080a52;
+}
+#cropFrame {
+  box-shadow:
+    inset 0 0 0 2px #fff,
+    0 0 0 1px #101415,
+    inset 0 0 0 3px #101415;
+}
+@media (max-width: 1030px) {
+  #hint {
+    display: none;
+  }
+}
+@media (max-width: 620px) {
+  .picks {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .area {
+    padding-inline: 14px;
+  }
+  .profileRow button {
+    min-height: 50px;
+    flex-direction: column;
+  }
+  .profileRow b {
+    font-size: 10px;
+  }
+  #cropInfo {
+    order: 3;
+    width: 100%;
+  }
+}
+@media (max-width: 448px) {
+  .picks {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .area summary {
+    font-size: 13px;
+  }
+  .area summary span + span {
+    font-size: 11px;
+  }
+}
+
+/* Test locations and their 36 per-file contrasts. */
+#explorer {
+  margin: 0 0 30px;
+  background: var(--surface);
+  padding: 19px 21px 17px;
+  border-radius: 15px;
+  border: 1px solid var(--line);
+}
+.exploreHeading,
+.exploreToolbar,
+.gainLegend,
+.exploreHeading > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.exploreHeading {
+  margin-bottom: 14px;
+}
+.exploreHeading button {
+  min-height: 35px;
+  font-size: 13px;
+  background: var(--well);
+}
+#nextLoss {
+  color: var(--copper);
+  border-color: #895e3e;
+}
+#bestFile {
+  color: var(--accent);
+  border-color: #546a43;
+}
+.exploreLayout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
+}
+.exploreLayout > div {
+  min-width: 0;
+}
+.exploreToolbar {
+  min-height: 36px;
+  font-size: 13px;
+  color: var(--soft);
+  margin-bottom: 14px;
+}
+.exploreToolbar select {
+  min-height: 35px;
+  padding-inline: 9px;
+  max-width: 100%;
+  font: 12px var(--mono);
+  background: var(--well);
+}
+#siteSelect {
+  max-width: min(100%, 380px);
+}
+#siteName {
+  font: 13px var(--mono);
+}
+#siteDiff {
+  color: var(--accent);
+  font-weight: 600;
+}
+#siteMap {
+  display: grid;
+  grid-template-columns: 36px repeat(5, minmax(0, 1fr));
+  gap: 6px 9px;
+  align-items: center;
+}
+#siteMap > span,
+#siteMap > b {
+  font: 11px var(--mono);
+  text-align: center;
+  color: var(--soft);
+}
+#siteMap > b {
+  text-align: left;
+  color: var(--text);
+  font-size: 12px;
+}
+#siteMap > div {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2px;
+  height: 24px;
+}
+#siteMap button,
+#chipMap button {
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: rgba(206, 250, 128, var(--site));
+}
+#siteMap button[aria-pressed="true"],
+#chipMap button[aria-pressed="true"] {
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+  box-shadow: inset 0 0 0 2px var(--ink);
+  z-index: 1;
+}
+#siteMap button:hover,
+#chipMap button:hover,
+#siteMap button:focus-visible,
+#chipMap button:focus-visible {
+  outline: 2px solid var(--aqua);
+  outline-offset: 1px;
+  z-index: 2;
+}
+.gainLegend {
+  margin-top: 14px;
+  color: var(--soft);
+  font-size: 12px;
+  gap: 8px;
+}
+.gainLegend i {
+  height: 7px;
+  flex: 1;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #cefa8029, var(--accent));
+}
+#gainRange {
+  font: 12px var(--mono);
+}
+.chipLayout {
+  display: grid;
+  grid-template-columns: min(44%, 202px) 1fr;
+  gap: 18px;
+  align-items: center;
+}
+#chipMap {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+}
+#chipMap button {
+  aspect-ratio: 1;
+  background: rgba(123, 217, 207, var(--gain));
+  color: #fff;
+  font: 11px var(--mono);
+  text-shadow: 0 1px 2px #072a2d;
+}
+#chipMap button.highGain {
+  color: #071716;
+  text-shadow: none;
+  font-weight: 600;
+}
+#chipMap button.loss {
+  background: var(--copper);
+  color: var(--ink);
+  text-shadow: none;
+  font-weight: 700;
+  font-size: 15px;
+}
+#chipReadout {
+  display: grid;
+  gap: 6px;
+  color: var(--soft);
+  font-size: 13px;
+}
+#chipReadout b {
+  color: var(--text);
+  font: 13px var(--mono);
+}
+#chipReadout strong {
+  font-weight: 500;
+  font-size: clamp(19px, 1.85vw, 26px);
+  line-height: 1.25;
+  margin-bottom: 4px;
+}
+#chipReadout span:last-child {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.negative {
+  color: var(--copper);
+}
+.positive {
+  color: var(--aqua);
+}
+#caseHint {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  margin-top: 19px;
+  padding-top: 13px;
+}
+@media (max-width: 1090px) {
+  #siteMap > div {
+    height: 34px;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .exploreLayout {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  #siteMap {
+    gap: 7px 6px;
+  }
+  #chipReadout {
+    font-size: 12px;
+  }
+  .chipLayout {
+    gap: 13px;
+  }
+}
+@media (max-width: 930px) {
+  .exploreLayout {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .chipPanel {
+    border-top: 1px solid var(--line);
+    padding-top: 8px;
+  }
+  #siteMap > div {
+    height: 41px;
+    gap: 3px;
+  }
+  #chipReadout {
+    font-size: 14px;
+  }
+  #chipMap button {
+    font-size: 12px;
+  }
+  #chipReadout strong {
+    font-size: 25px;
+  }
+}
+@media (max-width: 620px) {
+  #explorer {
+    padding: 16px 13px;
+    border-radius: 12px;
+  }
+  #siteMap {
+    grid-template-columns: 30px repeat(5, 1fr);
+    gap: 7px 5px;
+  }
+  #siteMap > span {
+    font-size: 10px;
+  }
+  #siteMap > div {
+    gap: 2px;
+  }
+  #siteSelect {
+    width: 100%;
+    min-width: 0;
+  }
+  .exploreToolbar {
+    gap: 6px;
+  }
+  .exploreHeading > div {
+    gap: 6px;
+  }
+  .exploreHeading button {
+    padding: 0 9px;
+    font-size: 12px;
+  }
+  #chipReadout {
+    font-size: 12px;
+    gap: 4px;
+  }
+  #chipReadout strong {
+    font-size: 18px;
+  }
+  #chipMap button {
+    font-size: 10px;
+  }
+  #siteName {
+    font-size: 12px;
+  }
+}
+@media (max-width: 480px) {
+  #siteMap > div {
+    grid-template-columns: repeat(2, 1fr);
+    height: 53px;
+  }
+  #siteMap > span {
+    font-size: 9px;
+    letter-spacing: -0.2px;
+  }
+  .chipLayout {
+    grid-template-columns: 1fr;
+  }
+  #chipMap {
+    width: min(100%, 300px);
+    margin: auto;
+    gap: 5px;
+  }
+  #chipMap button {
+    font-size: 13px;
+  }
+  #chipReadout {
+    font-size: 13px;
+    gap: 5px;
+  }
+  #chipReadout strong {
+    font-size: 23px;
+  }
+}
