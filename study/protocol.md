@@ -15,6 +15,8 @@ Before setting this boundary we read the first 256 KiB of the public ZIP to conf
 3. Remove the three pilot images, all centers within 10,000 m of a pilot, and any repeated full pixel arrays after the first in sorted path order. Measure separation using Euclidean distance between WGS84 Earth-centered, Earth-fixed points at ellipsoidal height zero. Keep all other test centers. Remove validation centers within 10,000 m of a retained test center. Remove training centers within 10,000 m of any retained validation or test center. Verify minimum distances, unique pixel hashes and disjoint cells after filtering.
 4. Publish membership, counts and hashes before fitting. Use the training subset for all learned parameters, tables and feature selection. Use validation for design decisions, checkpoints and ablations. Freeze the primary codec, weights, controls and scoring rules before the first test compression. Whole-collection integrity checks before that point concern metadata and equality of pixel arrays only.
 
+The three pilot pixel hashes are also on the exclusion list regardless of path order or coordinates.
+
 ## Evaluation unit
 
 Each chip is coded independently. The decoder may use a frozen, common model. It may not use neighbors from the archive, future samples unavailable in the declared order or the original TIFF. Include all control words, headers, tables carried in the stream, integrity checks and preserved TIFF bytes. Also report the shared model cost separately and charged once to the full test collection. A fallback counts at its real encoded size. Require byte equality for every reconstruction, including small or difficult cases.
