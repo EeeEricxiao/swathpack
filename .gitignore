@@ -1,5 +1,7 @@
 /.venv/
 /target/
+/web/wasm/target/
+/vendor/
 /dist/
 /artifacts/
 /data/
