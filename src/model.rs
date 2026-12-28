@@ -14,30 +14,33 @@ const H2: usize = 16;
 const HEAD: usize = 2;
 const MAX_BIAS: i32 = 1 << 20;
 
-struct Dense<const N: usize, const M: usize> {
-    weights: [[i8; M]; N],
+// P pairs of inputs, M outputs. Expand from int8 only once when loading.
+// The two products for an output sit next to each other in memory so the
+// compiler can vectorize the dot product without target-specific intrinsics.
+struct Dense<const P: usize, const M: usize> {
+    weights: [[[i16; 2]; M]; P],
     bias: [i32; M],
 }
 
-impl<const N: usize, const M: usize> Dense<N, M> {
-    const BYTES: usize = N * M + M * 4;
+impl<const P: usize, const M: usize> Dense<P, M> {
+    const BYTES: usize = 2 * P * M + M * 4;
 
     fn read(data: &mut &[u8]) -> Result<Self> {
         // The entry point verifies the exact size before slicing any layer.
         let (packed, tail) = data.split_at(Self::BYTES);
         *data = tail;
-        let mut weights = [[0; M]; N];
+        let mut weights = [[[0; 2]; M]; P];
         let mut bias = [0; M];
         // Files use output-major order, like a PyTorch linear layer.
-        for (j, row) in packed[..N * M].chunks_exact(N).enumerate() {
+        for (j, row) in packed[..2 * P * M].chunks_exact(2 * P).enumerate() {
             for (i, &v) in row.iter().enumerate() {
                 if v == 128 {
                     return Err(Error("weight outside signed symmetric range"));
                 }
-                weights[i][j] = v as i8;
+                weights[i / 2][j][i % 2] = i16::from(v as i8);
             }
         }
-        for (dst, word) in bias.iter_mut().zip(packed[N * M..].chunks_exact(4)) {
+        for (dst, word) in bias.iter_mut().zip(packed[2 * P * M..].chunks_exact(4)) {
             *dst = i32::from_le_bytes([word[0], word[1], word[2], word[3]]);
             if !(-MAX_BIAS..=MAX_BIAS).contains(dst) {
                 return Err(Error("layer bias outside range"));
@@ -47,14 +50,16 @@ impl<const N: usize, const M: usize> Dense<N, M> {
     }
 
     #[inline(always)]
-    fn apply(&self, x: &[i8; N]) -> [i32; M] {
+    fn apply<const N: usize>(&self, x: &[i8; N]) -> [i32; M] {
+        assert_eq!(N, 2 * P);
+        // The wrapping operations tell the vectorizer that lanes are
+        // independent even with overflow checks enabled. No valid partial
+        // sum wraps. Its magnitude is at most 2^20 + 48 * 127^2 < 2^21.
         let mut acc = self.bias;
-        for (&v, row) in x.iter().zip(&self.weights) {
-            for (a, &w) in acc.iter_mut().zip(row) {
-                // Every partial sum fits in 21 signed magnitude bits:
-                // 2^20 + 48*127*127 < 2^21. Wrapping addition exposes
-                // the independent lanes to the vectorizer in checked builds.
-                *a = a.wrapping_add(i32::from(v) * i32::from(w));
+        for (pair, row) in x.chunks_exact(2).zip(&self.weights) {
+            let (p, q) = (i32::from(pair[0]), i32::from(pair[1]));
+            for (a, &[u, v]) in acc.iter_mut().zip(row) {
+                *a = a.wrapping_add((p * i32::from(u)).wrapping_add(q * i32::from(v)));
             }
         }
         acc
@@ -62,9 +67,9 @@ impl<const N: usize, const M: usize> Dense<N, M> {
 }
 
 struct Network {
-    first: Dense<WIDTH, H1>,
-    second: Dense<H1, H2>,
-    head: Dense<H2, HEAD>,
+    first: Dense<{ WIDTH / 2 }, H1>,
+    second: Dense<{ H1 / 2 }, H2>,
+    head: Dense<{ H2 / 2 }, HEAD>,
     constant: bool,
 }
 
@@ -74,14 +79,15 @@ fn activate<const SHIFT: u32>(v: i32) -> i8 {
 }
 
 impl Network {
-    const BYTES: usize =
-        Dense::<WIDTH, H1>::BYTES + Dense::<H1, H2>::BYTES + Dense::<H2, HEAD>::BYTES;
+    const BYTES: usize = Dense::<{ WIDTH / 2 }, H1>::BYTES
+        + Dense::<{ H1 / 2 }, H2>::BYTES
+        + Dense::<{ H2 / 2 }, HEAD>::BYTES;
 
     fn read(data: &mut &[u8]) -> Result<Self> {
         let first = Dense::read(data)?;
         let second = Dense::read(data)?;
         let head = Dense::read(data)?;
-        let constant = head.weights == [[0; HEAD]; H2];
+        let constant = head.weights == [[[0; 2]; HEAD]; H2 / 2];
         Ok(Self {
             first,
             second,
@@ -260,8 +266,8 @@ mod tests {
         let mut file = test_model_bytes();
         let off = SIGNATURE.len() + FILTER_BYTES + 3 * Network::BYTES;
         let first = off;
-        let second = first + Dense::<WIDTH, H1>::BYTES;
-        let last = second + Dense::<H1, H2>::BYTES;
+        let second = first + Dense::<{ WIDTH / 2 }, H1>::BYTES;
+        let last = second + Dense::<{ H1 / 2 }, H2>::BYTES;
         file[first + 2 * WIDTH + 3] = (-80i8) as u8;
         file[second + 10 * H1 + 2] = 64;
         file[last + 10] = 64;
