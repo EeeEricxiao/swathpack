@@ -12,6 +12,7 @@ mod grid;
 mod model;
 mod predict;
 mod scan;
+mod tiff;
 mod tile;
 
 #[cfg(feature = "research")]
@@ -36,5 +37,6 @@ impl error::Error for Error {}
 
 pub use container::{pack, pack_raw, Archive, Layout, Window, MAX_BYTES};
 pub use model::Model;
+pub use tiff::pack_tiff;
 
 pub type Result<T> = std::result::Result<T, Error>;
