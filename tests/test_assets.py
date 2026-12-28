@@ -52,8 +52,8 @@ def test_range_resume(target, monkeypatch, prefix):
     spans = []
 
     def reply(req, **kwargs):
-        a = int(req.get_header("Range")[6:-1])
-        b = min(a + 17, len(DATA))
+        a, last = map(int, req.get_header("Range")[6:].split("-"))
+        b = min(a + 17, last + 1)
         spans.append((a, b))
         return Reply(DATA[a:b], f"bytes {a}-{b - 1}/{len(DATA)}")
 

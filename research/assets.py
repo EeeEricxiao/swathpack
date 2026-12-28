@@ -16,6 +16,7 @@ SIZE = 2_065_402_329
 PUBLISHED_MD5 = "091174add3c8e680a49244acf185b9f0"
 SHA256 = None
 ARCHIVE = ROOT / "EuroSAT_MS.zip"
+SEGMENT = 96 << 20
 
 
 def verify(file: Path) -> str:
@@ -45,10 +46,11 @@ def fetch(part: Path, timeout: float = 120.0) -> None:
     start = time.monotonic()
     mark = pos
     while pos < SIZE:
+        last = min(SIZE, pos + SEGMENT) - 1
         request = urllib.request.Request(
             URL,
             headers={
-                "Range": f"bytes={pos}-",
+                "Range": f"bytes={pos}-{last}",
                 "User-Agent": "SwathPack/0.1 (multispectral compression research)",
             },
         )
