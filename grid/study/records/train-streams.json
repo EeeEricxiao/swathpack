@@ -1,0 +1,13 @@
+{
+  "role": "train",
+  "sites": 300,
+  "chips": 10800,
+  "sources_sha256": "459345f340e839269117c8ca9ccc9c9508c6209f2c08db2ad1e8cbb2bd4c20a0",
+  "header_bytes": 196,
+  "samples": 53248,
+  "sha256": {
+    "pixels.raw": "bcbc54c5964165da5ad44f7bf5be9ab1418ff876957e8098dc1855684122c8d0",
+    "headers.bin": "4f12daa2759e688e030be22bf25f3721c96afdb82a531553f6f68ec9d022663d",
+    "chips.csv": "68d3ff4db04be32591a8c02b0375e2cac243924f435de617a5043fbbf577d88f"
+  }
+}

@@ -22,8 +22,18 @@ PLANS = {
     "train": (20, "2019", ("AF", "AS", "NA")),
 }
 FIELDS = (
-    "role", "position", "id", "zone", "clear", "bin", "lon", "lat", "cell_x", "cell_y",
-    "record_start", "record_bytes",
+    "role",
+    "position",
+    "id",
+    "zone",
+    "clear",
+    "bin",
+    "lon",
+    "lat",
+    "cell_x",
+    "cell_y",
+    "record_start",
+    "record_bytes",
 )
 PATTERN = re.compile(r"(ROI_\d{5})__(\d{4})\d{4}T\d{6}_\d{8}T\d{6}_(T[A-Z0-9]{5})")
 RADIUS_KM = 6371
@@ -62,8 +72,12 @@ def site(record):
         raise ValueError("expected a point")
     lon, lat = wkt[7:-1].split()
     row = dict(
-        id=name, zone=record["equi_zone"], clear=record["clear_percentage"],
-        lon=lon, lat=lat, record_start=record["tortilla:offset"],
+        id=name,
+        zone=record["equi_zone"],
+        clear=record["clear_percentage"],
+        lon=lon,
+        lat=lat,
+        record_start=record["tortilla:offset"],
         record_bytes=record["tortilla:length"],
     )
     (row["cell_x"], row["cell_y"]), _ = coordinates(row)
@@ -178,12 +192,17 @@ def validate(payload):
         start, size = int(row["record_start"]), int(row["record_bytes"])
         clear = int(row["clear"])
         if (
-            row["role"] != role or int(row["position"]) != pos or row["zone"] != zone
-            or parse_id(row["id"])[1] != year or not 0 <= clear <= 100
-            or min(4, clear // 20) != bucket or int(row["bin"]) != bucket
+            row["role"] != role
+            or int(row["position"]) != pos
+            or row["zone"] != zone
+            or parse_id(row["id"])[1] != year
+            or not 0 <= clear <= 100
+            or min(4, clear // 20) != bucket
+            or int(row["bin"]) != bucket
             or coordinates(row)[0] != (int(row["cell_x"]), int(row["cell_y"]))
             or not 200 <= start <= source.INDEX_START - size
-            or not 208 <= size <= 4 * 2**20 or not history.take(row)
+            or not 208 <= size <= 4 * 2**20
+            or not history.take(row)
         ):
             raise ValueError(f"bad location at {role}/{pos}")
         intervals.append((start, start + size))
@@ -209,9 +228,11 @@ def rebuild(index):
     manifest = encode(rows)
     validate(manifest)
     info = {
-        "source": source.PART, "index_sha256": source.digest(index),
+        "source": source.PART,
+        "index_sha256": source.digest(index),
         "original_panel_sha256": source.digest(source.PANEL.read_bytes()),
-        "previous_acquisitions_excluded": excluded, "sites_sha256": source.digest(manifest),
+        "previous_acquisitions_excluded": excluded,
+        "sites_sha256": source.digest(manifest),
         "minimum_chord_km": round(nearest, 4),
         "sites": Counter(row["role"] for row in rows),
         "scope": "CloudSEN12 part 0000 / selection v1",
@@ -224,8 +245,10 @@ def main():
     p.add_argument("--index", type=Path, help="local copy of the 813,515-byte index range")
     p.add_argument("--output", type=Path, help="write to a fresh directory instead of checking")
     args = p.parse_args()
-    index = args.index.read_bytes() if args.index else source.chunk(
-        source.INDEX_START, source.INDEX_BYTES
+    index = (
+        args.index.read_bytes()
+        if args.index
+        else source.chunk(source.INDEX_START, source.INDEX_BYTES)
     )
     for name, data in rebuild(index).items():
         if args.output:
