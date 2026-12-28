@@ -1,0 +1,13 @@
+{
+  "role": "test",
+  "sites": 150,
+  "chips": 5400,
+  "sources_sha256": "7e22cb087d2169e06ac98c56431d489c6d5b622c1f5139f5ab7df400ba62153f",
+  "header_bytes": 196,
+  "samples": 53248,
+  "sha256": {
+    "pixels.raw": "5681cd004e2a49c19b11cac705ecf7c8ad21d18a0e26db373a4678713680b4e9",
+    "headers.bin": "220c5d758e68f7e41362713a7088230523b07ff0cf9be1b29c14809c2e3591b6",
+    "chips.csv": "638068e7317a9547af97b981c8d270c957e18d1c424df17fa10905318ae369fe"
+  }
+}
