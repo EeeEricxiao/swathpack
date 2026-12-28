@@ -1,4 +1,4 @@
-# Reproducing SwathPack 0.1.0
+# Reproducing SwathPack 0.2.0
 
 Choose a check by its inputs. Run from the repository root. Use fresh output names. The lab and native decoder need no network or Python dependencies. The scripts below use Python 3.12 and standard pip environments.
 
@@ -8,9 +8,12 @@ Choose a check by its inputs. Run from the repository root. Use fresh output nam
 | [Recompute statistics](#recompute-statistics) | NumPy | Test and validation summaries, timing and figure checks |
 | [Rebuild the codec](#rebuild-the-codec) | Rust 1.91.1 | Native binaries and independent round trips |
 | [Check the lab](#check-the-lab) | Node 24, Rust Wasm target, optional Playwright | Exact streams, prediction traces and offline UI checks |
+| [Repeat the Grid study](grid/REPRODUCE.md) | CPU packages, 300.2 MB for validation and test | All 18 lengths per image and independent reader checks |
 | [Repeat the EuroSAT comparisons](#repeat-the-eurosat-comparisons) | CPU packages, CCSDS source and EuroSAT MS | All 19 lengths and CRCs per image |
-| [Fit new models](#fit-new-models) | Training inputs and PyTorch | Filters, checkpoints and portable models |
+| [Fit the EuroSAT models](#fit-new-models) | Training inputs and PyTorch | Filters, checkpoints and portable models |
 | [Repeat the external check](#repeat-the-external-check) | CPU packages, CCSDS source, 78.3 MB of public image data | Six profiles at 50 sites, with no model updates |
+
+The first experiment, including its original transfer result, is preserved. The [Grid guide](grid/REPRODUCE.md) covers the new data, refits, JPEG XL search and independent decoding. Commands here check both studies and then give the original study's full replay.
 
 ## Recompute statistics
 
@@ -24,17 +27,21 @@ python -m venv .venv
 python -m pip install numpy==2.4.6
 python -m transfer.report
 python -m research.scores
+python -m grid.research.lock
+python -m grid.research.scores validation test
+python -m grid.tools.revisit
+python -m grid.tools.figures --check
 python tools/figures.py --check
 python tools/check_docs.py
 python -m research.reference web/samples/river.swp reference.tif
 python -m tools.trace
 ```
 
-`research.scores` verifies membership, model IDs, row alignment and CRC fields, recomputes the 20,000 paired geographic resamples and checks the summaries against [per-file records](study/records). The trace check reconstructs the 15 tiles in the twelve small example files. It compares Python's tile payloads and 216,840 event records with the shared [trace fingerprints](tests/vectors/trace.json). These checks establish consistency of recorded results. Rerunning codecs on the original archive is a separate experiment.
+`research.scores` verifies membership, model IDs, row alignment and CRC fields, recomputes the 20,000 paired geographic resamples and checks the summaries against [per-file records](study/records). The SWN1 trace check reconstructs the 15 tiles in the twelve original examples and fixtures. It compares Python's tile payloads and 216,840 event records with the shared [trace fingerprints](tests/vectors/trace.json). These checks establish consistency of recorded results. Rerunning codecs on the original archive is a separate experiment.
 
 ## Rebuild the codec
 
-The Rust package has no third-party crates. Rust 1.85 is the declared minimum. The published experiments used Rust 1.91.1 on Windows x86-64. An existing installation of that toolchain is enough for an offline build. The installation commands require network access.
+The two Rust packages have no third-party crates. The root `swathpack` builds the original SWN1 CLI. The [release CLI](USAGE.md) is `swathgrid` from `grid/Cargo.toml` and reads both SWN1 and SWN2. Rust 1.85 is the declared minimum. The published experiments used Rust 1.91.1 on Windows x86-64. An existing installation of that toolchain is enough for an offline build. The installation commands require network access.
 
 ```sh
 rustup toolchain install 1.91.1 --profile minimal --component clippy,rustfmt
@@ -42,17 +49,22 @@ cargo +1.91.1 fmt --all -- --check
 cargo +1.91.1 clippy --locked --offline --all-targets --all-features -- -D warnings
 cargo +1.91.1 test --locked --offline --all-features
 cargo +1.91.1 build --locked --offline --release --all-features
+cargo +1.91.1 fmt --manifest-path grid/Cargo.toml -- --check
+cargo +1.91.1 clippy --manifest-path grid/Cargo.toml --locked --offline --all-targets --all-features -- -D warnings
+cargo +1.91.1 test --manifest-path grid/Cargo.toml --locked --offline --all-features
+cargo +1.91.1 build --manifest-path grid/Cargo.toml --locked --offline --release --all-features
+cargo +1.91.1 run --manifest-path grid/Cargo.toml --release --offline --locked -- info web/samples/ridges.swp
 cargo +1.91.1 run --release --offline --locked -- info web/samples/river.swp
 cargo +1.91.1 run --release --offline --locked -- unpack web/samples/river.swp river.tif
 cargo +1.91.1 run --release --offline --locked -- pack river.tif roundtrip.swp
 python -c "from pathlib import Path as P; assert P('roundtrip.swp').read_bytes()==P('web/samples/river.swp').read_bytes()"
 ```
 
-`--all-features` also builds `swath-samples` and `swath-bench`. [CI](.github/workflows/verify.yml) builds a separate default-feature CLI, requests static CRT linkage for Windows, runs the NumPy fixtures, constructs an archive and exercises the freshly built program in a temporary directory. `python tools/package_cli.py --verify PATH.zip` verifies filenames, file permissions, checksums, embedded model, example, licenses and platform type against the checkout. It never executes the archived program. Prebuilt executables are unsigned. SHA-256 inventory checks detect mismatches with the published bytes.
+`--all-features` also builds `swath-samples`, `swath-bench`, `swathgrid-tools`, `swathgrid-bench` and `swathgrid-scenes` across the two packages. [CI](.github/workflows/verify.yml) builds a separate default-feature CLI, requests static CRT linkage for Windows, runs the NumPy fixtures, constructs an archive and exercises the freshly built program in a temporary directory. `python tools/package_cli.py --verify PATH.zip` verifies filenames, file permissions, checksums, embedded models, examples, licenses and platform type against the checkout. It never executes the archived program. Prebuilt executables are unsigned. SHA-256 inventory checks detect mismatches with the published bytes.
 
 ## Check the lab
 
-The lab in [docs/index.html](docs/index.html) embeds its worker, the Wasm engine with model, the examples and aggregate results. The build requires a Rust toolchain with `wasm32-unknown-unknown` and SIMD128 enabled by [the build script](tools/compile_wasm.py). It has no npm runtime dependencies.
+The lab in [docs/index.html](docs/index.html) embeds its worker, the Wasm engine with both models, six interactive examples and three sets of measurements. The build requires a Rust toolchain with `wasm32-unknown-unknown` and SIMD128 enabled by [the build script](tools/compile_wasm.py). It has no npm runtime dependencies.
 
 ```sh
 rustup target add wasm32-unknown-unknown --toolchain 1.91.1
@@ -73,7 +85,7 @@ python tools/browser_check.py firefox
 python tools/browser_check.py webkit
 ```
 
-Linux machines without browser libraries may need Playwright's system dependencies. The tests open the checked-in single file directly. They reject unexpected HTTP requests and check local uploads, download hashes, corruption handling, keyboard navigation, both languages, sample values, the two studies and responsive sizes. Use `--deployed` to exercise the published Pages URL.
+Linux machines without browser libraries may need Playwright's system dependencies. The tests open the checked-in single file directly. They reject unexpected HTTP requests and check local uploads, download hashes, corruption handling, keyboard navigation, both languages, sample values, both model profiles, exported windows, all three data panels and responsive sizes. Use `--deployed` to exercise the published Pages URL.
 
 ## Research environment
 
@@ -90,17 +102,19 @@ python -m research.experiment verify
 
 The archived GPU run used `torch==2.11.0+cu128` from `https://download.pytorch.org/whl/cu128` in place of the CPU wheel, CUDA 12.8 and a GeForce RTX 5070 Ti Laptop GPU. Native coding, reference decoding and codec comparisons use the CPU. External lengths depend on the builds of the codec libraries. The trial checks the CCSDS source and lookup table digest and refuses a mismatch with the [recorded versions](study/records/tune.json). This project makes no standards certification claim.
 
-To run all Python tests, allow the native integration tests to locate the compiled binaries. The CPU environment skips two CUDA-only tests.
+To run all Python tests, allow the native integration tests to locate the compiled binaries. With all four integration variables below set, the CPU environment runs 208 cases and skips six CUDA checks. The recorded GPU run passed all 214 cases.
 
 ```sh
 # Bash
 export PYTHONPATH=vendor/ccsds/src
 export SWATH_CLI=target/release/swathpack
 export SWATH_SAMPLES=target/release/swath-samples
+export SWATHGRID_CLI=grid/target/release/swathgrid
+export SWATHGRID_TOOLS=grid/target/release/swathgrid-tools
 export NUMBA_NUM_THREADS=1 PROJ_NETWORK=OFF
-python -m pytest -q -rs tests
-ruff check research tests transfer tools
-ruff format --check research tests transfer tools
+python -m pytest -q -rs tests grid/tests
+ruff check research tests transfer tools grid
+ruff format --check research tests transfer tools grid
 ```
 
 ```powershell
@@ -108,9 +122,11 @@ ruff format --check research tests transfer tools
 $env:PYTHONPATH="vendor/ccsds/src"
 $env:SWATH_CLI="target/release/swathpack.exe"
 $env:SWATH_SAMPLES="target/release/swath-samples.exe"
+$env:SWATHGRID_CLI="grid/target/release/swathgrid.exe"
+$env:SWATHGRID_TOOLS="grid/target/release/swathgrid-tools.exe"
 $env:NUMBA_NUM_THREADS="1"
 $env:PROJ_NETWORK="OFF"
-python -m pytest -q -rs tests
+python -m pytest -q -rs tests grid/tests
 ```
 
 ## Repeat the EuroSAT comparisons

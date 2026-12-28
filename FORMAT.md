@@ -1,5 +1,7 @@
 # SWP1 bitstream and SWN1 model
 
+For the second model see [SWN2 resolution grids](grid/FORMAT.md). Both profiles use this directory and rANS stack. The SWN1 tile tags, traversal, network layout and number of events below apply to the original profile.
+
 A file contains an opaque prefix, a rectangular, pixel-interleaved unsigned 16-bit raster with **13 channels**, and an opaque suffix. The decoder recovers the original byte string. Raw arrays typically have empty envelopes. TIFF parsing happens only at input. See [supported input layouts](USAGE.md).
 
 All byte fields and sample words are little-endian. Signed fields use two's complement. Coordinates, bit numbers, channels, groups and array offsets start at zero. Rectangles are in row-major order. Checksums use IEEE CRC-32 as in `zlib.crc32`, with `123456789` producing hexadecimal `cbf43926`. Use full model digests for distribution. A CRC is for accidental damage and makes no identity or authenticity guarantee.
@@ -15,7 +17,7 @@ Let `C = ceil(width/64)`, `R = ceil(height/64)`, `N = C R`. The image is tiled i
 | Offset | Bytes | Field |
 | ---: | ---: | --- |
 | 0 | 8 | `53 57 50 31 0d 0a 1a 0a` |
-| 8 | 4 | SWN1 model CRC |
+| 8 | 4 | SWN1 or SWN2 model CRC |
 | 12 | 4 | Raster width |
 | 16 | 4 | Raster height |
 | 20 | 4 | Prefix length P |
@@ -205,4 +207,4 @@ python tools/build_lab.py --check --extract shipped.wasm
 node tools/check-wasm.mjs shipped.wasm
 ```
 
-The [eight synthetic streams](tests/vectors) cover all four scan directions, single-axis images, literal storage and uneven edge tiles. The [four example streams](web/samples) include actual TIFF metadata. For each tile, the last two programs compare [trace digests](tests/vectors/trace.json) with a NumPy reconstruction. Each 12-byte trace record in original tile row, pixel and channel order contains i32 mu8, i8 level, u8 group, u16 observed frequency, u8 number of literal bits, a zero byte and u16 event rank. Repeated sites have twelve zero bytes. Literal tiles show predictions from the bypassed coding path. Trace records are diagnostic and occupy no space in SWP1.
+The [eight synthetic streams](tests/vectors) cover all four scan directions, single-axis images, literal storage and uneven edge tiles. The [four SWN1 example streams](web/samples) include actual TIFF metadata. Two additional SWN2 samples have a [separate trace](grid/tools/trace.py). For each tile, the last two programs compare [trace digests](tests/vectors/trace.json) with a NumPy reconstruction. Each 12-byte trace record in original tile row, pixel and channel order contains i32 mu8, i8 level, u8 group, u16 observed frequency, u8 number of literal bits, a zero byte and u16 event rank. Repeated sites have twelve zero bytes. Literal tiles show predictions from the bypassed coding path. Trace records are diagnostic and occupy no space in SWP1.
