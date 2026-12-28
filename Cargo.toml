@@ -1,0 +1,16 @@
+[package]
+name = "swathpack"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+authors = ["EeeEricxiao"]
+description = "Integer learned lossless compression for 13-band multispectral rasters"
+repository = "https://github.com/EeeEricxiao/swathpack"
+license = "MIT"
+exclude = ["study", "research", "web", "docs", "tests/*.py", ".github"]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+overflow-checks = true

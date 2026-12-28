@@ -1,0 +1,28 @@
+//! Byte-exact coding of 13-channel unsigned 16-bit images.
+//! Inference and entropy decoding use only integer operations.
+
+#![forbid(unsafe_code)]
+
+use std::{error, fmt};
+
+mod checksum;
+mod entropy;
+
+/// Channel count in every raster.
+pub const CHANNELS: usize = 13;
+/// Each tile is an independent coding unit, up to 64 pixels on each axis.
+pub const TILE: usize = 64;
+
+/// A structural error encountered before producing an output.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct Error(&'static str);
+
+impl fmt::Display for Error {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(self.0)
+    }
+}
+
+impl error::Error for Error {}
+
+pub type Result<T> = std::result::Result<T, Error>;
