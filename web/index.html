@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#101416">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; worker-src blob:; child-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="A learned lossless codec for 13-band images. Run SwathPack in your browser, inspect per-pixel predictions and recover the exact bytes.">
+<link rel="icon" href="data:,">
+<title>SwathPack · Multispectral compression</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="download" viewBox="0 0 20 20"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></symbol>
+<symbol id="open" viewBox="0 0 20 20"><path d="M2 16V4h6l2 2h7v3M2 16l3-7h13l-3 7z"/></symbol>
+<symbol id="external" viewBox="0 0 20 20"><path d="M5 15 15 5M6 5h9v9"/></symbol>
+<symbol id="check" viewBox="0 0 20 20"><path d="m3 10 4 4 10-9"/></symbol>
+<symbol id="cross" viewBox="0 0 20 20"><path d="M3 10h4m6 0h4M10 3v4m0 6v4"/><circle cx="10" cy="10" r="5.5"/></symbol>
+<symbol id="back" viewBox="0 0 20 20"><path d="M11 4 5 10l6 6M6 10h11"/></symbol>
+</svg>
+<header>
+<div class="wrap top">
+<a href="#lab" class="logo" aria-label="SwathPack">
+<svg viewBox="0 0 36 34" aria-hidden="true"><path d="m1 10 20-9 14 6-20 9z"/><path d="m1 14 14 6 20-9v5l-20 9L1 19z"/><path d="m1 23 14 6 20-9v5l-20 9L1 28z"/></svg>
+SwathPack</a>
+<nav><a id="labLink" href="#lab" data-zh="编码实验室">Codec lab</a><a id="evidenceLink" href="#evidence" data-zh="评测结果">Benchmark</a></nav>
+<div class="tools"><button type="button" id="language" lang="zh-Hans">中文</button><a class="source" href="https://github.com/EeeEricxiao/swathpack" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon"><use href="#external"/></svg></a></div>
+</div>
+</header>
+
+<main class="wrap">
+<noscript>This self-contained codec uses JavaScript and WebAssembly. 此离线工具需要 JavaScript 和 WebAssembly。</noscript>
+<section id="labPage">
+<div class="overline"><span data-zh="本地 WebAssembly">On-device WebAssembly</span><span data-zh="13 波段 · 16 位无符号整数">13 bands · uint16</span></div>
+<div class="heading">
+<h1 data-zh="多光谱无损压缩">Lossless multispectral compression</h1>
+<button class="open-file" id="openFile"><svg class="icon"><use href="#open"/></svg><span data-zh="打开文件">Open file</span></button>
+<input type="file" id="picker" hidden accept=".tif,.tiff,.swp,.raw,.bin">
+</div>
+<div class="bar">
+<div class="picks" id="choices">
+<button data-key="river"><span data-zh="河流">River</span></button>
+<button data-key="fields"><span data-zh="农田">Fields</span></button>
+<button data-key="junction"><span data-zh="立交桥">Junction</span></button>
+<button data-key="city"><span data-zh="住宅区">City</span></button>
+</div>
+<span id="hint" data-zh="拖入 TIFF、SWP 或 RAW · 文件留在本机">Drop a TIFF, SWP or RAW file · Stays on device</span>
+</div>
+<div id="alert" role="alert" hidden></div>
+<div id="state" role="status" aria-live="polite" class="sr"></div>
+<div class="console" id="console" aria-busy="true">
+<div class="imager">
+<div class="modes" id="views">
+<button data-view="rgb" data-zh="真彩色">True color</button>
+<button data-view="nir" data-zh="近红外">Near IR</button>
+<button data-view="mono" data-zh="单波段">Single band</button>
+<button data-view="cost" data-zh="信息量">Bit cost</button>
+</div>
+<div class="stage" id="plane">
+<div id="imageFrame" tabindex="0" role="group" aria-label="Sample grid" aria-describedby="usage" aria-keyshortcuts="ArrowUp ArrowRight ArrowDown ArrowLeft">
+<canvas id="image" aria-hidden="true"></canvas>
+<div id="reticle"><span></span></div>
+</div>
+<div class="axis horizontal" id="xAxis" aria-hidden="true"></div>
+<div class="axis vertical" id="yAxis" aria-hidden="true"></div>
+<div id="loading"><span data-zh="正在运行本地编码器">Running the local codec</span></div>
+</div>
+<div class="legend"><span id="colors"></span><span id="stretch"></span></div>
+<div class="imagerFooter"><span id="sourceName"></span><span id="dimensions"></span></div>
+</div>
+
+<div class="analysis">
+<section class="output">
+<div class="labelRow"><h2 data-zh="压缩结果">File size</h2><span id="ok"><svg class="icon"><use href="#check"/></svg><span id="recovery"></span></span></div>
+<div class="measures">
+<div><p id="ratio" class="readout">—</p><span data-zh="原始大小 / 压缩大小">Original / packed</span></div>
+<div><p id="bits" class="readout">—</p><span data-zh="每个波段样本的位数">Bits per band sample</span></div>
+</div>
+<div class="sizes"><span id="beforeSize"></span><span id="afterSize"></span></div>
+<div class="track"><div id="fill"></div></div>
+<div class="actions">
+<button disabled class="primary" id="savePacked"><svg class="icon"><use href="#download"/></svg><span data-zh="保存 .swp">Save .swp</span></button>
+<button disabled id="savePlain"><svg class="icon"><use href="#download"/></svg><span id="restored" data-zh="还原文件">Restored file</span></button>
+</div>
+</section>
+
+<section class="inspector">
+<div class="labelRow">
+<h2><svg class="icon"><use href="#cross"/></svg><span data-zh="像素探针">Pixel probe</span></h2>
+<span class="coord" id="coord"></span>
+</div>
+<p id="usage" data-zh="点击图像或用方向键移动，选择下方波段查看预测。">Click the image or use arrow keys. Choose a band below.</p>
+<div class="spectrum" id="spectrum" role="group" aria-label="Band values"></div>
+<div class="inspectRow">
+<label class="bandChoice"><span class="sr" data-zh="波段">Band</span><select id="band"></select></label>
+<span id="network"></span>
+</div>
+<div class="values">
+<div><span data-zh="实际读数">Actual DN</span><b id="value">—</b></div>
+<div><span data-zh="预测值">Prediction</span><b id="prediction">—</b></div>
+<div><span data-zh="估计位数">Est. bits</span><b id="surprise">—</b></div>
+</div>
+<div id="explain"></div>
+</section>
+</div>
+</div>
+
+<details class="details" id="accounting">
+<summary data-zh="文件结构与预测细节">File layout and prediction details</summary>
+<dl id="layoutInfo"></dl>
+<p id="theory"></p>
+</details>
+<details class="details" id="supported">
+<summary data-zh="支持的格式和本地处理范围">Supported files and local processing</summary>
+<p data-zh="支持单幅小端经典 TIFF，13 个无符号 16 位通道按像素交错，条带连续、未压缩、方向为左上角。保留原文件头、地理标签和尾部数据。RAW 为按行存储的相同样本格式，无额外字节。SWP 需要内置模型。">Use a single little-endian classic TIFF with 13 interleaved unsigned 16-bit channels, contiguous uncompressed strips and top-left orientation. Headers, geotags and trailing bytes survive recovery. RAW uses the same row-major sample layout without metadata. SWP files require the embedded model.</p>
+<p data-zh="浏览器允许还原文件最大 8 MiB，单边最长 4,096 像素。桌面版允许还原文件最大 512 MiB。浏览器中的文件处理全部在本机完成。校验和用于发现传输错误，不能认证文件来源。">Decoded files in this lab are limited to 8 MiB and 4,096 pixels per axis. The desktop codec allows 512 MiB decoded. Processing runs entirely on this device. Checksums detect damage and cannot authenticate file origin.</p>
+<p data-zh="显示沿用 EuroSAT 通道约定。外部文件的实际波段含义可能不同。读数是原始整数，拉伸仅用于显示。压缩包连同坐标等元数据一起保留，分享前请检查。">Labels assume EuroSAT channel order. Other files may use different conventions. Values are original integer counts. Stretching affects display only. Packed files retain metadata including coordinates, so check before sharing.</p>
+</details>
+</section>
+
+<section id="evidencePage" hidden>
+<div class="overline"><span>EuroSAT MS</span><span data-zh="地理隔离测试集">Geographic holdout</span></div>
+<div class="heading"><h1 data-zh="完整文件压缩评测">Whole-file benchmark</h1>
+<a href="#lab" class="subLink"><svg class="icon"><use href="#back"/></svg><span data-zh="回到编码实验室">Codec lab</span></a></div>
+<p id="evidenceIntro"></p>
+<div class="summaryStats" id="headline"></div>
+<div class="compareHeader">
+<h2 data-zh="实际压缩大小">Measured sizes</h2>
+<label><span data-zh="范围">Scope</span><select id="subset"></select></label>
+<label><span data-zh="单位">Unit</span><select id="unit"><option value="bits" data-zh="位 / 样本">Bits / sample</option><option value="bytes" data-zh="总字节">Total bytes</option></select></label>
+</div>
+<p id="tableIntro"></p>
+<ol id="rates"></ol>
+<div id="benchmarkNotes"></div>
+<div class="links">
+<a href="https://github.com/EeeEricxiao/swathpack/blob/main/study/measurement.md" target="_blank" rel="noopener noreferrer"><span data-zh="评测方案">Protocol</span><svg class="icon"><use href="#external"/></svg></a>
+<a href="https://github.com/EeeEricxiao/swathpack/blob/main/study/records/test.csv" target="_blank" rel="noopener noreferrer"><span data-zh="逐图记录">Image records</span><svg class="icon"><use href="#external"/></svg></a>
+</div>
+</section>
+
+<footer>
+<div><span data-zh="示例来自 EuroSAT 验证集">Examples from EuroSAT validation</span> · © 2023 Patrick Helber · MIT</div>
+<div>Contains modified Copernicus Sentinel data 2015–2018<span data-zh="（可能的采集范围，单图年份未知）"> (possible acquisition window, individual years unavailable)</span></div>
+<details><summary data-zh="出处与许可">Sources and licenses</summary>
+<p>SwathPack 0.1.0 · EeeEricxiao</p>
+<p><a href="https://zenodo.org/records/7711810" target="_blank" rel="noopener noreferrer">EuroSAT MS</a> · Patrick Helber, Benjamin Bischke, Andreas Dengel, Damian Borth</p>
+<p><a href="https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice" target="_blank" rel="noopener noreferrer">Copernicus Sentinel data · European Union</a></p>
+<pre>@@LICENSES@@</pre>
+</details>
+</footer>
+</main>
+
+<dialog id="rawDialog" aria-labelledby="rawTitle">
+<h2 id="rawTitle" data-zh="原始栅格的尺寸">Raw raster dimensions</h2>
+<p id="rawCount"></p>
+<label><span data-zh="宽度">Width</span><input id="rawWidth" required type="number" value="64" min="1" max="4096"></label>
+<label><span data-zh="高度">Height</span><input id="rawHeight" required type="number" value="64" min="1" max="4096"></label>
+<div class="actions"><button id="rawCancel" data-zh="取消">Cancel</button><button class="primary" id="rawOpen" data-zh="打开栅格">Open raster</button></div>
+</dialog>
+<div id="drop" hidden><span data-zh="松开以在本机打开">Drop to open locally</span></div>
+<script id="records" type="application/json">@@RECORDS@@</script>
+<script id="worker" type="text/plain">@@WORKER@@</script>
+<script>@@APP@@</script>
+</body>
+</html>

@@ -21,3 +21,5 @@ The inspector uses the [EuroSAT band order](https://docs.torchgeo.org/en/v0.7.2/
 ## Other software
 
 The command-line encoder, decoder and WebAssembly codec use Rust's standard library and the source in this project. Optional Python packages for training and comparative measurements are separate installations. The CCSDS comparator uses [Joshua Dare-Cullen's implementation](https://github.com/joshuadarecullen/CCSDS-HSI-Compression/tree/813e52364a3f094a44bbf543c9365ba5dcdb4de2). No external codec installation is required to read a SwathPack file.
+
+Distributed binaries and the WebAssembly module use the Rust standard library. See the [MIT notice](web/Rust-LICENSE-MIT.txt) and [Rust 1.91.1 standard library notices](https://doc.rust-lang.org/1.91.1/COPYRIGHT-library.html). The trained SWN1 models are included under this project's MIT license.
