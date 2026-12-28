@@ -109,8 +109,12 @@ def process(root, role, action, resume=False, workers=3):
         raise ValueError("unknown request")
     if not 1 <= workers <= 4:
         raise ValueError("expected one to four workers")
-    if role == "test" and not (panel.STUDY / "freeze.json").is_file():
-        raise ValueError("freeze the protocol before opening test images")
+    if role == "test":
+        if not (panel.STUDY / "freeze.json").is_file():
+            raise ValueError("freeze the protocol before opening test images")
+        from . import lock
+
+        lock.verify()
     folder = root / role
     if action != "verify":
         folder.mkdir(parents=True, exist_ok=True)

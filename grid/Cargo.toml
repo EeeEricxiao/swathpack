@@ -31,3 +31,8 @@ required-features = ["research"]
 name = "swathgrid-bench"
 path = "src/bin/swathgrid-bench.rs"
 required-features = ["research"]
+
+[[bin]]
+name = "swathgrid-scenes"
+path = "src/bin/swathgrid-scenes.rs"
+required-features = ["research"]

@@ -1,0 +1,1866 @@
+{
+  "role": "validation",
+  "files": 1620,
+  "distinct_sources": 1620,
+  "source_bytes": 172841040,
+  "model_ids": {
+    "full-53": "6d063305",
+    "full-89": "460dcdac",
+    "full-167": "ca6cf9f1",
+    "spatial-53": "5d87f792",
+    "median-53": "61d423c0",
+    "spatial-median-53": "0b436312",
+    "scale-53": "ac76844e",
+    "location-53": "dcc03cd0",
+    "no-gates-53": "a9b7baa9",
+    "no-offset-53": "bcb36bd0",
+    "prior": "fdeaf8a6",
+    "eurosat-v1": "78770928"
+  },
+  "lead": "full-53",
+  "primary": "select",
+  "measurements_sha256": "8fbd4bb1e8381e4fa0619a4fff6746903349a7c94e0c6b63624f5a3577c0be24",
+  "metrics": {
+    "full-53": {
+      "bytes": 23806154,
+      "bits_per_sample": 2.207806008,
+      "saving_by_lead": 0.0,
+      "file_wins_ties_losses": [
+        0,
+        1620,
+        0
+      ],
+      "site_wins_ties_losses": [
+        0,
+        45,
+        0
+      ]
+    },
+    "full-89": {
+      "bytes": 23807615,
+      "bits_per_sample": 2.207941503,
+      "saving_by_lead": 6.1367e-05,
+      "file_wins_ties_losses": [
+        680,
+        57,
+        883
+      ],
+      "site_wins_ties_losses": [
+        19,
+        0,
+        26
+      ]
+    },
+    "full-167": {
+      "bytes": 23803044,
+      "bits_per_sample": 2.207517584,
+      "saving_by_lead": -0.000130656,
+      "file_wins_ties_losses": [
+        719,
+        45,
+        856
+      ],
+      "site_wins_ties_losses": [
+        21,
+        0,
+        24
+      ]
+    },
+    "spatial-53": {
+      "bytes": 26249691,
+      "bits_per_sample": 2.43442202,
+      "saving_by_lead": 0.09308822,
+      "file_wins_ties_losses": [
+        1618,
+        0,
+        2
+      ],
+      "site_wins_ties_losses": [
+        45,
+        0,
+        0
+      ]
+    },
+    "median-53": {
+      "bytes": 25993621,
+      "bits_per_sample": 2.410673837,
+      "saving_by_lead": 0.084153993,
+      "file_wins_ties_losses": [
+        1620,
+        0,
+        0
+      ],
+      "site_wins_ties_losses": [
+        45,
+        0,
+        0
+      ]
+    },
+    "spatial-median-53": {
+      "bytes": 28919770,
+      "bits_per_sample": 2.682047758,
+      "saving_by_lead": 0.17682077,
+      "file_wins_ties_losses": [
+        1620,
+        0,
+        0
+      ],
+      "site_wins_ties_losses": [
+        45,
+        0,
+        0
+      ]
+    },
+    "scale-53": {
+      "bytes": 25183343,
+      "bits_per_sample": 2.335527863,
+      "saving_by_lead": 0.054686504,
+      "file_wins_ties_losses": [
+        1620,
+        0,
+        0
+      ],
+      "site_wins_ties_losses": [
+        45,
+        0,
+        0
+      ]
+    },
+    "location-53": {
+      "bytes": 24729756,
+      "bits_per_sample": 2.293461761,
+      "saving_by_lead": 0.037347801,
+      "file_wins_ties_losses": [
+        1620,
+        0,
+        0
+      ],
+      "site_wins_ties_losses": [
+        45,
+        0,
+        0
+      ]
+    },
+    "no-gates-53": {
+      "bytes": 24210302,
+      "bits_per_sample": 2.245287089,
+      "saving_by_lead": 0.016693224,
+      "file_wins_ties_losses": [
+        1558,
+        8,
+        54
+      ],
+      "site_wins_ties_losses": [
+        45,
+        0,
+        0
+      ]
+    },
+    "no-offset-53": {
+      "bytes": 24775237,
+      "bits_per_sample": 2.297679713,
+      "saving_by_lead": 0.039114984,
+      "file_wins_ties_losses": [
+        1620,
+        0,
+        0
+      ],
+      "site_wins_ties_losses": [
+        45,
+        0,
+        0
+      ]
+    },
+    "prior": {
+      "bytes": 23821172,
+      "bits_per_sample": 2.209198792,
+      "saving_by_lead": 0.000630448,
+      "file_wins_ties_losses": [
+        1194,
+        68,
+        358
+      ],
+      "site_wins_ties_losses": [
+        35,
+        0,
+        10
+      ]
+    },
+    "eurosat-v1": {
+      "bytes": 78875793,
+      "bits_per_sample": 7.315018196,
+      "saving_by_lead": 0.698181748,
+      "file_wins_ties_losses": [
+        1620,
+        0,
+        0
+      ],
+      "site_wins_ties_losses": [
+        45,
+        0,
+        0
+      ]
+    },
+    "plain": {
+      "bytes": 28198972,
+      "bits_per_sample": 2.615200246,
+      "saving_by_lead": 0.155779367,
+      "file_wins_ties_losses": [
+        1620,
+        0,
+        0
+      ],
+      "site_wins_ties_losses": [
+        45,
+        0,
+        0
+      ]
+    },
+    "shift": {
+      "bytes": 28050813,
+      "bits_per_sample": 2.601459836,
+      "saving_by_lead": 0.151320356,
+      "file_wins_ties_losses": [
+        1620,
+        0,
+        0
+      ],
+      "site_wins_ties_losses": [
+        45,
+        0,
+        0
+      ]
+    },
+    "grid": {
+      "bytes": 27683730,
+      "bits_per_sample": 2.567416199,
+      "saving_by_lead": 0.140066964,
+      "file_wins_ties_losses": [
+        1620,
+        0,
+        0
+      ],
+      "site_wins_ties_losses": [
+        45,
+        0,
+        0
+      ]
+    },
+    "spectral": {
+      "bytes": 25783905,
+      "bits_per_sample": 2.39122457,
+      "saving_by_lead": 0.076704867,
+      "file_wins_ties_losses": [
+        1620,
+        0,
+        0
+      ],
+      "site_wins_ties_losses": [
+        45,
+        0,
+        0
+      ]
+    },
+    "jxl-v1": {
+      "bytes": 28231900,
+      "bits_per_sample": 2.618254021,
+      "saving_by_lead": 0.156764015,
+      "file_wins_ties_losses": [
+        1620,
+        0,
+        0
+      ],
+      "site_wins_ties_losses": [
+        45,
+        0,
+        0
+      ]
+    },
+    "select": {
+      "bytes": 25554059,
+      "bits_per_sample": 2.369908428,
+      "saving_by_lead": 0.068400288,
+      "file_wins_ties_losses": [
+        1620,
+        0,
+        0
+      ],
+      "site_wins_ties_losses": [
+        45,
+        0,
+        0
+      ]
+    }
+  },
+  "draws": 20000,
+  "seed": 372019,
+  "panels": {
+    "all": {
+      "sites": 45,
+      "bytes": {
+        "full-53": 23806154,
+        "full-89": 23807615,
+        "full-167": 23803044,
+        "spatial-53": 26249691,
+        "median-53": 25993621,
+        "spatial-median-53": 28919770,
+        "scale-53": 25183343,
+        "location-53": 24729756,
+        "no-gates-53": 24210302,
+        "no-offset-53": 24775237,
+        "prior": 23821172,
+        "eurosat-v1": 78875793,
+        "plain": 28198972,
+        "shift": 28050813,
+        "grid": 27683730,
+        "spectral": 25783905,
+        "jxl-v1": 28231900,
+        "select": 25554059
+      },
+      "saving": 0.068400288,
+      "interval": [
+        0.06639124,
+        0.070364547
+      ],
+      "site_wins_ties_losses": [
+        45,
+        0,
+        0
+      ],
+      "draws_sha256": "8f22a381380371b8bd55ec677cb640c0cb4c83820c7c463a38381a7eb7cb747b"
+    },
+    "zone_AF": {
+      "sites": 15,
+      "bytes": {
+        "full-53": 7851292,
+        "full-89": 7850598,
+        "full-167": 7851344,
+        "spatial-53": 8591882,
+        "median-53": 8437892,
+        "spatial-median-53": 9276004,
+        "scale-53": 8212184,
+        "location-53": 8072081,
+        "no-gates-53": 7897457,
+        "no-offset-53": 8166715,
+        "prior": 7853017,
+        "eurosat-v1": 25738524,
+        "plain": 9224936,
+        "shift": 9177685,
+        "grid": 9077386,
+        "spectral": 8414273,
+        "jxl-v1": 9236255,
+        "select": 8414630
+      },
+      "saving": 0.066947447,
+      "interval": [
+        0.064261711,
+        0.069688709
+      ],
+      "site_wins_ties_losses": [
+        15,
+        0,
+        0
+      ],
+      "draws_sha256": "db3705473a011b88f07a7d15833ff3e79c36d34ae5ea62efd9c6bde8568e42b1"
+    },
+    "zone_AS": {
+      "sites": 15,
+      "bytes": {
+        "full-53": 8401925,
+        "full-89": 8404548,
+        "full-167": 8400229,
+        "spatial-53": 9330111,
+        "median-53": 9383000,
+        "spatial-median-53": 10527808,
+        "scale-53": 9033686,
+        "location-53": 8863048,
+        "no-gates-53": 8696435,
+        "no-offset-53": 8737615,
+        "prior": 8413911,
+        "eurosat-v1": 27646743,
+        "plain": 9955639,
+        "shift": 9898510,
+        "grid": 9791045,
+        "spectral": 9237619,
+        "jxl-v1": 9963332,
+        "select": 9008443
+      },
+      "saving": 0.067327728,
+      "interval": [
+        0.063653432,
+        0.070725416
+      ],
+      "site_wins_ties_losses": [
+        15,
+        0,
+        0
+      ],
+      "draws_sha256": "3d9744d2c01f7940afb0fabebae1629129aec3506a8865ce6aa686a3411f4d83"
+    },
+    "zone_NA": {
+      "sites": 15,
+      "bytes": {
+        "full-53": 7552937,
+        "full-89": 7552469,
+        "full-167": 7551471,
+        "spatial-53": 8327698,
+        "median-53": 8172729,
+        "spatial-median-53": 9115958,
+        "scale-53": 7937473,
+        "location-53": 7794627,
+        "no-gates-53": 7616410,
+        "no-offset-53": 7870907,
+        "prior": 7554244,
+        "eurosat-v1": 25490526,
+        "plain": 9018397,
+        "shift": 8974618,
+        "grid": 8815299,
+        "spectral": 8132013,
+        "jxl-v1": 9032313,
+        "select": 8130986
+      },
+      "saving": 0.071092116,
+      "interval": [
+        0.06711168,
+        0.074835627
+      ],
+      "site_wins_ties_losses": [
+        15,
+        0,
+        0
+      ],
+      "draws_sha256": "89d3080c289a3f2f676954c3bbb8eccde1f71e88e4e5d1a18b9ba423f616eb9a"
+    },
+    "bin_0": {
+      "sites": 9,
+      "bytes": {
+        "full-53": 4460334,
+        "full-89": 4459209,
+        "full-167": 4458976,
+        "spatial-53": 4791036,
+        "median-53": 4809400,
+        "spatial-median-53": 5263228,
+        "scale-53": 4695807,
+        "location-53": 4572133,
+        "no-gates-53": 4492459,
+        "no-offset-53": 4663797,
+        "prior": 4462581,
+        "eurosat-v1": 15338266,
+        "plain": 5195137,
+        "shift": 5164451,
+        "grid": 5056142,
+        "spectral": 4762044,
+        "jxl-v1": 5201654,
+        "select": 4762090
+      },
+      "saving": 0.063366295,
+      "interval": [
+        0.060262097,
+        0.066761092
+      ],
+      "site_wins_ties_losses": [
+        9,
+        0,
+        0
+      ],
+      "draws_sha256": "1d27bf618bbea356208a4103ec2c7c6fbba505059435ebc6462c19b1064be010"
+    },
+    "bin_1": {
+      "sites": 9,
+      "bytes": {
+        "full-53": 4942057,
+        "full-89": 4945000,
+        "full-167": 4939034,
+        "spatial-53": 5466149,
+        "median-53": 5699562,
+        "spatial-median-53": 6370884,
+        "scale-53": 5434625,
+        "location-53": 5319080,
+        "no-gates-53": 5232568,
+        "no-offset-53": 5143602,
+        "prior": 4953416,
+        "eurosat-v1": 16434693,
+        "plain": 5848534,
+        "shift": 5814757,
+        "grid": 5736655,
+        "spectral": 5558896,
+        "jxl-v1": 5852405,
+        "select": 5329307
+      },
+      "saving": 0.072664232,
+      "interval": [
+        0.06691062,
+        0.077876449
+      ],
+      "site_wins_ties_losses": [
+        9,
+        0,
+        0
+      ],
+      "draws_sha256": "60db5446244b88276e3d2c48e8fc0c7e0a55c1cca23952dc32fccaa554de7e90"
+    },
+    "bin_2": {
+      "sites": 9,
+      "bytes": {
+        "full-53": 4460238,
+        "full-89": 4460738,
+        "full-167": 4460493,
+        "spatial-53": 4856195,
+        "median-53": 4803698,
+        "spatial-median-53": 5308697,
+        "scale-53": 4673638,
+        "location-53": 4590524,
+        "no-gates-53": 4491259,
+        "no-offset-53": 4642849,
+        "prior": 4460211,
+        "eurosat-v1": 15017718,
+        "plain": 5255666,
+        "shift": 5231857,
+        "grid": 5124497,
+        "spectral": 4770631,
+        "jxl-v1": 5265368,
+        "select": 4769680
+      },
+      "saving": 0.064876889,
+      "interval": [
+        0.060679291,
+        0.069016816
+      ],
+      "site_wins_ties_losses": [
+        9,
+        0,
+        0
+      ],
+      "draws_sha256": "fb17ef3e274b22b48786bfd4471ba1becce61e6aaf8224ab3648852440234d8f"
+    },
+    "bin_3": {
+      "sites": 9,
+      "bytes": {
+        "full-53": 4800208,
+        "full-89": 4799158,
+        "full-167": 4800250,
+        "spatial-53": 5362555,
+        "median-53": 5163399,
+        "spatial-median-53": 5795589,
+        "scale-53": 5022361,
+        "location-53": 4941909,
+        "no-gates-53": 4827913,
+        "no-offset-53": 4992181,
+        "prior": 4801627,
+        "eurosat-v1": 15624093,
+        "plain": 5754865,
+        "shift": 5722219,
+        "grid": 5664230,
+        "spectral": 5158342,
+        "jxl-v1": 5759177,
+        "select": 5158666
+      },
+      "saving": 0.069486569,
+      "interval": [
+        0.064321194,
+        0.073681819
+      ],
+      "site_wins_ties_losses": [
+        9,
+        0,
+        0
+      ],
+      "draws_sha256": "eecec437ecc4c1ec10f2cd80d0898b43f9802de91f8e26f6520a4846eed464db"
+    },
+    "bin_4": {
+      "sites": 9,
+      "bytes": {
+        "full-53": 5143317,
+        "full-89": 5143510,
+        "full-167": 5144291,
+        "spatial-53": 5773756,
+        "median-53": 5517562,
+        "spatial-median-53": 6181372,
+        "scale-53": 5356912,
+        "location-53": 5306110,
+        "no-gates-53": 5166103,
+        "no-offset-53": 5332808,
+        "prior": 5143337,
+        "eurosat-v1": 16461023,
+        "plain": 6144770,
+        "shift": 6117529,
+        "grid": 6102206,
+        "spectral": 5533992,
+        "jxl-v1": 6153296,
+        "select": 5534316
+      },
+      "saving": 0.070649923,
+      "interval": [
+        0.06723218,
+        0.074605
+      ],
+      "site_wins_ties_losses": [
+        9,
+        0,
+        0
+      ],
+      "draws_sha256": "41059b9abc34fea6731178eca82c70abb570be24c39bef780c6a3d85d0297798"
+    }
+  },
+  "sites": [
+    {
+      "id": "ROI_01070__20190920T085631_20190920T091728_T34PDQ",
+      "zone": "AF",
+      "clear": 18,
+      "bytes": {
+        "full-53": 480464,
+        "full-89": 480620,
+        "full-167": 480587,
+        "spatial-53": 508711,
+        "median-53": 514659,
+        "spatial-median-53": 552419,
+        "scale-53": 502596,
+        "location-53": 491221,
+        "no-gates-53": 484428,
+        "no-offset-53": 498866,
+        "prior": 480693,
+        "eurosat-v1": 1597323,
+        "plain": 552094,
+        "shift": 549174,
+        "grid": 536047,
+        "spectral": 511496,
+        "jxl-v1": 552584,
+        "select": 511532
+      },
+      "saving": 0.060735203,
+      "without_site_saving": 0.068556859
+    },
+    {
+      "id": "ROI_00645__20190815T083601_20190815T085753_T34MDB",
+      "zone": "AF",
+      "clear": 0,
+      "bytes": {
+        "full-53": 427803,
+        "full-89": 427748,
+        "full-167": 427782,
+        "spatial-53": 451064,
+        "median-53": 460627,
+        "spatial-median-53": 481091,
+        "scale-53": 449862,
+        "location-53": 437543,
+        "no-gates-53": 428463,
+        "no-offset-53": 449520,
+        "prior": 427638,
+        "eurosat-v1": 1426916,
+        "plain": 481329,
+        "shift": 479960,
+        "grid": 474891,
+        "spectral": 454565,
+        "jxl-v1": 483093,
+        "select": 454601
+      },
+      "saving": 0.058948397,
+      "without_site_saving": 0.068571481
+    },
+    {
+      "id": "ROI_00721__20190226T074859_20190226T080102_T37QED",
+      "zone": "AF",
+      "clear": 19,
+      "bytes": {
+        "full-53": 455893,
+        "full-89": 455649,
+        "full-167": 455592,
+        "spatial-53": 493666,
+        "median-53": 488636,
+        "spatial-median-53": 536485,
+        "scale-53": 475979,
+        "location-53": 467746,
+        "no-gates-53": 457430,
+        "no-offset-53": 474387,
+        "prior": 456417,
+        "eurosat-v1": 1565488,
+        "plain": 530477,
+        "shift": 528949,
+        "grid": 513747,
+        "spectral": 480289,
+        "jxl-v1": 532192,
+        "select": 480142
+      },
+      "saving": 0.050503809,
+      "without_site_saving": 0.068742989
+    },
+    {
+      "id": "ROI_01064__20191209T104431_20191209T105802_T30PTQ",
+      "zone": "AF",
+      "clear": 21,
+      "bytes": {
+        "full-53": 537768,
+        "full-89": 537595,
+        "full-167": 537447,
+        "spatial-53": 582009,
+        "median-53": 589449,
+        "spatial-median-53": 650861,
+        "scale-53": 569230,
+        "location-53": 557101,
+        "no-gates-53": 544336,
+        "no-offset-53": 563275,
+        "prior": 537887,
+        "eurosat-v1": 1823757,
+        "plain": 638113,
+        "shift": 634190,
+        "grid": 623672,
+        "spectral": 583600,
+        "jxl-v1": 638407,
+        "select": 583636
+      },
+      "saving": 0.07859008,
+      "without_site_saving": 0.068162121
+    },
+    {
+      "id": "ROI_00058__20191119T072211_20191119T072207_T38PNS",
+      "zone": "AF",
+      "clear": 35,
+      "bytes": {
+        "full-53": 541132,
+        "full-89": 540967,
+        "full-167": 540694,
+        "spatial-53": 590549,
+        "median-53": 591727,
+        "spatial-median-53": 661749,
+        "scale-53": 569231,
+        "location-53": 563682,
+        "no-gates-53": 546776,
+        "no-offset-53": 563808,
+        "prior": 541372,
+        "eurosat-v1": 1781089,
+        "plain": 643945,
+        "shift": 639214,
+        "grid": 629164,
+        "spectral": 584742,
+        "jxl-v1": 643945,
+        "select": 584778
+      },
+      "saving": 0.074636871,
+      "without_site_saving": 0.068254228
+    },
+    {
+      "id": "ROI_11195__20191002T075741_20191002T080653_T36PZU",
+      "zone": "AF",
+      "clear": 23,
+      "bytes": {
+        "full-53": 446388,
+        "full-89": 446359,
+        "full-167": 446514,
+        "spatial-53": 481435,
+        "median-53": 481880,
+        "spatial-median-53": 515436,
+        "scale-53": 468461,
+        "location-53": 459221,
+        "no-gates-53": 448835,
+        "no-offset-53": 466301,
+        "prior": 446569,
+        "eurosat-v1": 1542396,
+        "plain": 521647,
+        "shift": 519504,
+        "grid": 509158,
+        "spectral": 481633,
+        "jxl-v1": 523117,
+        "select": 481669
+      },
+      "saving": 0.073247396,
+      "without_site_saving": 0.06830717
+    },
+    {
+      "id": "ROI_01045__20190918T081601_20190918T083623_T35NNG",
+      "zone": "AF",
+      "clear": 52,
+      "bytes": {
+        "full-53": 477127,
+        "full-89": 477171,
+        "full-167": 477488,
+        "spatial-53": 518554,
+        "median-53": 511549,
+        "spatial-median-53": 555390,
+        "scale-53": 499364,
+        "location-53": 488924,
+        "no-gates-53": 480496,
+        "no-offset-53": 496040,
+        "prior": 477376,
+        "eurosat-v1": 1577114,
+        "plain": 559273,
+        "shift": 555765,
+        "grid": 547035,
+        "spectral": 512900,
+        "jxl-v1": 559567,
+        "select": 512936
+      },
+      "saving": 0.069811828,
+      "without_site_saving": 0.068371375
+    },
+    {
+      "id": "ROI_07299__20190716T074619_20190716T080657_T36LUN",
+      "zone": "AF",
+      "clear": 57,
+      "bytes": {
+        "full-53": 558435,
+        "full-89": 558544,
+        "full-167": 558397,
+        "spatial-53": 607578,
+        "median-53": 600802,
+        "spatial-median-53": 660299,
+        "scale-53": 581234,
+        "location-53": 578120,
+        "no-gates-53": 562135,
+        "no-offset-53": 577185,
+        "prior": 558298,
+        "eurosat-v1": 1849369,
+        "plain": 651558,
+        "shift": 648533,
+        "grid": 645591,
+        "spectral": 597686,
+        "jxl-v1": 652489,
+        "select": 597722
+      },
+      "saving": 0.06572788,
+      "without_site_saving": 0.068464294
+    },
+    {
+      "id": "ROI_00114__20191110T074039_20191110T074716_T38RLV",
+      "zone": "AF",
+      "clear": 49,
+      "bytes": {
+        "full-53": 561243,
+        "full-89": 561164,
+        "full-167": 561241,
+        "spatial-53": 598003,
+        "median-53": 609088,
+        "spatial-median-53": 658022,
+        "scale-53": 593604,
+        "location-53": 576513,
+        "no-gates-53": 565498,
+        "no-offset-53": 589390,
+        "prior": 561418,
+        "eurosat-v1": 1931217,
+        "plain": 648667,
+        "shift": 643331,
+        "grid": 633550,
+        "spectral": 600988,
+        "jxl-v1": 648667,
+        "select": 601024
+      },
+      "saving": 0.066188705,
+      "without_site_saving": 0.068453557
+    },
+    {
+      "id": "ROI_07355__20190603T101031_20190603T101642_T31PDM",
+      "zone": "AF",
+      "clear": 79,
+      "bytes": {
+        "full-53": 579436,
+        "full-89": 579455,
+        "full-167": 579540,
+        "spatial-53": 651032,
+        "median-53": 618675,
+        "spatial-median-53": 694198,
+        "scale-53": 602875,
+        "location-53": 595649,
+        "no-gates-53": 582741,
+        "no-offset-53": 599440,
+        "prior": 579422,
+        "eurosat-v1": 1830849,
+        "plain": 694758,
+        "shift": 690659,
+        "grid": 691977,
+        "spectral": 624563,
+        "jxl-v1": 694807,
+        "select": 624599
+      },
+      "saving": 0.072307192,
+      "without_site_saving": 0.068302402
+    },
+    {
+      "id": "ROI_03903__20191102T082009_20191102T084258_T34LGJ",
+      "zone": "AF",
+      "clear": 74,
+      "bytes": {
+        "full-53": 557741,
+        "full-89": 557520,
+        "full-167": 557772,
+        "spatial-53": 616489,
+        "median-53": 597748,
+        "spatial-median-53": 658244,
+        "scale-53": 583141,
+        "location-53": 571721,
+        "no-gates-53": 559456,
+        "no-offset-53": 581582,
+        "prior": 557794,
+        "eurosat-v1": 1825589,
+        "plain": 655194,
+        "shift": 651420,
+        "grid": 653531,
+        "spectral": 598135,
+        "jxl-v1": 655537,
+        "select": 598171
+      },
+      "saving": 0.067589368,
+      "without_site_saving": 0.068419725
+    },
+    {
+      "id": "ROI_00051__20191205T083229_20191205T085040_T34JCP",
+      "zone": "AF",
+      "clear": 65,
+      "bytes": {
+        "full-53": 466591,
+        "full-89": 466386,
+        "full-167": 466490,
+        "spatial-53": 529819,
+        "median-53": 500023,
+        "spatial-median-53": 579185,
+        "scale-53": 489038,
+        "location-53": 476033,
+        "no-gates-53": 469180,
+        "no-offset-53": 486358,
+        "prior": 466948,
+        "eurosat-v1": 1576140,
+        "plain": 573676,
+        "shift": 570954,
+        "grid": 552886,
+        "spectral": 495083,
+        "jxl-v1": 574509,
+        "select": 495119
+      },
+      "saving": 0.057618472,
+      "without_site_saving": 0.068613317
+    },
+    {
+      "id": "ROI_00826__20190122T093311_20190122T094445_T33PTP",
+      "zone": "AF",
+      "clear": 100,
+      "bytes": {
+        "full-53": 680872,
+        "full-89": 681072,
+        "full-167": 680754,
+        "spatial-53": 764256,
+        "median-53": 714480,
+        "spatial-median-53": 795155,
+        "scale-53": 700370,
+        "location-53": 694276,
+        "no-gates-53": 681526,
+        "no-offset-53": 699698,
+        "prior": 680754,
+        "eurosat-v1": 1998668,
+        "plain": 796825,
+        "shift": 792549,
+        "grid": 802202,
+        "spectral": 724037,
+        "jxl-v1": 796972,
+        "select": 724073
+      },
+      "saving": 0.059663874,
+      "without_site_saving": 0.068655053
+    },
+    {
+      "id": "ROI_07822__20190805T072211_20190805T072207_T38KMG",
+      "zone": "AF",
+      "clear": 100,
+      "bytes": {
+        "full-53": 543849,
+        "full-89": 543973,
+        "full-167": 544074,
+        "spatial-53": 597737,
+        "median-53": 592708,
+        "spatial-median-53": 653375,
+        "scale-53": 569003,
+        "location-53": 570136,
+        "no-gates-53": 549163,
+        "no-offset-53": 563863,
+        "prior": 543945,
+        "eurosat-v1": 1735102,
+        "plain": 644417,
+        "shift": 641773,
+        "grid": 632559,
+        "spectral": 590688,
+        "jxl-v1": 645642,
+        "select": 590724
+      },
+      "saving": 0.079351778,
+      "without_site_saving": 0.068141136
+    },
+    {
+      "id": "ROI_05617__20190612T080619_20190612T083052_T35LME",
+      "zone": "AF",
+      "clear": 100,
+      "bytes": {
+        "full-53": 536550,
+        "full-89": 536375,
+        "full-167": 536972,
+        "spatial-53": 600980,
+        "median-53": 565841,
+        "spatial-median-53": 624095,
+        "scale-53": 558196,
+        "location-53": 544195,
+        "no-gates-53": 536994,
+        "no-offset-53": 557002,
+        "prior": 536486,
+        "eurosat-v1": 1677507,
+        "plain": 632963,
+        "shift": 631710,
+        "grid": 631376,
+        "spectral": 573868,
+        "jxl-v1": 634727,
+        "select": 573904
+      },
+      "saving": 0.065087541,
+      "without_site_saving": 0.068476397
+    },
+    {
+      "id": "ROI_04468__20190718T014659_20190718T014700_T54VXM",
+      "zone": "AS",
+      "clear": 16,
+      "bytes": {
+        "full-53": 533913,
+        "full-89": 533509,
+        "full-167": 533506,
+        "spatial-53": 598768,
+        "median-53": 571146,
+        "spatial-median-53": 654527,
+        "scale-53": 559339,
+        "location-53": 546116,
+        "no-gates-53": 536944,
+        "no-offset-53": 555675,
+        "prior": 534244,
+        "eurosat-v1": 1827447,
+        "plain": 645788,
+        "shift": 640264,
+        "grid": 633922,
+        "spectral": 570038,
+        "jxl-v1": 645837,
+        "select": 570074
+      },
+      "saving": 0.063432116,
+      "without_site_saving": 0.06851365
+    },
+    {
+      "id": "ROI_05234__20190905T030541_20190905T030727_T50UNU",
+      "zone": "AS",
+      "clear": 0,
+      "bytes": {
+        "full-53": 596969,
+        "full-89": 597084,
+        "full-167": 597404,
+        "spatial-53": 617171,
+        "median-53": 654448,
+        "spatial-median-53": 695074,
+        "scale-53": 639116,
+        "location-53": 610868,
+        "no-gates-53": 602851,
+        "no-offset-53": 633847,
+        "prior": 597172,
+        "eurosat-v1": 2083672,
+        "plain": 673847,
+        "shift": 668806,
+        "grid": 658161,
+        "spectral": 644923,
+        "jxl-v1": 673847,
+        "select": 644959
+      },
+      "saving": 0.074407831,
+      "without_site_saving": 0.068244738
+    },
+    {
+      "id": "ROI_01081__20191127T032051_20191127T032705_T48QYD",
+      "zone": "AS",
+      "clear": 0,
+      "bytes": {
+        "full-53": 553767,
+        "full-89": 553202,
+        "full-167": 552942,
+        "spatial-53": 590273,
+        "median-53": 598502,
+        "spatial-median-53": 663092,
+        "scale-53": 585176,
+        "location-53": 567150,
+        "no-gates-53": 560483,
+        "no-offset-53": 578609,
+        "prior": 554041,
+        "eurosat-v1": 1867380,
+        "plain": 645106,
+        "shift": 640830,
+        "grid": 627583,
+        "spectral": 590750,
+        "jxl-v1": 645155,
+        "select": 590786
+      },
+      "saving": 0.062660591,
+      "without_site_saving": 0.068536125
+    },
+    {
+      "id": "ROI_03592__20191119T072211_20191119T072207_T39SXV",
+      "zone": "AS",
+      "clear": 20,
+      "bytes": {
+        "full-53": 603042,
+        "full-89": 602987,
+        "full-167": 603048,
+        "spatial-53": 685634,
+        "median-53": 654738,
+        "spatial-median-53": 764077,
+        "scale-53": 632210,
+        "location-53": 627837,
+        "no-gates-53": 608643,
+        "no-offset-53": 626397,
+        "prior": 603138,
+        "eurosat-v1": 2072159,
+        "plain": 743638,
+        "shift": 738267,
+        "grid": 731354,
+        "spectral": 651344,
+        "jxl-v1": 743785,
+        "select": 651380
+      },
+      "saving": 0.074208603,
+      "without_site_saving": 0.06824836
+    },
+    {
+      "id": "ROI_01094__20190728T032549_20190728T033721_T48SYD",
+      "zone": "AS",
+      "clear": 36,
+      "bytes": {
+        "full-53": 725346,
+        "full-89": 729286,
+        "full-167": 724306,
+        "spatial-53": 814839,
+        "median-53": 1105122,
+        "spatial-median-53": 1186369,
+        "scale-53": 988584,
+        "location-53": 950652,
+        "no-gates-53": 969365,
+        "no-offset-53": 742942,
+        "prior": 735066,
+        "eurosat-v1": 1930215,
+        "plain": 767170,
+        "shift": 764912,
+        "grid": 768772,
+        "spectral": 993394,
+        "jxl-v1": 767170,
+        "select": 763714
+      },
+      "saving": 0.050238702,
+      "without_site_saving": 0.068959791
+    },
+    {
+      "id": "ROI_00745__20190929T051649_20190929T052609_T43PFM",
+      "zone": "AS",
+      "clear": 39,
+      "bytes": {
+        "full-53": 562717,
+        "full-89": 562654,
+        "full-167": 562407,
+        "spatial-53": 627183,
+        "median-53": 608384,
+        "spatial-median-53": 692340,
+        "scale-53": 591421,
+        "location-53": 580466,
+        "no-gates-53": 567938,
+        "no-offset-53": 586581,
+        "prior": 562860,
+        "eurosat-v1": 1872630,
+        "plain": 681129,
+        "shift": 676421,
+        "grid": 671560,
+        "spectral": 606136,
+        "jxl-v1": 681325,
+        "select": 606172
+      },
+      "saving": 0.071687574,
+      "without_site_saving": 0.068320415
+    },
+    {
+      "id": "ROI_04749__20190909T042701_20190909T042702_T49WEN",
+      "zone": "AS",
+      "clear": 54,
+      "bytes": {
+        "full-53": 426513,
+        "full-89": 426710,
+        "full-167": 426548,
+        "spatial-53": 452845,
+        "median-53": 456627,
+        "spatial-median-53": 487250,
+        "scale-53": 445783,
+        "location-53": 436025,
+        "no-gates-53": 427896,
+        "no-offset-53": 444954,
+        "prior": 426706,
+        "eurosat-v1": 1417489,
+        "plain": 492915,
+        "shift": 491752,
+        "grid": 476710,
+        "spectral": 458407,
+        "jxl-v1": 494679,
+        "select": 458443
+      },
+      "saving": 0.069648789,
+      "without_site_saving": 0.068377481
+    },
+    {
+      "id": "ROI_00295__20191204T063231_20191204T063232_T41SNV",
+      "zone": "AS",
+      "clear": 46,
+      "bytes": {
+        "full-53": 527460,
+        "full-89": 527229,
+        "full-167": 527497,
+        "spatial-53": 609339,
+        "median-53": 566843,
+        "spatial-median-53": 695342,
+        "scale-53": 553248,
+        "location-53": 541508,
+        "no-gates-53": 533569,
+        "no-offset-53": 547294,
+        "prior": 527738,
+        "eurosat-v1": 1906575,
+        "plain": 663106,
+        "shift": 659287,
+        "grid": 640111,
+        "spectral": 559282,
+        "jxl-v1": 663498,
+        "select": 559318
+      },
+      "saving": 0.056958653,
+      "without_site_saving": 0.068656323
+    },
+    {
+      "id": "ROI_01015__20190928T022549_20190928T022549_T52UEU",
+      "zone": "AS",
+      "clear": 52,
+      "bytes": {
+        "full-53": 509453,
+        "full-89": 509377,
+        "full-167": 509582,
+        "spatial-53": 554167,
+        "median-53": 536071,
+        "spatial-median-53": 582131,
+        "scale-53": 527674,
+        "location-53": 516044,
+        "no-gates-53": 509613,
+        "no-offset-53": 527650,
+        "prior": 509465,
+        "eurosat-v1": 1661179,
+        "plain": 590726,
+        "shift": 589124,
+        "grid": 583063,
+        "spectral": 543099,
+        "jxl-v1": 592490,
+        "select": 543135
+      },
+      "saving": 0.062014048,
+      "without_site_saving": 0.068538971
+    },
+    {
+      "id": "ROI_00358__20190520T052651_20190520T052649_T49XDD",
+      "zone": "AS",
+      "clear": 64,
+      "bytes": {
+        "full-53": 558252,
+        "full-89": 558270,
+        "full-167": 558255,
+        "spatial-53": 632830,
+        "median-53": 607213,
+        "spatial-median-53": 707090,
+        "scale-53": 584008,
+        "location-53": 583156,
+        "no-gates-53": 561605,
+        "no-offset-53": 579756,
+        "prior": 558432,
+        "eurosat-v1": 1905167,
+        "plain": 690427,
+        "shift": 684580,
+        "grid": 671848,
+        "spectral": 603764,
+        "jxl-v1": 690427,
+        "select": 603800
+      },
+      "saving": 0.075435575,
+      "without_site_saving": 0.068230033
+    },
+    {
+      "id": "ROI_00123__20190711T033549_20190711T033859_T49TCJ",
+      "zone": "AS",
+      "clear": 79,
+      "bytes": {
+        "full-53": 462296,
+        "full-89": 462027,
+        "full-167": 461873,
+        "spatial-53": 508663,
+        "median-53": 501828,
+        "spatial-median-53": 553609,
+        "scale-53": 487134,
+        "location-53": 476305,
+        "no-gates-53": 464885,
+        "no-offset-53": 484544,
+        "prior": 462635,
+        "eurosat-v1": 1532675,
+        "plain": 552771,
+        "shift": 549075,
+        "grid": 536014,
+        "spectral": 496596,
+        "jxl-v1": 553016,
+        "select": 496632
+      },
+      "saving": 0.069137712,
+      "without_site_saving": 0.068385673
+    },
+    {
+      "id": "ROI_00820__20191008T045701_20191008T050028_T45TWJ",
+      "zone": "AS",
+      "clear": 69,
+      "bytes": {
+        "full-53": 612648,
+        "full-89": 612717,
+        "full-167": 612899,
+        "spatial-53": 699606,
+        "median-53": 653891,
+        "spatial-median-53": 747856,
+        "scale-53": 635895,
+        "location-53": 631452,
+        "no-gates-53": 614492,
+        "no-offset-53": 634241,
+        "prior": 612877,
+        "eurosat-v1": 1895054,
+        "plain": 738394,
+        "shift": 736067,
+        "grid": 740849,
+        "spectral": 656811,
+        "jxl-v1": 739668,
+        "select": 656847
+      },
+      "saving": 0.067289643,
+      "without_site_saving": 0.06842959
+    },
+    {
+      "id": "ROI_10454__20190120T035051_20190120T035439_T48STB",
+      "zone": "AS",
+      "clear": 82,
+      "bytes": {
+        "full-53": 585488,
+        "full-89": 585882,
+        "full-167": 586069,
+        "spatial-53": 666922,
+        "median-53": 638923,
+        "spatial-median-53": 732526,
+        "scale-53": 610391,
+        "location-53": 616085,
+        "no-gates-53": 588907,
+        "no-offset-53": 606674,
+        "prior": 585620,
+        "eurosat-v1": 1997993,
+        "plain": 714140,
+        "shift": 709377,
+        "grid": 707852,
+        "spectral": 633695,
+        "jxl-v1": 714189,
+        "select": 633731
+      },
+      "saving": 0.076125359,
+      "without_site_saving": 0.068203837
+    },
+    {
+      "id": "ROI_11105__20190812T055639_20190812T060236_T42SXJ",
+      "zone": "AS",
+      "clear": 80,
+      "bytes": {
+        "full-53": 567926,
+        "full-89": 567832,
+        "full-167": 567846,
+        "spatial-53": 646198,
+        "median-53": 615843,
+        "spatial-median-53": 707484,
+        "scale-53": 594871,
+        "location-53": 589316,
+        "no-gates-53": 571485,
+        "no-offset-53": 591222,
+        "prior": 568010,
+        "eurosat-v1": 1917071,
+        "plain": 692333,
+        "shift": 688790,
+        "grid": 683647,
+        "spectral": 612440,
+        "jxl-v1": 693068,
+        "select": 612476
+      },
+      "saving": 0.072737544,
+      "without_site_saving": 0.068293781
+    },
+    {
+      "id": "ROI_00481__20191031T050941_20191031T050937_T46VDL",
+      "zone": "AS",
+      "clear": 100,
+      "bytes": {
+        "full-53": 576135,
+        "full-89": 575782,
+        "full-167": 576047,
+        "spatial-53": 625673,
+        "median-53": 613421,
+        "spatial-median-53": 659041,
+        "scale-53": 598836,
+        "location-53": 590068,
+        "no-gates-53": 577759,
+        "no-offset-53": 597229,
+        "prior": 575907,
+        "eurosat-v1": 1760037,
+        "plain": 664149,
+        "shift": 660958,
+        "grid": 659599,
+        "spectral": 616940,
+        "jxl-v1": 665178,
+        "select": 616976
+      },
+      "saving": 0.066195444,
+      "without_site_saving": 0.068454839
+    },
+    {
+      "id": "ROI_00357__20190531T214531_20190531T214532_T05VNJ",
+      "zone": "NA",
+      "clear": 9,
+      "bytes": {
+        "full-53": 531285,
+        "full-89": 531028,
+        "full-167": 530852,
+        "spatial-53": 569648,
+        "median-53": 567617,
+        "spatial-median-53": 619158,
+        "scale-53": 554607,
+        "location-53": 545835,
+        "no-gates-53": 533823,
+        "no-offset-53": 551413,
+        "prior": 531642,
+        "eurosat-v1": 1816086,
+        "plain": 616973,
+        "shift": 610717,
+        "grid": 598680,
+        "spectral": 565348,
+        "jxl-v1": 616973,
+        "select": 565377
+      },
+      "saving": 0.060299588,
+      "without_site_saving": 0.068583569
+    },
+    {
+      "id": "ROI_00916__20190119T165629_20190119T165737_T16UDU",
+      "zone": "NA",
+      "clear": 9,
+      "bytes": {
+        "full-53": 455670,
+        "full-89": 455722,
+        "full-167": 455476,
+        "spatial-53": 506363,
+        "median-53": 497712,
+        "spatial-median-53": 571893,
+        "scale-53": 483691,
+        "location-53": 471009,
+        "no-gates-53": 461492,
+        "no-offset-53": 477754,
+        "prior": 455798,
+        "eurosat-v1": 1671032,
+        "plain": 556423,
+        "shift": 554325,
+        "grid": 535911,
+        "spectral": 490706,
+        "jxl-v1": 557207,
+        "select": 490654
+      },
+      "saving": 0.071300754,
+      "without_site_saving": 0.068343507
+    },
+    {
+      "id": "ROI_01202__20190906T152639_20190906T152641_T19QCA",
+      "zone": "NA",
+      "clear": 1,
+      "bytes": {
+        "full-53": 424570,
+        "full-89": 424647,
+        "full-167": 424835,
+        "spatial-53": 455372,
+        "median-53": 456053,
+        "spatial-median-53": 489489,
+        "scale-53": 445441,
+        "location-53": 434645,
+        "no-gates-53": 426545,
+        "no-offset-53": 443726,
+        "prior": 424936,
+        "eurosat-v1": 1482922,
+        "plain": 493100,
+        "shift": 491426,
+        "grid": 477200,
+        "spectral": 453929,
+        "jxl-v1": 494766,
+        "select": 453965
+      },
+      "saving": 0.064751688,
+      "without_site_saving": 0.068466277
+    },
+    {
+      "id": "ROI_00970__20190829T205029_20190829T205151_T09WWU",
+      "zone": "NA",
+      "clear": 21,
+      "bytes": {
+        "full-53": 516023,
+        "full-89": 515669,
+        "full-167": 515694,
+        "spatial-53": 563896,
+        "median-53": 561131,
+        "spatial-median-53": 637755,
+        "scale-53": 544387,
+        "location-53": 532741,
+        "no-gates-53": 522345,
+        "no-offset-53": 538325,
+        "prior": 516308,
+        "eurosat-v1": 1804076,
+        "plain": 622716,
+        "shift": 618361,
+        "grid": 604291,
+        "spectral": 559219,
+        "jxl-v1": 623010,
+        "select": 559255
+      },
+      "saving": 0.07730284,
+      "without_site_saving": 0.068201095
+    },
+    {
+      "id": "ROI_01055__20190430T184921_20190430T185638_T12UUG",
+      "zone": "NA",
+      "clear": 22,
+      "bytes": {
+        "full-53": 505098,
+        "full-89": 504897,
+        "full-167": 504747,
+        "spatial-53": 556083,
+        "median-53": 549629,
+        "spatial-median-53": 620788,
+        "scale-53": 533082,
+        "location-53": 521609,
+        "no-gates-53": 510594,
+        "no-offset-53": 527616,
+        "prior": 505478,
+        "eurosat-v1": 1822259,
+        "plain": 608124,
+        "shift": 605054,
+        "grid": 592417,
+        "spectral": 544886,
+        "jxl-v1": 608908,
+        "select": 544922
+      },
+      "saving": 0.073082019,
+      "without_site_saving": 0.068298278
+    },
+    {
+      "id": "ROI_01228__20190906T182919_20190906T183845_T12UXG",
+      "zone": "NA",
+      "clear": 22,
+      "bytes": {
+        "full-53": 504543,
+        "full-89": 504586,
+        "full-167": 504177,
+        "spatial-53": 564521,
+        "median-53": 557502,
+        "spatial-median-53": 641509,
+        "scale-53": 538019,
+        "location-53": 525771,
+        "no-gates-53": 513736,
+        "no-offset-53": 528357,
+        "prior": 504738,
+        "eurosat-v1": 1786112,
+        "plain": 622052,
+        "shift": 618834,
+        "grid": 606267,
+        "spectral": 553942,
+        "jxl-v1": 622738,
+        "select": 553781
+      },
+      "saving": 0.088912404,
+      "without_site_saving": 0.067945924
+    },
+    {
+      "id": "ROI_00927__20190828T184921_20190828T185739_T10SEH",
+      "zone": "NA",
+      "clear": 51,
+      "bytes": {
+        "full-53": 499095,
+        "full-89": 499680,
+        "full-167": 499451,
+        "spatial-53": 524880,
+        "median-53": 543942,
+        "spatial-median-53": 579070,
+        "scale-53": 523583,
+        "location-53": 520787,
+        "no-gates-53": 504220,
+        "no-offset-53": 518598,
+        "prior": 498591,
+        "eurosat-v1": 1640641,
+        "plain": 570281,
+        "shift": 567683,
+        "grid": 554745,
+        "spectral": 534421,
+        "jxl-v1": 571408,
+        "select": 533914
+      },
+      "saving": 0.065214623,
+      "without_site_saving": 0.068468268
+    },
+    {
+      "id": "ROI_11545__20190828T212529_20190828T212526_T06VVN",
+      "zone": "NA",
+      "clear": 41,
+      "bytes": {
+        "full-53": 434344,
+        "full-89": 434466,
+        "full-167": 433884,
+        "spatial-53": 469748,
+        "median-53": 481215,
+        "spatial-median-53": 533277,
+        "scale-53": 462394,
+        "location-53": 456328,
+        "no-gates-53": 440097,
+        "no-offset-53": 456426,
+        "prior": 433672,
+        "eurosat-v1": 1479180,
+        "plain": 521147,
+        "shift": 519738,
+        "grid": 500534,
+        "spectral": 471767,
+        "jxl-v1": 522813,
+        "select": 471071
+      },
+      "saving": 0.077964893,
+      "without_site_saving": 0.06822066
+    },
+    {
+      "id": "ROI_00087__20190730T181931_20190730T183134_T11SNU",
+      "zone": "NA",
+      "clear": 48,
+      "bytes": {
+        "full-53": 466568,
+        "full-89": 466397,
+        "full-167": 466405,
+        "spatial-53": 521081,
+        "median-53": 497561,
+        "spatial-median-53": 557916,
+        "scale-53": 486754,
+        "location-53": 476275,
+        "no-gates-53": 467735,
+        "no-offset-53": 485312,
+        "prior": 466947,
+        "eurosat-v1": 1554954,
+        "plain": 557993,
+        "shift": 556644,
+        "grid": 543158,
+        "spectral": 492081,
+        "jxl-v1": 559757,
+        "select": 492117
+      },
+      "saving": 0.051916516,
+      "without_site_saving": 0.068723964
+    },
+    {
+      "id": "ROI_01254__20190924T184111_20190924T185054_T11TML",
+      "zone": "NA",
+      "clear": 65,
+      "bytes": {
+        "full-53": 550318,
+        "full-89": 549879,
+        "full-167": 550393,
+        "spatial-53": 607398,
+        "median-53": 594297,
+        "spatial-median-53": 657340,
+        "scale-53": 577358,
+        "location-53": 568339,
+        "no-gates-53": 556055,
+        "no-offset-53": 570802,
+        "prior": 550288,
+        "eurosat-v1": 1782561,
+        "plain": 651495,
+        "shift": 649445,
+        "grid": 645367,
+        "spectral": 596524,
+        "jxl-v1": 653063,
+        "select": 596560
+      },
+      "saving": 0.077514416,
+      "without_site_saving": 0.068182433
+    },
+    {
+      "id": "ROI_06302__20190820T160901_20190820T161512_T17SNC",
+      "zone": "NA",
+      "clear": 75,
+      "bytes": {
+        "full-53": 518454,
+        "full-89": 518443,
+        "full-167": 518775,
+        "spatial-53": 566311,
+        "median-53": 561498,
+        "spatial-median-53": 606030,
+        "scale-53": 545386,
+        "location-53": 534945,
+        "no-gates-53": 523550,
+        "no-offset-53": 539961,
+        "prior": 518499,
+        "eurosat-v1": 1682670,
+        "plain": 607436,
+        "shift": 603518,
+        "grid": 598543,
+        "spectral": 563666,
+        "jxl-v1": 607436,
+        "select": 563702
+      },
+      "saving": 0.080269362,
+      "without_site_saving": 0.06813256
+    },
+    {
+      "id": "ROI_00007__20190905T180921_20190905T182114_T11SQR",
+      "zone": "NA",
+      "clear": 77,
+      "bytes": {
+        "full-53": 494472,
+        "full-89": 494461,
+        "full-167": 494253,
+        "spatial-53": 550407,
+        "median-53": 528226,
+        "spatial-median-53": 592037,
+        "scale-53": 517526,
+        "location-53": 504309,
+        "no-gates-53": 495949,
+        "no-offset-53": 515497,
+        "prior": 494732,
+        "eurosat-v1": 1593388,
+        "plain": 590714,
+        "shift": 586501,
+        "grid": 573215,
+        "spectral": 523200,
+        "jxl-v1": 590714,
+        "select": 523236
+      },
+      "saving": 0.054973282,
+      "without_site_saving": 0.068680962
+    },
+    {
+      "id": "ROI_01242__20190910T194959_20190910T195330_T10VDN",
+      "zone": "NA",
+      "clear": 100,
+      "bytes": {
+        "full-53": 512471,
+        "full-89": 512566,
+        "full-167": 512544,
+        "spatial-53": 575649,
+        "median-53": 552681,
+        "spatial-median-53": 627042,
+        "scale-53": 538000,
+        "location-53": 525715,
+        "no-gates-53": 515831,
+        "no-offset-53": 534506,
+        "prior": 512532,
+        "eurosat-v1": 1716753,
+        "plain": 623608,
+        "shift": 621955,
+        "grid": 612536,
+        "spectral": 553541,
+        "jxl-v1": 625323,
+        "select": 553577
+      },
+      "saving": 0.074255253,
+      "without_site_saving": 0.068270644
+    },
+    {
+      "id": "ROI_05000__20190126T173611_20190126T173859_T13QEF",
+      "zone": "NA",
+      "clear": 100,
+      "bytes": {
+        "full-53": 573060,
+        "full-89": 573033,
+        "full-167": 572881,
+        "spatial-53": 654935,
+        "median-53": 612669,
+        "spatial-median-53": 699080,
+        "scale-53": 595274,
+        "location-53": 590500,
+        "no-gates-53": 575464,
+        "no-offset-53": 592751,
+        "prior": 573012,
+        "eurosat-v1": 1879602,
+        "plain": 696033,
+        "shift": 692421,
+        "grid": 694282,
+        "spectral": 616455,
+        "jxl-v1": 696621,
+        "select": 616491
+      },
+      "saving": 0.070448717,
+      "without_site_saving": 0.068349648
+    },
+    {
+      "id": "ROI_06516__20190324T190031_20190324T190104_T11VMD",
+      "zone": "NA",
+      "clear": 100,
+      "bytes": {
+        "full-53": 566966,
+        "full-89": 566995,
+        "full-167": 567104,
+        "spatial-53": 641406,
+        "median-53": 610996,
+        "spatial-median-53": 683574,
+        "scale-53": 591971,
+        "location-53": 585819,
+        "no-gates-53": 568974,
+        "no-offset-53": 589863,
+        "prior": 567071,
+        "eurosat-v1": 1778290,
+        "plain": 680302,
+        "shift": 677996,
+        "grid": 678153,
+        "spectral": 612328,
+        "jxl-v1": 681576,
+        "select": 612364
+      },
+      "saving": 0.074135645,
+      "without_site_saving": 0.068259475
+    }
+  ],
+  "file_contrasts": {
+    "median": 0.06867377,
+    "worst": [
+      686,
+      0.013552454
+    ],
+    "best": [
+      1283,
+      0.129798147
+    ]
+  },
+  "model_cost": {
+    "bytes": 94224,
+    "charged_once_saving": 0.064713046,
+    "first_strict_saving_files_at_mean": 88,
+    "mean_single_file_with_model": 108919.156790123,
+    "mean_control": 15774.110493827
+  },
+  "two_profile_auto": {
+    "bytes": 23806154,
+    "grid_chosen": 1620,
+    "two_models_bytes": 178556
+  },
+  "diagnostics": {
+    "selected": {
+      "grid": 29,
+      "plain": 4,
+      "shift": 25,
+      "spectral": 1562
+    },
+    "shifts": {
+      "2": 1620
+    },
+    "literal_tiles": 0,
+    "coded_side_bytes": 107964,
+    "points_on_coded_tiles": {
+      "fine": 6635520,
+      "medium": 1827576,
+      "coarse": 312352
+    },
+    "events": 38444592,
+    "large_medium_tiles": 36,
+    "large_coarse_tiles": 36
+  }
+}
