@@ -2,15 +2,18 @@
 
 from __future__ import annotations
 
+import csv
 import hashlib
 import json
 import re
+import statistics
 from pathlib import Path
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 STUDY = ROOT / "study"
 RECORDS = STUDY / "records"
+GRID = ROOT / "grid/study"
 
 
 def require(condition, message):
@@ -23,7 +26,7 @@ def read(path):
 
 
 def document_links():
-    pages = sorted([*ROOT.glob("*.md"), *STUDY.glob("*.md")])
+    pages = sorted(p for folder in (ROOT, STUDY, GRID.parent, GRID) for p in folder.glob("*.md"))
     n = 0
     for page in pages:
         for link in re.findall(r"\]\(([^)]+)\)", read(page)):
@@ -44,8 +47,8 @@ def records(stem):
     return json.loads((RECORDS / f"{stem}.json").read_bytes())
 
 
-def tables(holdout, external):
-    body = read(STUDY / "results.md").replace("**", "")
+def markdown_tables(body):
+    body = body.replace("**", "")
     groups = {}
     key = None
     for line in body.splitlines():
@@ -58,6 +61,11 @@ def tables(holdout, external):
             groups[key] = []
         elif not items[0].startswith("---"):
             groups[key].append(items)
+    return groups
+
+
+def tables(holdout, external):
+    groups = markdown_tables(read(STUDY / "results.md"))
     names = [
         "full-37",
         "lift-jxl",
@@ -120,8 +128,118 @@ def tables(holdout, external):
         require(row[1:] == expected, f"timing differs {row}")
 
 
+def grid_rows(name):
+    with (GRID / f"records/test-{name}.csv").open("r", encoding="ascii", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def grid_timings(groups, body, count):
+    visits = grid_rows("scenes")
+    full = [v for v in visits if v["window"] == v["pass"] == "0"]
+
+    def median(rows, field, unit=1e6):
+        return f"{statistics.median(int(v[field + '_ns']) for v in rows) / unit:.2f}"
+
+    require(len(full) == 25 and len(visits) == 500, "incomplete scene records")
+    for field in ("encode", "full", "open"):
+        unit = 1e3 if field == "open" else 1e6
+        suffix = " µs" if field == "open" else " ms"
+        require(median(full, field, unit) + suffix in body, f"scene {field}")
+    require(f"{sum(int(r['bytes']) for r in full):,}" in body, "scene archive total")
+    for i, row in enumerate(groups["Top-left pixel"]):
+        current = [v for v in visits if int(v["window"]) == i]
+        first = [v for v in current if v["pass"] == "0"]
+        require(len(current) == 125 and len(first) == 25, f"scenes at {i}")
+        v = first[0]
+        expected = [
+            f"({v['x']}, {v['y']})",
+            f"{v['width']} × {v['width']}",
+            v["tiles"],
+            f"{sum(int(r['tile_bytes']) for r in first):,}",
+            median(current, "window") + " ms",
+        ]
+        require(row == expected, f"window {i} differs {row}")
+    require(len(groups["Top-left pixel"]) == 4, "missing window measurements")
+    times = grid_rows("times")
+    require(len(times) == count, "incomplete timings")
+    for key in ("full-53", "select"):
+        for op in ("encode", "decode"):
+            value = median(times, key + "_" + op)
+            require(f"{value} ms" in body, f"{key} {op} timing differs")
+
+
+def grid_tables():
+    test = json.loads((GRID / "records/test-summary.json").read_bytes())
+    body = read(GRID / "results.md")
+    groups = markdown_tables(body)
+    lead, other = test["lead"], test["primary"]
+    legacy = "eurosat-v1"
+    metrics = test["metrics"]
+    panels = test["panels"]
+    for row, (name, m) in zip(groups["Profile"], metrics.items(), strict=True):
+        expected = [
+            f"`{name}`",
+            f"{m['bytes']:,}",
+            f"{m['bits_per_sample']:.3f}",
+            "—" if name == lead else f"{m['saving_by_lead']:.2%}",
+            " / ".join(map(str, m["file_wins_ties_losses"])),
+            " / ".join(map(str, m["site_wins_ties_losses"])),
+        ]
+        require(row == expected, f"Grid {name} differs {row}")
+    for row, (name, p) in zip(groups["Scope"], panels.items(), strict=True):
+        expected = [
+            f"`{name}`",
+            str(p["sites"]),
+            f"{p['bytes'][lead]:,}",
+            f"{p['bytes'][other]:,}",
+            f"{p['saving']:.2%}",
+            " – ".join(f"{f:.2%}" for f in p["interval"]),
+        ]
+        require(row == expected, f"stratum {name} differs {row}")
+    grid_timings(groups, body, test["files"])
+
+    model = (ROOT / "grid/models/cloudsen12-v2.swn").read_bytes()
+    fmt = read(ROOT / "grid/FORMAT.md")
+    require(hashlib.sha256(model).hexdigest() in fmt, "SWN2 digest")
+    require(f"{int.from_bytes(model[-4:], 'little'):08x}" in fmt, "SWN2 ID")
+    sample = json.loads((ROOT / "web/samples/grid.json").read_bytes())["ridges"]
+    require(sample["original_sha256"] in read(ROOT / "USAGE.md"), "Grid example digest")
+    require(f"{sample['bytes']:,}" in read(ROOT / "USAGE.md"), "Grid example length")
+
+    cost, auto = test["model_cost"], test["two_profile_auto"]
+    gain = metrics[other]["bytes"] - metrics[lead]["bytes"]
+    model_pair = len(model) + (ROOT / "models/eurosat-v1.swn").stat().st_size
+    require(cost["bytes"] == len(model) and auto["two_models_bytes"] == model_pair, "model costs")
+    require(metrics[legacy]["file_wins_ties_losses"] == [test["files"], 0, 0], "auto choices")
+    for n in (len(model), model_pair):
+        threshold = n * test["files"] // gain + 1
+        require(f"{threshold} files" in body, "model crossover")
+        require(f"{(gain - n) / metrics[other]['bytes']:.2%}" in body, "charged saving")
+    required = [
+        f"{test['files']:,}",
+        f"{metrics[lead]['bits_per_sample']:.3f}",
+        f"{metrics[lead]['bytes']:,}",
+        f"{metrics[other]['bytes']:,}",
+        f"{metrics[other]['saving_by_lead']:.2%}",
+        f"{metrics['median-53']['saving_by_lead']:.2%}",
+        f"{metrics['spatial-53']['saving_by_lead']:.2%}",
+        f"{panels['unseen_zones']['saving']:.2%}",
+        f"{cost['bytes']:,}",
+        f"{cost['charged_once_saving']:.2%}",
+        *(f"{x * 100:.2f}" for x in panels["all"]["interval"]),
+    ]
+    for name in ("README.md", "README.zh-CN.md", "grid/study/results.md"):
+        text = read(ROOT / name)
+        for number in required:
+            require(number in text, f"{name} lacks {number}")
+    print(
+        "Checked both model costs, 18 Grid profiles, 13 geographic and cover summaries, and windows"
+    )
+
+
 def main():
     document_links()
+    grid_tables()
     test = records("test-summary")
     secondary = records("transfer-summary")
     tables(test, secondary)

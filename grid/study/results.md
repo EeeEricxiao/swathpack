@@ -98,7 +98,7 @@ The [size run](records/test-times.csv) used eight workers and recorded individua
 
 ### Region reads
 
-For a separate one-thread test, we retained all 512 × 512 pixels of 25 scenes, one per stratum. Their interleaved raw rasters totaled 170,393,600 bytes and packed to 23,333,782 bytes. Median Grid encode and full decode times were 888.40 and 908.81 ms on an Intel Core Ultra 9 275HX. The in-memory directory check took a median 1.50 µs. Each scene produced 20 checked crop calls with rotated order. All 500 matched the corresponding source bytes.
+For a separate one-thread test, we retained all 512 × 512 pixels of 25 scenes, one per stratum. Their interleaved raw rasters totaled 170,393,600 bytes and packed to 23,333,782 bytes. Median Grid encode and full decode times were 888.40 ms and 908.81 ms on an Intel Core Ultra 9 275HX. The in-memory directory check took a median 1.50 µs. Each scene produced 20 checked crop calls with rotated order. All 500 matched the corresponding source bytes.
 
 ![The same 32-pixel square touches either one or four tiles depending on its origin](figures/windows.svg)
 
