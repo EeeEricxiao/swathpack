@@ -8,6 +8,7 @@ use std::{error, fmt};
 mod checksum;
 mod entropy;
 mod grid;
+mod model;
 mod predict;
 mod scan;
 
@@ -27,5 +28,7 @@ impl fmt::Display for Error {
 }
 
 impl error::Error for Error {}
+
+pub use model::Model;
 
 pub type Result<T> = std::result::Result<T, Error>;
