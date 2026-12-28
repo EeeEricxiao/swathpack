@@ -65,7 +65,7 @@ def fields(methods):
     return ["id", "source_crc32", *(label for name in methods for label in (name, name + "-crc32"))]
 
 
-def run(root, dest, role, workers):
+def run(root, dest, role, workers, *, matched=None):
     if dest.exists() or not 1 <= workers <= 16:
         raise ValueError("use a new file and one to sixteen workers")
     lock, items = load()
@@ -73,6 +73,10 @@ def run(root, dest, role, workers):
     if versions() != spec["versions"]:
         raise ValueError("external control versions have changed")
     methods = settings(spec, lock, items)
+    if matched is not None:
+        if spec["chosen"]["jpegxl"] != "jpegxl-vertical-9":
+            raise ValueError("hybrids no longer match JPEG XL selection")
+        methods = matched
     entries = list(enumerate(selected(items, role)))
     folder = root / role
     if (
@@ -94,7 +98,7 @@ def run(root, dest, role, workers):
                 )
     if [r[0] for r in result] != [item.index for _, item in entries]:
         raise ValueError("out of order")
-    if role == "validation":
+    if role == "validation" and matched is None:
         trial = {i: j for j, i in enumerate(spec["ids"])}
         for row in result:
             if row[0] in trial:
