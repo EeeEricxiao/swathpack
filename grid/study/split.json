@@ -1,0 +1,14 @@
+{
+  "source": "https://huggingface.co/datasets/tacofoundation/cloudsen12/resolve/f9490f7de11b4f387f72ef800e73ccbb754711de/cloudsen12-l1c.0000.part.taco",
+  "index_sha256": "de4a52ca482ca3e681a0f890545187a7af61c9b5ed8e23993c513980d7f2b8e8",
+  "original_panel_sha256": "8730ac3388d31e4e6d2024857c33a2d3bab4a00d2b9ec7aa200b0694a13c31ca",
+  "previous_acquisitions_excluded": 250,
+  "sites_sha256": "f5138db7abe717882153bd43831a44733c76936b3cd258c46614ef98d9e94f6c",
+  "minimum_chord_km": 102.5893,
+  "sites": {
+    "test": 150,
+    "validation": 45,
+    "train": 300
+  },
+  "scope": "CloudSEN12 part 0000 / selection v1"
+}
