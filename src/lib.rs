@@ -7,6 +7,8 @@ use std::{error, fmt};
 
 mod checksum;
 mod entropy;
+mod grid;
+mod scan;
 
 /// Channel count in every raster.
 pub const CHANNELS: usize = 13;
