@@ -22,3 +22,8 @@ research = []
 name = "swath-samples"
 path = "src/bin/swath-samples.rs"
 required-features = ["research"]
+
+[[bin]]
+name = "swath-bench"
+path = "src/bin/swath-bench.rs"
+required-features = ["research"]

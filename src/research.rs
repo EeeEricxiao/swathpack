@@ -118,6 +118,11 @@ pub fn estimate(model: &Model, group: usize, row: &[u8; ROW]) -> Result<(i32, i3
     }))
 }
 
+/// CRC used to cross-check the Rust and Python benchmark order.
+pub fn crc(data: &[u8]) -> u32 {
+    crate::checksum::crc32(data)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
