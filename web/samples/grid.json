@@ -1,0 +1,30 @@
+{
+  "ridges": {
+    "name": "ridges.tif",
+    "position": 22,
+    "source": "ROI_00295__20191204T063231_20191204T063232_T41SNV",
+    "window_xywh": [
+      128,
+      128,
+      256,
+      256
+    ],
+    "bytes": 233057,
+    "packed_sha256": "6696daa8b0d15c4c395f53885249411cdbe725daae7fdafc0cfcbe6258be7399",
+    "original_sha256": "0643362b22cf789ac9cc56519e8b19cb1d7e9b1f454cbe075d0f65f72ea5986c"
+  },
+  "stripes": {
+    "name": "stripes.tif",
+    "position": 13,
+    "source": "ROI_07822__20190805T072211_20190805T072207_T38KMG",
+    "window_xywh": [
+      128,
+      128,
+      256,
+      256
+    ],
+    "bytes": 238286,
+    "packed_sha256": "fd24512f259af0a62dc6508664f70c356282521105666137458922259cad7a09",
+    "original_sha256": "38769c2722f0c17f2f05b2c42d245dcadfe23ea2283f404d953c02cc94bad109"
+  }
+}

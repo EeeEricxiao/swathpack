@@ -126,8 +126,10 @@ def build():
     _, nets, _ = layout.parse(raw)
     result = {}
     total = 0
-    for folder in (FIXTURES, ROOT / "web/samples"):
-        for p in sorted(folder.glob("*.swp")):
+    examples = ROOT / "web/samples"
+    meta = json.loads((examples / "manifest.json").read_bytes())
+    for files in (FIXTURES.glob("*.swp"), (examples / f"{key}.swp" for key in meta)):
+        for p in sorted(files):
             data = p.read_bytes()
             plain = decoder.unpack(data)
             _, _, w, h, head, tail = reference.HEADER.unpack_from(data)

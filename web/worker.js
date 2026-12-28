@@ -10,6 +10,10 @@ self.onmessage = async ({ data }) => {
     } else if (op === "load") {
       const run = codec.load(data.bytes, data.options);
       self.postMessage({ id, op, run }, [run.plain.buffer, run.packed.buffer]);
+    } else if (op === "crop") {
+      const { x, y, w, h } = data;
+      const bytes = codec.crop(x, y, w, h);
+      self.postMessage({ id, op, bytes }, [bytes.buffer]);
     } else if (op === "trace") {
       const codes = codec.trace(data.col, data.row);
       self.postMessage({ id, op, codes }, [codes.buffer]);
