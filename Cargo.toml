@@ -2,6 +2,7 @@
 name = "swathpack"
 version = "0.1.0"
 edition = "2021"
+default-run = "swathpack"
 rust-version = "1.85"
 authors = ["EeeEricxiao"]
 description = "Integer learned lossless compression for 13-band multispectral rasters"

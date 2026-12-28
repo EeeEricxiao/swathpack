@@ -40,3 +40,12 @@ pub use model::Model;
 pub use tiff::pack_tiff;
 
 pub type Result<T> = std::result::Result<T, Error>;
+
+/// The 84,332-byte lead model fitted on the training region manifest.
+/// The file is embedded so normal use requires no model download.
+pub const EURO_SAT_V1: &[u8; Model::BYTES] = include_bytes!("../models/eurosat-v1.swn");
+
+/// Parse the embedded model once and reuse it for independent images.
+pub fn eurosat() -> Model {
+    Model::parse(EURO_SAT_V1).expect("the embedded model should match the runtime version")
+}
