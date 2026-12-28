@@ -316,7 +316,10 @@ mod tests {
         let sample = sample();
         let data = encode(&tables, &sample);
         // Shared Python/Rust conformance vector (tests/test_ans.py).
-        assert_eq!((data.len(), crate::checksum::crc32(&data)), (8834, 0xd17a_db09));
+        assert_eq!(
+            (data.len(), crate::checksum::crc32(&data)),
+            (8834, 0xd17a_db09)
+        );
         assert_eq!(encode(&tables, &sample), data);
         verify(&tables, &sample, &data).unwrap();
         assert_eq!(encode(&tables, &[]), LOWER.to_le_bytes());
