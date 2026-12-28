@@ -1,0 +1,175 @@
+name: Verify
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  RUSTUP_TOOLCHAIN: "1.91.1"
+  RUSTDOCFLAGS: -Dwarnings
+  PYTHONUTF8: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+  OMP_NUM_THREADS: "2"
+  OPENBLAS_NUM_THREADS: "1"
+  NUMBA_NUM_THREADS: "1"
+  PROJ_NETWORK: "OFF"
+
+jobs:
+  native:
+    name: CLI and bitstreams / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 16
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-26, macos-26-intel, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Test the Rust core and optional instrumentation
+        run: |
+          rustup toolchain install 1.91.1 --profile minimal --component clippy,rustfmt --no-self-update
+          cargo fmt --all -- --check
+          cargo clippy --locked --offline --all-features --all-targets -- -D warnings
+          cargo test --locked --offline --all-features
+          cargo run --locked --offline --example window
+          cargo doc --locked --offline --no-deps --all-features
+      - name: Build the default CLI and sample extractor separately
+        env:
+          RUSTFLAGS: ${{ runner.os == 'Windows' && '-Ctarget-feature=+crt-static' || '' }}
+        run: |
+          cargo build --locked --offline --release --bin swathpack
+          cargo build --locked --offline --release --features research --bin swath-samples
+      - name: Compare with the independent NumPy reader and test the extracted archive
+        env:
+          EXE: ${{ runner.os == 'Windows' && '.exe' || '' }}
+        run: |
+          python -m pip install numpy==2.4.6 pytest==9.2.0
+          export SWATH_CLI="target/release/swathpack$EXE"
+          export SWATH_SAMPLES="target/release/swath-samples$EXE"
+          python -m pytest -q -rs tests/test_reference.py tests/test_model_layout.py tests/test_ans.py
+          python tools/package_cli.py "$SWATH_CLI"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: swathpack-${{ matrix.os }}
+          path: dist/*.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 10
+
+  msrv:
+    name: Rust 1.85 and source package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      RUSTUP_TOOLCHAIN: "1.85.0"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: |
+          rustup toolchain install 1.85.0 --profile minimal --no-self-update
+          cargo test --locked --offline --all-features
+          cargo package --locked --offline
+
+  science:
+    name: Fits, controls and offline evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      SWATH_CLI: target/release/swathpack
+      SWATH_SAMPLES: target/release/swath-samples
+      SWATH_BENCH: target/release/swath-bench
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Verify summaries before installing training packages
+        run: |
+          python -m transfer.report
+          python -m pip install numpy==2.4.6
+          python -m research.scores
+          python -m tools.trace
+          python tools/figures.py --check
+          python tools/check_docs.py
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: joshuadarecullen/CCSDS-HSI-Compression
+          ref: 813e52364a3f094a44bbf543c9365ba5dcdb4de2
+          persist-credentials: false
+          path: vendor/ccsds
+      - name: Build research binaries and pin CPU dependencies
+        run: |
+          rustup toolchain install 1.91.1 --profile minimal --no-self-update
+          cargo build --release --all-features --locked --offline
+          python -m pip install torch==2.11.0+cpu --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r requirements/research.txt -r requirements/controls.txt
+          python -m pip check
+      - name: Check the study lock and exercise research code
+        env:
+          PYTHONPATH: vendor/ccsds/src
+        run: |
+          ruff check research tests transfer tools
+          ruff format --check research tests transfer tools
+          python -m research.experiment verify
+          python -m pytest -q -rs tests
+
+  wasm:
+    name: Embedded and rebuilt WebAssembly
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - name: Run fixture and prediction checks against both builds
+        run: |
+          rustup toolchain install 1.91.1 --profile minimal --target wasm32-unknown-unknown --component clippy,rustfmt --no-self-update
+          cargo fmt --manifest-path web/wasm/Cargo.toml -- --check
+          cargo clippy --manifest-path web/wasm/Cargo.toml --locked --offline --all-targets -- -D warnings
+          cargo test --manifest-path web/wasm/Cargo.toml --locked --offline
+          python tools/build_lab.py --check --extract shipped.wasm
+          node tools/check-wasm.mjs shipped.wasm
+          python tools/compile_wasm.py
+          node tools/check-wasm.mjs web/wasm/target/wasm32-unknown-unknown/release/swath_lab.wasm
+          npx --yes prettier@3.6.2 --check web/*.js web/*.css web/*.cjs tools/*.mjs
+
+  browser:
+    name: Offline lab / ${{ matrix.engine }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - run: |
+          python -m pip install playwright==1.66.1
+          python -m playwright install --with-deps ${{ matrix.engine }}
+          python tools/browser_check.py ${{ matrix.engine }}

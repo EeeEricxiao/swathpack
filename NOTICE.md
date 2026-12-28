@@ -18,6 +18,12 @@ The [sample manifest](web/samples/manifest.json) identifies the four validation 
 
 The inspector uses the [EuroSAT band order](https://docs.torchgeo.org/en/v0.7.2/api/datasets.html#torchgeo.datasets.EuroSAT). The 13th stored plane is B8A. See the [discussion of the ordering](https://github.com/torchgeo/torchgeo/issues/2458). User-provided TIFF channels and raw arrays may have different meanings. No calibration to physical reflectance is performed.
 
+## CloudSEN12 follow-up
+
+The transfer comparison uses [Aybar et al., CloudSEN12+](https://doi.org/10.57760/sciencedb.17702). The [TACO Foundation release](https://huggingface.co/datasets/tacofoundation/cloudsen12/tree/f9490f7de11b4f387f72ef800e73ccbb754711de) of the data and its embedded metadata identify the license as CC0-1.0. The 50 selected Level-1C records have dates from January 2019 through July 2020. Source imagery is a separate, optional download. Only a selection manifest, data diagnostics and compression measurements from these patches are included here.
+
+The derived experimental TIFFs **contain modified Copernicus Sentinel data 2019–2020**. Credit the European Union and preserve the applicable [Sentinel data notice](https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice) when using the imagery.
+
 ## Other software
 
 The command-line encoder, decoder and WebAssembly codec use Rust's standard library and the source in this project. Optional Python packages for training and comparative measurements are separate installations. The CCSDS comparator uses [Joshua Dare-Cullen's implementation](https://github.com/joshuadarecullen/CCSDS-HSI-Compression/tree/813e52364a3f094a44bbf543c9365ba5dcdb4de2). No external codec installation is required to read a SwathPack file.
