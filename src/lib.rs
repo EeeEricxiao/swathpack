@@ -11,6 +11,7 @@ mod grid;
 mod model;
 mod predict;
 mod scan;
+mod tile;
 
 /// Channel count in every raster.
 pub const CHANNELS: usize = 13;
