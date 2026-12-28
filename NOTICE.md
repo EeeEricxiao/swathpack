@@ -9,3 +9,15 @@ SwathPack’s original source is released under the [MIT license](LICENSE).
 EuroSAT contains modified Copernicus Sentinel data. The original Sentinel information is provided by the European Union. See the [Sentinel data legal notice](https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice). The upstream tiles do not specify individual acquisition dates. There is no endorsement by the European Union, ESA or the dataset authors.
 
 The archive is a separate download. All training and compression operate on the provided integer rasters without changing the values. A rendered preview may use a display stretch. Such a preview cannot be used to validate reconstruction.
+
+## Four demonstration images
+
+The [sample manifest](web/samples/manifest.json) identifies the four validation TIFFs embedded in the offline lab and distributed as compressed streams in `web/samples`. The files recover the original TIFF bytes. They were chosen for visual variety after validation. The results tables cover the entire declared split.
+
+**Contains modified Copernicus Sentinel data 2015–2018.** This is an acquisition window bounded by [the Sentinel-2A launch](https://www.esa.int/media/sentinel-2a-launch-full-replay) and [EuroSAT v1](https://zenodo.org/records/7711097). Exact acquisition years of these individual images are unavailable. The dataset's [MIT license and attribution](web/EuroSAT-LICENSE.txt) apply to these examples. Include that notice and the source attribution when redistributing them.
+
+The inspector uses the [EuroSAT band order](https://docs.torchgeo.org/en/v0.7.2/api/datasets.html#torchgeo.datasets.EuroSAT). The 13th stored plane is B8A. See the [discussion of the ordering](https://github.com/torchgeo/torchgeo/issues/2458). User-provided TIFF channels and raw arrays may have different meanings. No calibration to physical reflectance is performed.
+
+## Other software
+
+The command-line encoder, decoder and WebAssembly codec use Rust's standard library and the source in this project. Optional Python packages for training and comparative measurements are separate installations. The CCSDS comparator uses [Joshua Dare-Cullen's implementation](https://github.com/joshuadarecullen/CCSDS-HSI-Compression/tree/813e52364a3f094a44bbf543c9365ba5dcdb4de2). No external codec installation is required to read a SwathPack file.

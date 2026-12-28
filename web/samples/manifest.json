@@ -1,0 +1,30 @@
+{
+  "river": {
+    "id": 22853,
+    "name": "River_2216.tif",
+    "bytes": 24135,
+    "packed_sha256": "c19aa966f6b5220c36920cd32bc6a4c7a6faba1fe5323a1177c2f8a332d8cfe2",
+    "original_sha256": "6cc747d4d82503278f0c57ec135b0325f27c11a11eb22078110f469be63f551f"
+  },
+  "fields": {
+    "id": 1692,
+    "name": "AnnualCrop_2521.tif",
+    "bytes": 21061,
+    "packed_sha256": "b588ac217186aaab1396933898130fbecd783c86259fcca67f6e858161ab9f1f",
+    "original_sha256": "326862d4716b742253e533cca6af5a637bae42d8be97800288aeca069516dcc7"
+  },
+  "junction": {
+    "id": 9200,
+    "name": "Highway_1179.tif",
+    "bytes": 24403,
+    "packed_sha256": "327078c6fdadc91674a8bf84ba243bf92bd3406abd7f0609a75ed33531e1f0eb",
+    "original_sha256": "7f5383d9484efd91199e73a43a2680b5a5d4c368816460be83a8ac30cce81898"
+  },
+  "city": {
+    "id": 20937,
+    "name": "Residential_492.tif",
+    "bytes": 29195,
+    "packed_sha256": "5088edb6572338c90f232363e49e4e76ddf45124dbe9cc20793a624a2676c65a",
+    "original_sha256": "3f0335d66bd68db953008fedf7862b8589d7867267787a42cceb94991ad97900"
+  }
+}
