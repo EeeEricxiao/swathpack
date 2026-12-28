@@ -45,10 +45,16 @@ jobs:
           cargo test --locked --offline --all-features
           cargo run --locked --offline --example window
           cargo doc --locked --offline --no-deps --all-features
+          cargo fmt --manifest-path grid/Cargo.toml -- --check
+          cargo clippy --manifest-path grid/Cargo.toml --locked --offline --all-features --all-targets -- -D warnings
+          cargo test --manifest-path grid/Cargo.toml --locked --offline --all-features
+          cargo doc --manifest-path grid/Cargo.toml --locked --offline --no-deps --all-features
+          cargo run --manifest-path grid/Cargo.toml --locked --offline --release --example profiles
       - name: Build the default CLI and sample extractor separately
         env:
           RUSTFLAGS: ${{ runner.os == 'Windows' && '-Ctarget-feature=+crt-static' || '' }}
         run: |
+          cargo build --manifest-path grid/Cargo.toml --locked --offline --release --bin swathgrid
           cargo build --locked --offline --release --bin swathpack
           cargo build --locked --offline --release --features research --bin swath-samples
       - name: Compare with the independent NumPy reader and test the extracted archive
@@ -59,7 +65,7 @@ jobs:
           export SWATH_CLI="target/release/swathpack$EXE"
           export SWATH_SAMPLES="target/release/swath-samples$EXE"
           python -m pytest -q -rs tests/test_reference.py tests/test_model_layout.py tests/test_ans.py
-          python tools/package_cli.py "$SWATH_CLI"
+          python tools/package_cli.py "grid/target/release/swathgrid$EXE"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: swathpack-${{ matrix.os }}
@@ -82,6 +88,7 @@ jobs:
           rustup toolchain install 1.85.0 --profile minimal --no-self-update
           cargo test --locked --offline --all-features
           cargo package --locked --offline
+          cargo test --manifest-path grid/Cargo.toml --locked --offline --all-features
 
   science:
     name: Fits, controls and offline evidence
@@ -91,6 +98,8 @@ jobs:
       SWATH_CLI: target/release/swathpack
       SWATH_SAMPLES: target/release/swath-samples
       SWATH_BENCH: target/release/swath-bench
+      SWATHGRID_CLI: grid/target/release/swathgrid
+      SWATHGRID_TOOLS: grid/target/release/swathgrid-tools
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -104,6 +113,10 @@ jobs:
           python -m pip install numpy==2.4.6
           python -m research.scores
           python -m tools.trace
+          python -m grid.research.lock
+          python -m grid.research.scores validation test
+          python -m grid.tools.revisit
+          python -m grid.tools.figures --check
           python tools/figures.py --check
           python tools/check_docs.py
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -116,6 +129,7 @@ jobs:
         run: |
           rustup toolchain install 1.91.1 --profile minimal --no-self-update
           cargo build --release --all-features --locked --offline
+          cargo build --manifest-path grid/Cargo.toml --release --all-features --locked --offline
           python -m pip install torch==2.11.0+cpu --index-url https://download.pytorch.org/whl/cpu
           python -m pip install -r requirements/research.txt -r requirements/controls.txt
           python -m pip check
@@ -123,10 +137,12 @@ jobs:
         env:
           PYTHONPATH: vendor/ccsds/src
         run: |
-          ruff check research tests transfer tools
-          ruff format --check research tests transfer tools
+          ruff check research tests transfer tools grid
+          ruff format --check research tests transfer tools grid
+          python -m grid.tools.examples --cli "$SWATHGRID_CLI"
+          python -m grid.tools.trace
           python -m research.experiment verify
-          python -m pytest -q -rs tests
+          python -m pytest -q -rs tests grid/tests
 
   wasm:
     name: Embedded and rebuilt WebAssembly
