@@ -1,0 +1,34 @@
+{
+  "train_sha256": "65679d9e89548586e2ec22ceaefdf1ae57c5ef9ed7ec7eeffc162bf884a9ef3d",
+  "transform": "joint",
+  "seed": 167,
+  "groups": [
+    {
+      "group": 0,
+      "events": 11058135,
+      "fixed_level_offset": {}
+    },
+    {
+      "group": 1,
+      "events": 22122595,
+      "fixed_level_offset": {}
+    },
+    {
+      "group": 2,
+      "events": 24529461,
+      "fixed_level_offset": {}
+    },
+    {
+      "group": 3,
+      "events": 9251083,
+      "fixed_level_offset": {}
+    }
+  ],
+  "models": {
+    "full": {
+      "sha256": "c481ab26363639927f18ff2049df119392f6a21941713f43d6f1f6116f0b2e50",
+      "id": "ca6cf9f1",
+      "histogram_sha256": "a90f891904fc53657b473f011db63b50899bcea8bab4e5dd9b8b7ecb94e5c42a"
+    }
+  }
+}

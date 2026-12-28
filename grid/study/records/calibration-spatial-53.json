@@ -1,0 +1,47 @@
+{
+  "train_sha256": "2b26b72f368050f32bdfa1ad294b72a4a80f3f060faa8ed794ad12c4cf7d5634",
+  "transform": "spatial",
+  "seed": 53,
+  "groups": [
+    {
+      "group": 0,
+      "events": 11058135,
+      "fixed_level_offset": {
+        "median": 4
+      }
+    },
+    {
+      "group": 1,
+      "events": 22122595,
+      "fixed_level_offset": {
+        "median": 4
+      }
+    },
+    {
+      "group": 2,
+      "events": 24529461,
+      "fixed_level_offset": {
+        "median": 4
+      }
+    },
+    {
+      "group": 3,
+      "events": 9251083,
+      "fixed_level_offset": {
+        "median": 4
+      }
+    }
+  ],
+  "models": {
+    "full": {
+      "sha256": "7845632fe2ef23d49eab5e2003e4192dff3b627c78c8f944f30a4bd48e999e1a",
+      "id": "5d87f792",
+      "histogram_sha256": "1ed1283994ac4b1d16586977bfbf9dcf5c019c081766497202f7e35d930ac3b1"
+    },
+    "median": {
+      "sha256": "442f3e46a8782e0d1bb449e597dd907a28dacf9bcfbcdb77f33dd87f19c68356",
+      "id": "0b436312",
+      "histogram_sha256": "b5ff25c839694619d8df2e49966903951f6c99140a49f99fe9836a939ed6e67d"
+    }
+  }
+}

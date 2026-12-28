@@ -1,0 +1,15 @@
+{
+  "seed": 53,
+  "fits": 2,
+  "sha256": {
+    "train.json": "4c830852b2232433e439c9760453ea8445dea73fcb947bb5236127b00f2496b0",
+    "uncalibrated.swn": "82255dc9a029b50f11db748a7d4b6a2b691b7cbdc15dc97f28f8912769f59870",
+    "calibrated/calibration.json": "ad363a19e3ac95c9de9e2b13544c32fff5a1e901376f2d5a58dd370bfdf13999",
+    "calibrated/full.swn": "1bd4057b0dd36f247110f70a216c0147b8c5ed27187e8d51dcbaf6c36909fe20",
+    "calibrated/median.swn": "daaf738bb378f742c1b301f70e1e7df676e7e3b4a2f1a8d5c09ed7056fe9b269",
+    "calibrated/scale.swn": "95e21d01a41ab3502e980cd7c3f8b10de61abb58e23cee7f846d3e10f9c8ba7d",
+    "calibrated/location.swn": "bf0d6ffd7372238f554fd56db54a0df4728bc4ec01f1624ac395e568dc39a0c5",
+    "calibrated/no-gates.swn": "ec05334ccf1c469449915d8e57da8b74a1a25ea7c8cd2a43a7be1f00ac4c64a5",
+    "calibrated/no-offset.swn": "839741a7a9ca979378b50a666282fce6fc8898eb89f4031bf0328882e7b6c33e"
+  }
+}

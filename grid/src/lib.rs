@@ -22,6 +22,7 @@ mod context;
 mod lift;
 mod map;
 mod model;
+mod profiles;
 mod tile;
 
 #[cfg(feature = "research")]
@@ -29,6 +30,7 @@ pub mod research;
 
 pub use container::{pack, pack_raw, Archive, Layout, Window, MAX_BYTES};
 pub use model::Model;
+pub use profiles::{Codec, CodecError, Encoded, Profile};
 pub use swathpack::{CHANNELS, TILE};
 pub use tiff::pack_tiff;
 
@@ -45,3 +47,11 @@ impl fmt::Display for Error {
 impl error::Error for Error {}
 
 pub type Result<T> = std::result::Result<T, Error>;
+
+/// The lead predictor and probability tables for the grid profile.
+pub const CLOUDSEN_V2: &[u8; Model::BYTES] = include_bytes!("../models/cloudsen12-v2.swn");
+
+/// Parse the built-in SWN2 weights once for use with explicit grid APIs.
+pub fn cloudsen() -> Model {
+    Model::parse(CLOUDSEN_V2).expect("built-in grid model must match the decoder")
+}

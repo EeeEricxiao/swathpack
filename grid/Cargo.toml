@@ -17,13 +17,17 @@ codegen-units = 1
 overflow-checks = true
 
 [features]
-research = []
+research = ["swathpack/research"]
 
 [dependencies]
 swathpack = { path = ".." }
 
-
 [[bin]]
 name = "swathgrid-tools"
 path = "src/bin/swathgrid-tools.rs"
+required-features = ["research"]
+
+[[bin]]
+name = "swathgrid-bench"
+path = "src/bin/swathgrid-bench.rs"
 required-features = ["research"]
