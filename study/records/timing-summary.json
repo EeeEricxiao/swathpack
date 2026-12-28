@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "source_sha256": "577296ad03e539e87b7c7a2eb26baa64937e419ebe3f8ec1396f79d327dcdf9e",
+  "repeats": 3,
+  "panel": 256,
+  "measurements": 768,
+  "encode": {
+    "median_ms": 11.50405,
+    "p95_ms": 12.139555,
+    "million_samples_per_second": 4.593447137,
+    "MiB_per_second": 8.822842228,
+    "pass_median_ms": [
+      11.49365,
+      11.53175,
+      11.4823
+    ]
+  },
+  "decode": {
+    "median_ms": 11.694,
+    "p95_ms": 12.34832,
+    "million_samples_per_second": 4.529833256,
+    "MiB_per_second": 8.700656162,
+    "pass_median_ms": [
+      11.69555,
+      11.6954,
+      11.68845
+    ]
+  }
+}
