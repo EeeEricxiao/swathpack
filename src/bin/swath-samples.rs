@@ -91,17 +91,25 @@ fn main() -> Outcome {
     let args: Vec<_> = env::args_os().skip(1).collect();
     let path = |i: usize| Path::new(&args[i]);
     let number = |i: usize| args[i].to_str().unwrap_or("");
-    match args.first().and_then(|x|x.to_str()){
-        Some("taps") if args.len()==5=>{
-            let mut source=raster_file(path(1))?;
-            extract(&mut source,Sampler::new(number(4).parse()?,number(3).parse()?)?,None,path(2))
+    const USAGE: &str = concat!(
+        "swath-samples taps RAW OUTPUT SHIFT SEED | ",
+        "rows RAW DIR SHIFT SEED BANK | estimate MODEL GROUP ROWS OUTPUT",
+    );
+    match args.first().and_then(|x| x.to_str()) {
+        Some("taps") if args.len() == 5 => {
+            let mut source = raster_file(path(1))?;
+            let sampler = Sampler::new(number(4).parse()?, number(3).parse()?)?;
+            extract(&mut source, sampler, None, path(2))
         }
-        Some("rows") if args.len()==6=>{
-            let mut source=raster_file(path(1))?;
-            let extractor=Extractor::new(&fs::read(path(5))?)?;
-            extract(&mut source,Sampler::new(number(4).parse()?,number(3).parse()?)?,Some(extractor),path(2))
+        Some("rows") if args.len() == 6 => {
+            let mut source = raster_file(path(1))?;
+            let sampler = Sampler::new(number(4).parse()?, number(3).parse()?)?;
+            let extractor = Extractor::new(&fs::read(path(5))?)?;
+            extract(&mut source, sampler, Some(extractor), path(2))
         }
-        Some("estimate") if args.len()==5=>predict(path(1),number(2).parse()?,path(3),path(4)),
-        _=>Err("swath-samples taps RAW OUTPUT SHIFT SEED | rows RAW DIR SHIFT SEED BANK | estimate MODEL GROUP ROWS OUTPUT".into())
+        Some("estimate") if args.len() == 5 => {
+            predict(path(1), number(2).parse()?, path(3), path(4))
+        }
+        _ => Err(USAGE.into()),
     }
 }

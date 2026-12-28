@@ -6,6 +6,7 @@
 use std::{error, fmt};
 
 mod checksum;
+mod container;
 mod entropy;
 mod grid;
 mod model;
@@ -33,6 +34,7 @@ impl fmt::Display for Error {
 
 impl error::Error for Error {}
 
+pub use container::{pack, pack_raw, Archive, Layout, Window, MAX_BYTES};
 pub use model::Model;
 
 pub type Result<T> = std::result::Result<T, Error>;
