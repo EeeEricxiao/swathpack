@@ -14,9 +14,12 @@ const codec = await createCodec(binary);
 const manifest = JSON.parse(read("web/samples/manifest.json"));
 const checkCode = (f, expected) => assert.throws(f, (e) => e.code === expected);
 const equal = (a, b) => assert.ok(Buffer.from(a).equals(b));
+const traces = new Map(
+  Object.entries(JSON.parse(read("tests/vectors/trace.json"))),
+);
 let total = 0;
 
-function inspect(w, h, col, row, payload) {
+function inspect(id, w, h, col, row, payload) {
   const bytes = codec.trace(col, row);
   const n = Math.min(w - 64 * col, 64) * Math.min(h - 64 * row, 64) * 13;
   assert.equal(bytes.length, n * 12);
@@ -45,6 +48,13 @@ function inspect(w, h, col, row, payload) {
       "payload vs model information",
     );
   }
+  const key = [id, col, row].join("/");
+  assert.deepEqual(
+    { events: seen.size, sha256: digest(bytes) },
+    traces.get(key),
+    "NumPy trace mismatch for " + key,
+  );
+  assert.ok(traces.delete(key));
   total += seen.size;
 }
 
@@ -61,7 +71,7 @@ for (const [id, s] of Object.entries(manifest)) {
   assert.equal(digest(run.packed), s.packed_sha256);
   assert.equal(digest(run.plain), s.original_sha256);
   assert.equal(run.packed.length, s.bytes);
-  inspect(64, 64, 0, 0, data.subarray(792));
+  inspect(id, 64, 64, 0, 0, data.subarray(792));
   console.log(s.name, s.bytes);
   const damaged = new Uint8Array(data);
   damaged[damaged.length - 1] ^= 1;
@@ -87,6 +97,7 @@ for (const filename of fixtures) {
   for (let i = 0; i < count; i++) {
     const end = expected.readUInt32LE(28 + 12 * i);
     inspect(
+      path.basename(filename, ".swp"),
       w,
       h,
       i % Math.ceil(w / 64),
@@ -99,6 +110,7 @@ for (const filename of fixtures) {
   equal(again.packed, expected);
   assert.equal(again.compared, true);
 }
+assert.equal(traces.size, 0);
 checkCode(() => codec.load(new Uint8Array(0)), 1);
 checkCode(() => codec.load(new Uint8Array(9 << 20)), 1);
 checkCode(() => codec.load(new Uint8Array(4)), 2);
