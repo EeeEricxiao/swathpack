@@ -1,0 +1,380 @@
+{
+  "rows": 9022477,
+  "taps_sha256": "bb16dcab91a94a1c1ee4c11b5ae232df7d6cd7429bbcf0af3449fff8c3484fe1",
+  "bank_sha256": "f2b46fa8d803bde4a752e3524d5175e25675226d90e3991da2011e4906faffb7",
+  "offsets": [
+    -7,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    1,
+    3,
+    5,
+    7
+  ],
+  "iterations": 7,
+  "codes": {
+    "7": {
+      "n": 5449,
+      "fitted": true,
+      "linear": {
+        "absolute_eighths": 2902552,
+        "nearest_exact": 142
+      },
+      "selected": {
+        "absolute_eighths": 1686991,
+        "nearest_exact": 161
+      },
+      "coefficients": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        25801,
+        -15364,
+        7984,
+        -2037
+      ]
+    },
+    "15": {
+      "n": 285814,
+      "fitted": true,
+      "linear": {
+        "absolute_eighths": 33603272,
+        "nearest_exact": 25456
+      },
+      "selected": {
+        "absolute_eighths": 20189844,
+        "nearest_exact": 33468
+      },
+      "coefficients": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        6659,
+        12777,
+        -4399,
+        1896,
+        -549
+      ]
+    },
+    "23": {
+      "n": 5304,
+      "fitted": true,
+      "linear": {
+        "absolute_eighths": 786660,
+        "nearest_exact": 307
+      },
+      "selected": {
+        "absolute_eighths": 122208,
+        "nearest_exact": 1046
+      },
+      "coefficients": [
+        0,
+        0,
+        0,
+        0,
+        -4773,
+        14358,
+        7707,
+        -1102,
+        223,
+        -29
+      ]
+    },
+    "31": {
+      "n": 285207,
+      "fitted": true,
+      "linear": {
+        "absolute_eighths": 33660832,
+        "nearest_exact": 25199
+      },
+      "selected": {
+        "absolute_eighths": 1264686,
+        "nearest_exact": 194198
+      },
+      "coefficients": [
+        0,
+        0,
+        0,
+        1789,
+        -8744,
+        17120,
+        6910,
+        -777,
+        96,
+        -10
+      ]
+    },
+    "39": {
+      "n": 5290,
+      "fitted": true,
+      "linear": {
+        "absolute_eighths": 795436,
+        "nearest_exact": 281
+      },
+      "selected": {
+        "absolute_eighths": 16097,
+        "nearest_exact": 3658
+      },
+      "coefficients": [
+        0,
+        0,
+        -55,
+        1952,
+        -8929,
+        17210,
+        6892,
+        -770,
+        92,
+        -8
+      ]
+    },
+    "47": {
+      "n": 286506,
+      "fitted": true,
+      "linear": {
+        "absolute_eighths": 33521996,
+        "nearest_exact": 25278
+      },
+      "selected": {
+        "absolute_eighths": 1176649,
+        "nearest_exact": 202966
+      },
+      "coefficients": [
+        0,
+        -305,
+        1416,
+        -911,
+        -6197,
+        16057,
+        7026,
+        -788,
+        96,
+        -10
+      ]
+    },
+    "55": {
+      "n": 5318,
+      "fitted": true,
+      "linear": {
+        "absolute_eighths": 796648,
+        "nearest_exact": 297
+      },
+      "selected": {
+        "absolute_eighths": 14460,
+        "nearest_exact": 3963
+      },
+      "coefficients": [
+        0,
+        -780,
+        3729,
+        -5430,
+        -1878,
+        14240,
+        7228,
+        -814,
+        99,
+        -10
+      ]
+    },
+    "56": {
+      "n": 5015,
+      "fitted": true,
+      "linear": {
+        "absolute_eighths": 2720328,
+        "nearest_exact": 68
+      },
+      "selected": {
+        "absolute_eighths": 1147025,
+        "nearest_exact": 144
+      },
+      "coefficients": [
+        1118,
+        -6940,
+        14649,
+        -8000,
+        -16883,
+        32440,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "57": {
+      "n": 285055,
+      "fitted": true,
+      "linear": {
+        "absolute_eighths": 34270228,
+        "nearest_exact": 24111
+      },
+      "selected": {
+        "absolute_eighths": 6079765,
+        "nearest_exact": 57454
+      },
+      "coefficients": [
+        -8,
+        1916,
+        -9801,
+        21893,
+        -29404,
+        27063,
+        4725,
+        0,
+        0,
+        0
+      ]
+    },
+    "58": {
+      "n": 5179,
+      "fitted": true,
+      "linear": {
+        "absolute_eighths": 818720,
+        "nearest_exact": 180
+      },
+      "selected": {
+        "absolute_eighths": 123241,
+        "nearest_exact": 764
+      },
+      "coefficients": [
+        -8,
+        2246,
+        -11511,
+        25217,
+        -32440,
+        28233,
+        4647,
+        0,
+        0,
+        0
+      ]
+    },
+    "59": {
+      "n": 286138,
+      "fitted": true,
+      "linear": {
+        "absolute_eighths": 34439852,
+        "nearest_exact": 24460
+      },
+      "selected": {
+        "absolute_eighths": 1718943,
+        "nearest_exact": 162822
+      },
+      "coefficients": [
+        9,
+        -178,
+        642,
+        750,
+        -7942,
+        16930,
+        6780,
+        -607,
+        0,
+        0
+      ]
+    },
+    "60": {
+      "n": 5160,
+      "fitted": true,
+      "linear": {
+        "absolute_eighths": 795036,
+        "nearest_exact": 179
+      },
+      "selected": {
+        "absolute_eighths": 24680,
+        "nearest_exact": 2793
+      },
+      "coefficients": [
+        8,
+        -525,
+        2366,
+        -2635,
+        -4706,
+        15570,
+        6930,
+        -624,
+        0,
+        0
+      ]
+    },
+    "61": {
+      "n": 287029,
+      "fitted": true,
+      "linear": {
+        "absolute_eighths": 34296188,
+        "nearest_exact": 24477
+      },
+      "selected": {
+        "absolute_eighths": 1282062,
+        "nearest_exact": 198990
+      },
+      "coefficients": [
+        0,
+        -199,
+        888,
+        135,
+        -7211,
+        16496,
+        6963,
+        -764,
+        76,
+        0
+      ]
+    },
+    "62": {
+      "n": 5060,
+      "fitted": true,
+      "linear": {
+        "absolute_eighths": 756608,
+        "nearest_exact": 192
+      },
+      "selected": {
+        "absolute_eighths": 14833,
+        "nearest_exact": 3648
+      },
+      "coefficients": [
+        3,
+        -756,
+        3555,
+        -5049,
+        -2267,
+        14417,
+        7193,
+        -790,
+        78,
+        0
+      ]
+    },
+    "63": {
+      "n": 7264953,
+      "fitted": true,
+      "linear": {
+        "absolute_eighths": 854252816,
+        "nearest_exact": 650638
+      },
+      "selected": {
+        "absolute_eighths": 27123449,
+        "nearest_exact": 5221766
+      },
+      "coefficients": [
+        2,
+        -411,
+        1901,
+        -1839,
+        -5317,
+        15689,
+        7065,
+        -792,
+        96,
+        -10
+      ]
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "uncalibrated_sha256": "0eaabbcd6fa90504dd8d8e761ef50f4ead8a22fa97a24e8a1f65a249ba48b84d",
+  "profiles": {
+    "full": {
+      "sha256": "4d1605ebd153a4d0de4fc4fb9d6ce531e8a5ae48271d48e0297c1f41e9060a25",
+      "bytes": 84332,
+      "frequencies_sha256": "99d6e098c2f74f3a31945d3fdb38b6582a112b205e6454a60f8302573b3d0685",
+      "histogram_sha256": "c974fcb8a33cfe783ef5ebfc6c0499dc6af3e300d771a1ad81df9a7a6537b8f6",
+      "symbols": 105373416,
+      "empty_rows": 122,
+      "scale_offset": null
+    }
+  },
+  "features": [
+    {
+      "group": 0,
+      "rows": 12533950,
+      "train_sha256": "b819c9883da3af46a7665ef606bbd5adca401debedae456f6b726a2bf1418066"
+    },
+    {
+      "group": 1,
+      "rows": 24321240,
+      "train_sha256": "5da64868519b7898fc6341b0468fc2add7e37a3199f74dc11e23022137533b65"
+    },
+    {
+      "group": 2,
+      "rows": 32421809,
+      "train_sha256": "8c97e03786ec98a6f1ef87aae4e385bf91480b9ff9c8cfbe73f697f4780347a9"
+    },
+    {
+      "group": 3,
+      "rows": 36096417,
+      "train_sha256": "8ffbcb8256ea404215022994e2c3f07ebec78d9cce28d986e3902b722bb55868"
+    }
+  ]
+}

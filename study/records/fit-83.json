@@ -1,0 +1,454 @@
+{
+  "format": 1,
+  "plan": {
+    "seed": 83,
+    "batch": 8192,
+    "warm": 1024,
+    "steps": 12288,
+    "every": 1024,
+    "evaluation": 262144,
+    "rate": 0.003,
+    "end_rate": 0.00012
+  },
+  "capture": true,
+  "bank_sha256": "f2b46fa8d803bde4a752e3524d5175e25675226d90e3991da2011e4906faffb7",
+  "environment": {
+    "device": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+    "system": "Windows",
+    "python": "3.12.14",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.4.6",
+    "cuda": "12.8"
+  },
+  "fits": [
+    {
+      "group": 0,
+      "seed": 332,
+      "validation_sample": 262144,
+      "validation_indices_sha256": "ec35f745da5bd7ddd2e43935d15b52fe1eeeab3b16bccbbae7bd6cdae834c847",
+      "updates": 13312,
+      "curve": [
+        {
+          "step": 1024,
+          "quantized": false,
+          "rate": 0.003,
+          "train": 6.691123962402344,
+          "validation": 6.872644854551481
+        },
+        {
+          "step": 2048,
+          "quantized": true,
+          "rate": 0.0029510205039177495,
+          "train": 6.603837490081787,
+          "validation": 6.800458012366221
+        },
+        {
+          "step": 3072,
+          "quantized": true,
+          "rate": 0.0028072299637038373,
+          "train": 6.603105068206787,
+          "validation": 6.760204160370904
+        },
+        {
+          "step": 4096,
+          "quantized": true,
+          "rate": 0.0025784290059550114,
+          "train": 6.555129051208496,
+          "validation": 6.740803341605556
+        },
+        {
+          "step": 5120,
+          "quantized": true,
+          "rate": 0.0022802125614512017,
+          "train": 6.556950569152832,
+          "validation": 6.740484526935688
+        },
+        {
+          "step": 6144,
+          "quantized": true,
+          "rate": 0.0019329068773166853,
+          "train": 6.543245315551758,
+          "validation": 6.73523319219521
+        },
+        {
+          "step": 7168,
+          "quantized": true,
+          "rate": 0.0015601840926755455,
+          "train": 6.544211387634277,
+          "validation": 6.735458427661001
+        },
+        {
+          "step": 8192,
+          "quantized": true,
+          "rate": 0.0011874487603922954,
+          "train": 6.53711462020874,
+          "validation": 6.7307627770700265
+        },
+        {
+          "step": 9216,
+          "quantized": true,
+          "rate": 0.0008401062885709207,
+          "train": 6.528858661651611,
+          "validation": 6.729930573344632
+        },
+        {
+          "step": 10240,
+          "quantized": true,
+          "rate": 0.000541831323761329,
+          "train": 6.529091835021973,
+          "validation": 6.721195529804618
+        },
+        {
+          "step": 11264,
+          "quantized": true,
+          "rate": 0.00031295410179539226,
+          "train": 6.519932746887207,
+          "validation": 6.7243341140375605
+        },
+        {
+          "step": 12288,
+          "quantized": true,
+          "rate": 0.00016907475157457952,
+          "train": 6.520223617553711,
+          "validation": 6.720287719274438
+        },
+        {
+          "step": 13312,
+          "quantized": true,
+          "rate": 0.00012,
+          "train": 6.519656658172607,
+          "validation": 6.720008789963913
+        }
+      ],
+      "best_step": 13312,
+      "best_validation": 6.720008789963913,
+      "integer_sha256": "fb76c834d53fdfa0fec566de84301510d4b2fc5f1a7b4ef7572de07426f3c385",
+      "train_rows": 12533950,
+      "validation_rows": 1755673,
+      "train_sha256": "b819c9883da3af46a7665ef606bbd5adca401debedae456f6b726a2bf1418066",
+      "validation_sha256": "bfa0d69bc2a688d5c698dd28141a48b6d9ad30cce7b9ffe3a4ffcabfcc8712d3"
+    },
+    {
+      "group": 1,
+      "seed": 333,
+      "validation_sample": 262144,
+      "validation_indices_sha256": "79ba7fe8fc8231fa950a86125bc4bb1e993e395c00600d410608023b862ae3be",
+      "updates": 13312,
+      "curve": [
+        {
+          "step": 1024,
+          "quantized": false,
+          "rate": 0.003,
+          "train": 1.297781229019165,
+          "validation": 1.4017949049389378
+        },
+        {
+          "step": 2048,
+          "quantized": true,
+          "rate": 0.0029510205039177495,
+          "train": 1.2469865083694458,
+          "validation": 1.2197911520903606
+        },
+        {
+          "step": 3072,
+          "quantized": true,
+          "rate": 0.0028072299637038373,
+          "train": 1.1513590812683105,
+          "validation": 1.202279043540532
+        },
+        {
+          "step": 4096,
+          "quantized": true,
+          "rate": 0.0025784290059550114,
+          "train": 1.1599818468093872,
+          "validation": 1.1892098636503334
+        },
+        {
+          "step": 5120,
+          "quantized": true,
+          "rate": 0.0022802125614512017,
+          "train": 1.1120076179504395,
+          "validation": 1.135002074333594
+        },
+        {
+          "step": 6144,
+          "quantized": true,
+          "rate": 0.0019329068773166853,
+          "train": 1.086567997932434,
+          "validation": 1.1149678981102138
+        },
+        {
+          "step": 7168,
+          "quantized": true,
+          "rate": 0.0015601840926755455,
+          "train": 1.0645291805267334,
+          "validation": 1.1265026423584166
+        },
+        {
+          "step": 8192,
+          "quantized": true,
+          "rate": 0.0011874487603922954,
+          "train": 1.0727882385253906,
+          "validation": 1.0995718742210419
+        },
+        {
+          "step": 9216,
+          "quantized": true,
+          "rate": 0.0008401062885709207,
+          "train": 1.0618599653244019,
+          "validation": 1.0930954574422311
+        },
+        {
+          "step": 10240,
+          "quantized": true,
+          "rate": 0.000541831323761329,
+          "train": 1.0458987951278687,
+          "validation": 1.090865370954194
+        },
+        {
+          "step": 11264,
+          "quantized": true,
+          "rate": 0.00031295410179539226,
+          "train": 1.0530409812927246,
+          "validation": 1.0935360512996972
+        },
+        {
+          "step": 12288,
+          "quantized": true,
+          "rate": 0.00016907475157457952,
+          "train": 1.031269907951355,
+          "validation": 1.0929783177073182
+        },
+        {
+          "step": 13312,
+          "quantized": true,
+          "rate": 0.00012,
+          "train": 1.0233113765716553,
+          "validation": 1.0909157304442831
+        }
+      ],
+      "best_step": 10240,
+      "best_validation": 1.090865370954194,
+      "integer_sha256": "60009b24fdcbcec5786085a96d9c788b90dda173a906bf3fa17ce9413f684d83",
+      "train_rows": 24321240,
+      "validation_rows": 3405545,
+      "train_sha256": "5da64868519b7898fc6341b0468fc2add7e37a3199f74dc11e23022137533b65",
+      "validation_sha256": "615ce4019bd3eeb02f9526c978809050f7abe4d59e3e37229d65ea523d811040"
+    },
+    {
+      "group": 2,
+      "seed": 334,
+      "validation_sample": 262144,
+      "validation_indices_sha256": "93b5986f611ad22d88ac50e8f06649066c5b644da3de46aed545ed96cd11ef4d",
+      "updates": 13312,
+      "curve": [
+        {
+          "step": 1024,
+          "quantized": false,
+          "rate": 0.003,
+          "train": 7.11503791809082,
+          "validation": 7.19285615260128
+        },
+        {
+          "step": 2048,
+          "quantized": true,
+          "rate": 0.0029510205039177495,
+          "train": 7.040022373199463,
+          "validation": 7.189732326083686
+        },
+        {
+          "step": 3072,
+          "quantized": true,
+          "rate": 0.0028072299637038373,
+          "train": 7.033252239227295,
+          "validation": 7.174128598902826
+        },
+        {
+          "step": 4096,
+          "quantized": true,
+          "rate": 0.0025784290059550114,
+          "train": 7.027068138122559,
+          "validation": 7.169733634863405
+        },
+        {
+          "step": 5120,
+          "quantized": true,
+          "rate": 0.0022802125614512017,
+          "train": 7.022461891174316,
+          "validation": 7.164502122600879
+        },
+        {
+          "step": 6144,
+          "quantized": true,
+          "rate": 0.0019329068773166853,
+          "train": 7.020357131958008,
+          "validation": 7.161336792516408
+        },
+        {
+          "step": 7168,
+          "quantized": true,
+          "rate": 0.0015601840926755455,
+          "train": 7.018325328826904,
+          "validation": 7.159842506226482
+        },
+        {
+          "step": 8192,
+          "quantized": true,
+          "rate": 0.0011874487603922954,
+          "train": 7.016507625579834,
+          "validation": 7.158667224347482
+        },
+        {
+          "step": 9216,
+          "quantized": true,
+          "rate": 0.0008401062885709207,
+          "train": 7.014342308044434,
+          "validation": 7.159190012634667
+        },
+        {
+          "step": 10240,
+          "quantized": true,
+          "rate": 0.000541831323761329,
+          "train": 7.013068675994873,
+          "validation": 7.155387342203198
+        },
+        {
+          "step": 11264,
+          "quantized": true,
+          "rate": 0.00031295410179539226,
+          "train": 7.0112175941467285,
+          "validation": 7.155625132376372
+        },
+        {
+          "step": 12288,
+          "quantized": true,
+          "rate": 0.00016907475157457952,
+          "train": 7.0114593505859375,
+          "validation": 7.153763918007371
+        },
+        {
+          "step": 13312,
+          "quantized": true,
+          "rate": 0.00012,
+          "train": 7.0095906257629395,
+          "validation": 7.154376998976886
+        }
+      ],
+      "best_step": 12288,
+      "best_validation": 7.153763918007371,
+      "integer_sha256": "25fc38768a02d027c4a4e2ed6e5d7195e720aeacf8300e474697de242740ad40",
+      "train_rows": 32421809,
+      "validation_rows": 4540526,
+      "train_sha256": "8c97e03786ec98a6f1ef87aae4e385bf91480b9ff9c8cfbe73f697f4780347a9",
+      "validation_sha256": "a21c50864e88d4748f0942565c3a0667724017650a2f4c1162456f76128382cf"
+    },
+    {
+      "group": 3,
+      "seed": 335,
+      "validation_sample": 262144,
+      "validation_indices_sha256": "e47da874242d1c69f072adfb1fd84f45898f0806e98faa65f57e4505947a0307",
+      "updates": 13312,
+      "curve": [
+        {
+          "step": 1024,
+          "quantized": false,
+          "rate": 0.003,
+          "train": 1.2683478593826294,
+          "validation": 1.6736032792722995
+        },
+        {
+          "step": 2048,
+          "quantized": true,
+          "rate": 0.0029510205039177495,
+          "train": 1.3009803295135498,
+          "validation": 1.3325494444329422
+        },
+        {
+          "step": 3072,
+          "quantized": true,
+          "rate": 0.0028072299637038373,
+          "train": 1.2071987390518188,
+          "validation": 1.1799690042406326
+        },
+        {
+          "step": 4096,
+          "quantized": true,
+          "rate": 0.0025784290059550114,
+          "train": 1.1543349027633667,
+          "validation": 1.2604753609628006
+        },
+        {
+          "step": 5120,
+          "quantized": true,
+          "rate": 0.0022802125614512017,
+          "train": 1.1577144861221313,
+          "validation": 1.1627384134564238
+        },
+        {
+          "step": 6144,
+          "quantized": true,
+          "rate": 0.0019329068773166853,
+          "train": 1.1286441087722778,
+          "validation": 1.147573264259421
+        },
+        {
+          "step": 7168,
+          "quantized": true,
+          "rate": 0.0015601840926755455,
+          "train": 1.1094865798950195,
+          "validation": 1.1408591124333896
+        },
+        {
+          "step": 8192,
+          "quantized": true,
+          "rate": 0.0011874487603922954,
+          "train": 1.108726978302002,
+          "validation": 1.18066875006582
+        },
+        {
+          "step": 9216,
+          "quantized": true,
+          "rate": 0.0008401062885709207,
+          "train": 1.0974150896072388,
+          "validation": 1.1381299773640023
+        },
+        {
+          "step": 10240,
+          "quantized": true,
+          "rate": 0.000541831323761329,
+          "train": 1.0910006761550903,
+          "validation": 1.1359490085782795
+        },
+        {
+          "step": 11264,
+          "quantized": true,
+          "rate": 0.00031295410179539226,
+          "train": 1.0894333124160767,
+          "validation": 1.1342714082832686
+        },
+        {
+          "step": 12288,
+          "quantized": true,
+          "rate": 0.00016907475157457952,
+          "train": 1.0901769399642944,
+          "validation": 1.1357982465695784
+        },
+        {
+          "step": 13312,
+          "quantized": true,
+          "rate": 0.00012,
+          "train": 1.0894863605499268,
+          "validation": 1.1344670570576625
+        }
+      ],
+      "best_step": 11264,
+      "best_validation": 1.1342714082832686,
+      "integer_sha256": "e53250cf47ab5b0e18acec9aa8a52cbcb3f015a35f34c753512d57013b368e36",
+      "train_rows": 36096417,
+      "validation_rows": 5054654,
+      "train_sha256": "8ffbcb8256ea404215022994e2c3f07ebec78d9cce28d986e3902b722bb55868",
+      "validation_sha256": "ddff198c2131edc4e355e42f4eb0fc074ddcecd8e630977fe989b778462c1599"
+    }
+  ],
+  "uncalibrated_sha256": "629424066291236b2f07fcebdf935ea170848b3589cee653a1eda30af03abe7b"
+}

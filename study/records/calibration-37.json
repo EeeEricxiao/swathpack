@@ -1,0 +1,89 @@
+{
+  "format": 1,
+  "uncalibrated_sha256": "d1ec32107a14b69c917d8ec30c123d860a5468a73a9802f8468b6009330d086d",
+  "profiles": {
+    "full": {
+      "sha256": "27fa2b5668f2b5a97468d61f06da8227895ccc6e818fd6b819d74c84dc589759",
+      "bytes": 84332,
+      "frequencies_sha256": "0c67d890aa0f9c8e53398b5b5d8f21921738ddb234d86783df8ff945037ea85a",
+      "histogram_sha256": "9c3e0ed36384077018f4dba0c7df11cbe41fdc6711528466c5262cb3678040a4",
+      "symbols": 105373416,
+      "empty_rows": 129,
+      "scale_offset": null
+    },
+    "scale": {
+      "sha256": "05e1e3cb6a1b05d8edd8c353365bf7149ddc9e1b8c9238faf6fa74add5b95851",
+      "bytes": 84332,
+      "frequencies_sha256": "19f526c7b7ef2cd72fac240febab3a38ca9c6f186f9488cb3b05b689f848154a",
+      "histogram_sha256": "57107215266484b4cad14e59d29caa5ea9b79f5503dfd7a8c009dfd8ceef13be",
+      "symbols": 105373416,
+      "empty_rows": 360,
+      "scale_offset": null
+    },
+    "location": {
+      "sha256": "4f3fc2a0d0f6277bb7fbc31b624cfe8c68579e2a7f380033b0b13ee213923062",
+      "bytes": 84332,
+      "frequencies_sha256": "f620bedfccdab83181621d7c101e4c045cca80cac6489a7aace856c2d05f8b2b",
+      "histogram_sha256": "b90701e17853edae4eafb2ec15cef45ec6fd8b26420131a58cadaacccb5672d9",
+      "symbols": 105373416,
+      "empty_rows": 435,
+      "scale_offset": [
+        -5,
+        -19,
+        -1,
+        -19
+      ]
+    },
+    "filters": {
+      "sha256": "6f98e88ec967da026e00ef3d4e3521a34d20b781094c9715e7547a8376695040",
+      "bytes": 84332,
+      "frequencies_sha256": "8eaf6ffd1a04e80b26e3837466510c82eef40622feefbe39feac397439990d8d",
+      "histogram_sha256": "56bd4fc16bdb105924694f8fa16f38247feab74e91839a7e2259442cc4093a34",
+      "symbols": 105373416,
+      "empty_rows": 513,
+      "scale_offset": [
+        0,
+        -8,
+        0,
+        -12
+      ]
+    },
+    "linear": {
+      "sha256": "ad479603f8aeb5edea8fcc962a7e573d1df9aac1ae43294d9d30d4b667fbfbe0",
+      "bytes": 84332,
+      "frequencies_sha256": "331b63eecb5e95585f0efc0a397ea6b1abd9a2db4c6147b4d5a40c25ea36fa17",
+      "histogram_sha256": "cb85f8018ede175d190e8dbec0c03a9907625b5b54137f271c17a47451cb07a7",
+      "symbols": 105373416,
+      "empty_rows": 539,
+      "scale_offset": [
+        0,
+        -8,
+        0,
+        12
+      ]
+    }
+  },
+  "features": [
+    {
+      "group": 0,
+      "rows": 12533950,
+      "train_sha256": "b819c9883da3af46a7665ef606bbd5adca401debedae456f6b726a2bf1418066"
+    },
+    {
+      "group": 1,
+      "rows": 24321240,
+      "train_sha256": "5da64868519b7898fc6341b0468fc2add7e37a3199f74dc11e23022137533b65"
+    },
+    {
+      "group": 2,
+      "rows": 32421809,
+      "train_sha256": "8c97e03786ec98a6f1ef87aae4e385bf91480b9ff9c8cfbe73f697f4780347a9"
+    },
+    {
+      "group": 3,
+      "rows": 36096417,
+      "train_sha256": "8ffbcb8256ea404215022994e2c3f07ebec78d9cce28d986e3902b722bb55868",
+      "linear_sha256": "667dd4b13355cbd186beff4c71e48be40231b682305e19bc1b104edab8023d2c"
+    }
+  ]
+}
