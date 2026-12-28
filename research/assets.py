@@ -17,7 +17,7 @@ ROOT = Path(os.getenv("SWATH_DATA", "data"))
 URL = "https://zenodo.org/api/records/7711810/files/EuroSAT_MS.zip/content"
 SIZE = 2_065_402_329
 PUBLISHED_MD5 = "091174add3c8e680a49244acf185b9f0"
-SHA256 = None
+SHA256 = "eb0cf47380b0ff0dba68726bcb9184f8b261efcbb818d3d2b00b557ab0835b33"
 ARCHIVE = ROOT / "EuroSAT_MS.zip"
 SEGMENT = 96 << 20
 

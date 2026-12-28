@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "archive_sha256": "eb0cf47380b0ff0dba68726bcb9184f8b261efcbb818d3d2b00b557ab0835b33",
+  "regions_sha256": "22cf9035763777ab100ff544eb56a443f2b6679ea9c76fb868e265af9c89c255",
+  "counts": {
+    "near-pilot": 64,
+    "near-test": 605,
+    "near-validation": 252,
+    "pilot": 3,
+    "test": 5139,
+    "train": 16356,
+    "validation": 4581
+  },
+  "cells": {
+    "train": 81,
+    "validation": 17,
+    "test": 26
+  },
+  "minimum_separation_metres": {
+    "train/validation": 10020.028,
+    "train/test": 10030.239,
+    "train/pilot": 10093.671,
+    "validation/test": 10213.203,
+    "validation/pilot": 194918.807,
+    "test/pilot": 136147.29
+  }
+}
