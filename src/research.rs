@@ -118,6 +118,64 @@ pub fn estimate(model: &Model, group: usize, row: &[u8; ROW]) -> Result<(i32, i3
     }))
 }
 
+/// Diagnostics for one coded sample, before entropy normalization.
+/// Exact repeated lines have no events and keep all fields at zero.
+#[derive(Clone, Copy, Default, Debug)]
+pub struct Prediction {
+    /// Absolute network prediction in eighths of an unsigned count.
+    pub mean8: i32,
+    /// Scale used in the table lookup, expressed in quarter octaves.
+    pub level: i8,
+    /// Coarse-symbol mass out of 32768. Zero indicates an exact line repeat.
+    pub frequency: u16,
+    /// Additional equiprobable bits, including the full word on escape.
+    pub literal_bits: u8,
+    /// Coarse grid, smooth, fine or detail network.
+    pub group: u8,
+    /// Zero-based event position in the decoding order.
+    pub rank: u16,
+}
+
+/// Predict every retained interleaved sample of a single tile. The ideal
+/// information is 15 − log2(frequency) + literal_bits. This excludes the
+/// envelope, masks, directory, ANS state and byte rounding. A raw fallback
+/// still has predictions, but its transmitted payload uses literal samples.
+pub fn trace(
+    pixels: &[u16],
+    width: usize,
+    height: usize,
+    model: &Model,
+) -> Result<Vec<Prediction>> {
+    let (tile, grid) = Tile::analyze(pixels, width, height)?;
+    let xs: Vec<_> = (0..width).filter(|x| grid.cols & (1 << x) == 0).collect();
+    let ys: Vec<_> = (0..height).filter(|y| grid.rows & (1 << y) == 0).collect();
+    let mut result = vec![Prediction::default(); pixels.len()];
+    let mut rank = 0u16;
+    for band in ORDER {
+        visit(tile.w, tile.h, band, grid.phase, |site| {
+            let ctx = Context::build(&tile, band, site, &model.filters);
+            let (mean8, level) = model.estimate(&ctx);
+            let distribution = crate::entropy::Distribution::new(ctx.group, mean8, level);
+            let i = site.at(tile.w);
+            let pos = ys[i / tile.w] * width + xs[i % tile.w];
+            let (frequency, literal_bits) =
+                distribution.allocation(&model.tables, pixels[pos * crate::CHANNELS + band]);
+            result[pos * crate::CHANNELS + band] = Prediction {
+                mean8,
+                level: level as i8,
+                frequency,
+                literal_bits,
+                group: ctx.group as u8,
+                rank,
+            };
+            // 64 × 64 × 13 events at most.
+            rank += 1;
+            Ok(())
+        })?;
+    }
+    Ok(result)
+}
+
 /// CRC used to cross-check the Rust and Python benchmark order.
 pub fn crc(data: &[u8]) -> u32 {
     crate::checksum::crc32(data)
@@ -175,6 +233,52 @@ mod tests {
         assert_eq!(sample, subset(123));
         assert_ne!(sample, subset(124));
         assert!((900..1400).contains(&(sample.len() / 24)));
+    }
+
+    #[test]
+    fn information_matches_stream_and_repeats_have_no_events() {
+        let model = crate::eurosat();
+        for (w, h, repeat) in [
+            (13, 11, 1),
+            (3, 61, 2),
+            (64, 64, 1),
+            (64, 64, 3),
+            (12, 9, 64),
+        ] {
+            let pixels: Vec<_> = (0..w * h * CHANNELS)
+                .map(|i| {
+                    let p = i / CHANNELS;
+                    (850 + (p % w / repeat) * 3 + (p / w / repeat) * 9 + 33 * (i % CHANNELS)) as u16
+                })
+                .collect();
+            let events = trace(&pixels, w, h, &model).unwrap();
+            let mut positions = Vec::new();
+            let mut info = 0.0;
+            for (i, event) in events.iter().enumerate() {
+                let p = i / CHANNELS;
+                let skip = (p % w) % repeat != 0 || (p / w) % repeat != 0;
+                assert_eq!(skip, event.frequency == 0);
+                if !skip {
+                    assert!(event.mean8 >= 0 && event.mean8 <= 65535 * 8);
+                    assert!((-16..=63).contains(&event.level));
+                    assert!(event.group < 4 && event.literal_bits <= 16);
+                    positions.push(event.rank as usize);
+                    info +=
+                        15.0 - f64::from(event.frequency).log2() + f64::from(event.literal_bits);
+                }
+            }
+            positions.sort_unstable();
+            assert!(positions.iter().copied().eq(0..positions.len()));
+            let payload = crate::tile::encode(&pixels, w, h, &model).unwrap();
+            assert_ne!(payload[0], 0);
+            let overhead = 1 + 4 + 8 * (payload[0] & 12).count_ones() as usize;
+            let bits = (payload.len() - overhead) * 8;
+            // Terminal state carries up to eight bits. This numerical
+            // check is specific to these fixtures, not a format invariant.
+            assert!((bits as f64 - info).abs() < 10.);
+        }
+        assert!(trace(&[], 1, 1, &model).is_err());
+        assert!(trace(&[], 65, 1, &model).is_err());
     }
 
     #[test]

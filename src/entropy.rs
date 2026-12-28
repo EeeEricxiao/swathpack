@@ -85,6 +85,13 @@ impl Distribution {
         }
     }
 
+    #[cfg(feature = "research")]
+    pub(crate) fn allocation(self, tables: &Tables, value: u16) -> (u16, u8) {
+        let (symbol, k, _) = self.split(value);
+        let row = &tables.0[self.row];
+        (row[symbol + 1] - row[symbol], k as u8)
+    }
+
     fn split(self, value: u16) -> (usize, u32, u32) {
         let step = 1 << self.bits;
         let shifted = i32::from(value) - self.center + (step >> 1);
