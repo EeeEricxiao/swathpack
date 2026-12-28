@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 482" width="1080" height="482" role="img" aria-labelledby="t d">
+<title id="t">What changes on a second image source?</title><desc id="d">Bits per spectral sample, including file overhead. Shorter bars mean smaller files. Both panels start at zero.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif} .num{font-family:Consolas,Menlo,monospace}</style>
+<rect x="0.00" y="0.00" width="1080.00" height="482.00" fill="#101617" rx="18"/>
+<text x="35.00" y="49.00" font-size="30" font-weight="700" text-anchor="start" fill="#edf5ec">What changes on a second image source?</text>
+<text x="36.00" y="81.00" font-size="18" font-weight="400" text-anchor="start" fill="#a9bdbd">Bits per spectral sample, including file overhead. Shorter bars mean smaller files. Both panels start at zero.</text>
+<text x="242.00" y="134.00" font-size="23" font-weight="700" text-anchor="start" fill="#cefa80">EuroSAT MS</text>
+<text x="242.00" y="161.00" font-size="17" font-weight="400" text-anchor="start" fill="#a9bdbd">5,139 complete TIFFs</text>
+<line x1="242.00" y1="182.00" x2="242.00" y2="402.00" stroke="#364748" stroke-width="1" stroke-dasharray="none"/>
+<text x="242.00" y="426.00" font-size="16" font-weight="400" text-anchor="middle" fill="#a9bdbd" class="num">0</text>
+<line x1="320.50" y1="182.00" x2="320.50" y2="402.00" stroke="#364748" stroke-width="1" stroke-dasharray="none"/>
+<text x="320.50" y="426.00" font-size="16" font-weight="400" text-anchor="middle" fill="#a9bdbd" class="num">3</text>
+<line x1="399.00" y1="182.00" x2="399.00" y2="402.00" stroke="#364748" stroke-width="1" stroke-dasharray="none"/>
+<text x="399.00" y="426.00" font-size="16" font-weight="400" text-anchor="middle" fill="#a9bdbd" class="num">6</text>
+<line x1="477.50" y1="182.00" x2="477.50" y2="402.00" stroke="#364748" stroke-width="1" stroke-dasharray="none"/>
+<text x="477.50" y="426.00" font-size="16" font-weight="400" text-anchor="middle" fill="#a9bdbd" class="num">9</text>
+<line x1="556.00" y1="182.00" x2="556.00" y2="402.00" stroke="#364748" stroke-width="1" stroke-dasharray="none"/>
+<text x="556.00" y="426.00" font-size="16" font-weight="400" text-anchor="middle" fill="#a9bdbd" class="num">12</text>
+<text x="36.00" y="207.00" font-size="19" font-weight="700" text-anchor="start" fill="#edf5ec">SwathPack</text>
+<rect x="242.00" y="193.00" width="89.46" height="16.00" fill="#cefa80" rx="4"/>
+<text x="624.00" y="207.00" font-size="17" font-weight="700" text-anchor="end" fill="#cefa80" class="num">3.419</text>
+<text x="36.00" y="252.00" font-size="19" font-weight="400" text-anchor="start" fill="#edf5ec">JPEG XL</text>
+<rect x="242.00" y="238.00" width="126.86" height="16.00" fill="#79d9cf" rx="4"/>
+<text x="624.00" y="252.00" font-size="17" font-weight="400" text-anchor="end" fill="#79d9cf" class="num">4.848</text>
+<text x="36.00" y="297.00" font-size="19" font-weight="400" text-anchor="start" fill="#edf5ec">Lifting + JPEG XL</text>
+<rect x="242.00" y="283.00" width="104.25" height="16.00" fill="#72898c" rx="4"/>
+<text x="624.00" y="297.00" font-size="17" font-weight="400" text-anchor="end" fill="#edf5ec" class="num">3.984</text>
+<text x="36.00" y="342.00" font-size="19" font-weight="400" text-anchor="start" fill="#edf5ec">CCSDS 123 · tuned</text>
+<rect x="242.00" y="328.00" width="145.80" height="16.00" fill="#72898c" rx="4"/>
+<text x="624.00" y="342.00" font-size="17" font-weight="400" text-anchor="end" fill="#edf5ec" class="num">5.572</text>
+<text x="36.00" y="387.00" font-size="19" font-weight="400" text-anchor="start" fill="#edf5ec">No neural network</text>
+<rect x="242.00" y="373.00" width="108.03" height="16.00" fill="#72898c" rx="4"/>
+<text x="624.00" y="387.00" font-size="17" font-weight="400" text-anchor="end" fill="#edf5ec" class="num">4.129</text>
+<text x="654.00" y="134.00" font-size="23" font-weight="700" text-anchor="start" fill="#ffb077">CloudSEN12</text>
+<text x="654.00" y="161.00" font-size="17" font-weight="400" text-anchor="start" fill="#a9bdbd">1,800 derived TIFFs</text>
+<line x1="654.00" y1="182.00" x2="654.00" y2="402.00" stroke="#364748" stroke-width="1" stroke-dasharray="none"/>
+<text x="654.00" y="426.00" font-size="16" font-weight="400" text-anchor="middle" fill="#a9bdbd" class="num">0</text>
+<line x1="732.50" y1="182.00" x2="732.50" y2="402.00" stroke="#364748" stroke-width="1" stroke-dasharray="none"/>
+<text x="732.50" y="426.00" font-size="16" font-weight="400" text-anchor="middle" fill="#a9bdbd" class="num">3</text>
+<line x1="811.00" y1="182.00" x2="811.00" y2="402.00" stroke="#364748" stroke-width="1" stroke-dasharray="none"/>
+<text x="811.00" y="426.00" font-size="16" font-weight="400" text-anchor="middle" fill="#a9bdbd" class="num">6</text>
+<line x1="889.50" y1="182.00" x2="889.50" y2="402.00" stroke="#364748" stroke-width="1" stroke-dasharray="none"/>
+<text x="889.50" y="426.00" font-size="16" font-weight="400" text-anchor="middle" fill="#a9bdbd" class="num">9</text>
+<line x1="968.00" y1="182.00" x2="968.00" y2="402.00" stroke="#364748" stroke-width="1" stroke-dasharray="none"/>
+<text x="968.00" y="426.00" font-size="16" font-weight="400" text-anchor="middle" fill="#a9bdbd" class="num">12</text>
+<rect x="654.00" y="193.00" width="192.47" height="16.00" fill="#ffb077" rx="4"/>
+<text x="1036.00" y="207.00" font-size="17" font-weight="700" text-anchor="end" fill="#ffb077" class="num">7.356</text>
+<rect x="654.00" y="238.00" width="69.13" height="16.00" fill="#79d9cf" rx="4"/>
+<text x="1036.00" y="252.00" font-size="17" font-weight="400" text-anchor="end" fill="#79d9cf" class="num">2.642</text>
+<rect x="654.00" y="283.00" width="123.06" height="16.00" fill="#72898c" rx="4"/>
+<text x="1036.00" y="297.00" font-size="17" font-weight="400" text-anchor="end" fill="#edf5ec" class="num">4.703</text>
+<rect x="654.00" y="328.00" width="164.32" height="16.00" fill="#72898c" rx="4"/>
+<text x="1036.00" y="342.00" font-size="17" font-weight="400" text-anchor="end" fill="#edf5ec" class="num">6.280</text>
+<rect x="654.00" y="373.00" width="280.38" height="16.00" fill="#72898c" rx="4"/>
+<text x="1036.00" y="387.00" font-size="17" font-weight="400" text-anchor="end" fill="#edf5ec" class="num">10.715</text>
+<line x1="35.00" y1="443.00" x2="1045.00" y2="443.00" stroke="#364748" stroke-width="1" stroke-dasharray="none"/>
+<text x="35.00" y="468.00" font-size="17" font-weight="400" text-anchor="start" fill="#a9bdbd">The same model and tuned profiles were used for both sources. Shared model parameters are excluded.</text>
+</svg>
